@@ -1,0 +1,11 @@
+{
+ "task": "rope_yarn_gptoss",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797381411.4252214,
+ "exit_code": 0,
+ "end": 1797381664.4566891,
+ "minutes": 4.2
+}

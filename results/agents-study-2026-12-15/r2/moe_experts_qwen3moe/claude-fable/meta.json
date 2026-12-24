@@ -1,0 +1,11 @@
+{
+ "task": "moe_experts_qwen3moe",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797380009.0232568,
+ "exit_code": 0,
+ "end": 1797380887.6163042,
+ "minutes": 14.6
+}

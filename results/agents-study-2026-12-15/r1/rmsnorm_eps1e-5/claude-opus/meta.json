@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_eps1e-5",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797380588.082843,
+ "exit_code": 0,
+ "end": 1797380652.431654,
+ "minutes": 1.1
+}

@@ -1,0 +1,5 @@
+The Pallas kernel processes four query heads per program, sharing K/V across two pairs of heads. Each pair fills 256 query columns. For each query, the current 128-token block contributes a prefix and its predecessor contributes the complementary suffix. Selecting between them before softmax cuts the reduction and exponential work to 128 real-key slots. The first block masks the missing suffix. Scores and normalized probabilities round to bf16. The float32 softmax includes the learned sink in both the maximum and denominator.
+
+The scanner and TPU lowering passed. The 150-token CPU interpret check passed all four input sets for each of two seeds. I also compiled every shape offline with JAX 0.12.1 and libtpu 0.0.53.1 for one TPU7x TensorCore. The compiler reported 612 KiB of scoped VMEM and zero temporary HBM for the timed shapes.
+
+I estimate about 2× speedup at 4096 tokens and 2× at 8192. Both sizes use the same tiles, avoid physical Q/output transposes, and keep scores on chip. TPU execution and timing remain unverified.

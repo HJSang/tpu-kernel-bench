@@ -1,0 +1,44 @@
+{
+  "name": "linear_softmax_cross_entropy_fwd_bwd",
+  "family": "training",
+  "direction": "forward_and_vjp",
+  "mechanisms": ["vmem_tiling", "operator_fusion", "fp32_accumulation"],
+  "inputs": {
+    "x": {"shape": ["batch", "hidden"], "dtype": "bfloat16"},
+    "labels": {"shape": ["batch"], "dtype": "int32"},
+    "w": {"shape": ["hidden", "vocab"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "loss": {"shape": [], "dtype": "float32", "tolerance": {"atol": 0.001, "rtol": 0.001}},
+    "dx": {"shape": ["batch", "hidden"], "dtype": "bfloat16"},
+    "dw": {"shape": ["hidden", "vocab"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.03, "atol": 0.03, "fraction": 0.9999, "calibrated": true},
+  "calibration": {
+    "environment": "TPU v7x, JAX 0.12.1, Tokamax 0.0.18",
+    "artifact": "results/validation-2026-11-20/fused-error-calibration.json",
+    "coverage": "four deterministic inputs per public workload, including saturated logits"
+  },
+  "workloads": [
+    {"id": "tiny", "timed": false,
+     "axes": {"batch": 128, "hidden": 128, "vocab": 256},
+     "provenance": "correctness-only public smoke case"},
+    {"id": "non_tile_small", "timed": false,
+     "axes": {"batch": 192, "hidden": 192, "vocab": 384},
+     "provenance": "correctness-only tile-boundary smoke case"},
+    {"id": "large_logits", "timed": false,
+     "axes": {"batch": 256, "hidden": 256, "vocab": 512, "logit_scale": 8.0},
+     "provenance": "correctness-only saturated-logit sensitivity case"},
+    {"id": "tokamax_small", "timed": true,
+     "axes": {"batch": 1024, "hidden": 512, "vocab": 2048},
+     "provenance": "Tokamax public benchmark small shape, not a production profile"},
+    {"id": "public_medium_smoke", "timed": true,
+     "axes": {"batch": 4096, "hidden": 1024, "vocab": 4096},
+     "provenance": "Tokamax public benchmark medium shape, not a production profile"}
+  ],
+  "sources": [
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/linear_softmax_cross_entropy_loss/pallas_mosaic_tpu.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/benchmarks/linear_softmax_cross_entropy_loss.py",
+    "https://github.com/google-pytorch/torchtitan/blob/6630480/torchtitan/experiments/tpu/overrides/fused_loss.py"
+  ]
+}

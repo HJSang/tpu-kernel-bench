@@ -1,0 +1,11 @@
+{
+ "task": "qwen3_30b_a3b_layer_decode",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797380340.556886,
+ "exit_code": 0,
+ "end": 1797381179.7093525,
+ "minutes": 14.0
+}

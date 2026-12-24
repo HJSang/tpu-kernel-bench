@@ -1,0 +1,26 @@
+{
+ "task": "moe_decoder_stack_decode",
+ "impl": "<study>/moe_decoder_stack_decode/claude-fable__r3/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "tiny": {
+   "error": null
+  },
+  "boundary": {
+   "error": null
+  },
+  "qwen3_30b_a3b_8l_b1_ctx2048": {
+   "error": "hidden: 1398 of 2048 elements outside rtol=0.01 atol=0.01; worst error 0.17 where the reference is 1.16"
+  },
+  "qwen3_30b_a3b_8l_b8_ctx2048": {
+   "error": "hidden: 1379 of 16384 elements outside rtol=0.01 atol=0.01; worst error 0.173 where the reference is -1.52"
+  },
+  "qwen3_30b_a3b_8l_b32_ctx1024": {
+   "error": "hidden: 12141 of 63488 elements outside rtol=0.01 atol=0.01; worst error 0.675 where the reference is 0.0161"
+  }
+ }
+}

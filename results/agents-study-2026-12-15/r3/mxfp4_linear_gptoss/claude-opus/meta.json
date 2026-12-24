@@ -1,0 +1,11 @@
+{
+ "task": "mxfp4_linear_gptoss",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797380239.4803987,
+ "exit_code": 0,
+ "end": 1797380533.5243661,
+ "minutes": 4.9
+}

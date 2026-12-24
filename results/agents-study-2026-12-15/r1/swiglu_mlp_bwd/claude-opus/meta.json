@@ -1,0 +1,11 @@
+{
+ "task": "swiglu_mlp_bwd",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797381899.7014008,
+ "exit_code": 0,
+ "end": 1797382843.0148418,
+ "minutes": 15.7
+}

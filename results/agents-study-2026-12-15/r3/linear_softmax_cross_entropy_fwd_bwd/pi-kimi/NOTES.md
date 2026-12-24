@@ -1,0 +1,5 @@
+Implemented a single persistent Pallas TPU kernel for the timed shapes. It keeps the BF16 weights and an FP32 weight-gradient accumulator in VMEM, processes 256 rows at a time, computes logits/softmax once, and performs the `dx` and vocab-tiled `dw` matmuls immediately. This avoids materializing logits/probabilities in HBM and avoids Tokamax’s separate forward and recomputing backward kernels. BF16 softmax gradients feed FP32-accumulating MXU matmuls. The three small correctness controls, including saturated logits, retain the FP32 materialized XLA path.
+
+Checked all untimed workloads through the harness, all workloads with TPU v7x lowering, and the solution scanner. Also checked four seeds at `tokamax_small` and one at `public_medium_smoke`; all outputs passed. Estimated live VMEM is below 64 MiB.
+
+Expected speedup: roughly 1.2–1.5x on `tokamax_small`, where intermediate traffic and kernel overheads are substantial; approximately 1.0–1.1x on `public_medium_smoke`, which is more MXU-bound. These are analytical estimates, not TPU measurements.

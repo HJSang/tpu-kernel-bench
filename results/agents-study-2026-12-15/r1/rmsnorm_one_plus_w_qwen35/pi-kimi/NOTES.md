@@ -1,0 +1,5 @@
+Implemented one fused Pallas TPU kernel: each program loads a row block and the zero-centered weight, computes the full 5120-wide square-sum in float32, applies `rsqrt(mean + 1e-6)` and the float32 `(1 + weight)` product, then performs the sole bf16 output cast. Static row blocks are 64 for decode, 128 for prefill, and 8 for the padded 37-row case. Larger timed-workload blocks reduce program/scheduling overhead and repeated weight traffic while retaining automatic input/output pipelining; the estimated working set remains below 32 MiB.
+
+Validated with the official CPU correctness harness, additional 37/64-row numerical checks, the solution scanner, and TPU v7x lowering at all three workload shapes (all errors null). No TPU is available for timing.
+
+Expected speedup is roughly 1.2–1.6x on decode and 1.4–1.9x on prefill. Decode should benefit from a single fused program; prefill has substantial headroom toward HBM bandwidth and benefits from fewer, larger transfers and less per-program overhead.

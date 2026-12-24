@@ -1,0 +1,47 @@
+{
+  "name": "moe_router_topk_decode",
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["routing", "topk_selection", "static_shape_buckets"],
+  "inputs": {
+    "logits": {"shape": ["tokens", "experts"], "dtype": "bfloat16"},
+    "bias": {"shape": ["experts"], "dtype": "float32"}
+  },
+  "outputs": {
+    "weights": {"shape": ["tokens", "k"], "dtype": "float32",
+      "tolerance": {"rtol": 0.005, "atol": 0.000001}},
+    "ids": {"shape": ["tokens", "k"], "dtype": "int32",
+      "tolerance": {"rtol": 0.0, "atol": 0.0}}
+  },
+  "tolerance": {"rtol": 0.000001, "atol": 0.000001,
+    "calibrated": true,
+    "environment": "TPU v7x, JAX 0.12.1, 2026-11-23",
+    "calibration_artifact": "results/validation-new-tasks-2026-11-23-r2/moe_router_topk_decode/error-calibration.json (measured with an interim 1% weight bound; the worst baseline error is 0.29x of that, so at most 0.58x of the final 0.5% bound)",
+    "coverage": "ids are exact; weights allow 0.5% relative error. On TPU v7x (JAX 0.12.1, 2026-11-23) the shipped kernel matched the reference within 1e-6, but XLA's FP32 sigmoid rounds some scores to the neighbouring BF16 value, moving weights by up to 0.15% (7.25e-4 at 0.491); the first 1e-6 bound rejected the plain-JAX baseline for that. 0.5% is more than three times the measured error and still rejects a 1% error in the normalized total, biased weights, or a missing routed scale"},
+  "workloads": [
+    {"id": "exact_cutoff_tie_t1", "timed": false,
+     "axes": {"tokens": 1, "experts": 896, "k": 16, "pattern": "tie"},
+     "provenance": "constructed correctness-only cutoff tie for the one-token rank path"},
+    {"id": "exact_cutoff_tie_t8", "timed": false,
+     "axes": {"tokens": 8, "experts": 896, "k": 16, "pattern": "tie"},
+     "provenance": "constructed correctness-only cutoff tie for the multi-token iterative path"},
+    {"id": "glm288_t4", "timed": false,
+     "axes": {"tokens": 4, "experts": 288, "k": 8, "pattern": "margin"},
+     "provenance": "upstream-validated GLM-5.3-Flash top-8 of 288 configuration; synthetic correctness inputs, not a production profile"},
+    {"id": "kimi896_decode_t1", "timed": true,
+     "axes": {"tokens": 1, "experts": 896, "k": 16, "pattern": "margin"},
+     "provenance": "Kimi-K3 top-16 of 896 decode shape from upstream, with synthetic margin-separated inputs; not a production profile"},
+    {"id": "kimi896_decode_t16", "timed": true,
+     "axes": {"tokens": 16, "experts": 896, "k": 16, "pattern": "margin"},
+     "provenance": "Kimi-K3 top-16 of 896 small-batch decode shape, with synthetic margin-separated inputs; not a production profile"},
+    {"id": "kimi896_decode_t64", "timed": true,
+     "axes": {"tokens": 64, "experts": 896, "k": 16, "pattern": "margin"},
+     "provenance": "Kimi-K3 top-16 of 896 at the upstream maximum eligible token count, with synthetic margin-separated inputs; not a production profile"}
+  ],
+  "sources": [
+    "https://github.com/sgl-project/sglang-torchtpu/blob/9836f74c7a/sglang_tpu/kernels/router_topk.py",
+    "https://github.com/sgl-project/sglang-torchtpu/blob/9836f74c7a/sglang_tpu/moe/router_topk_tpu.py",
+    "https://github.com/sgl-project/sglang-torchtpu/blob/9836f74c7a/sglang_tpu/hooks/moe_topk.py",
+    "https://github.com/sgl-project/sglang-torchtpu/blob/9836f74c7a/test/registered/tpu/unit/test_router_topk_tpu.py"
+  ]
+}

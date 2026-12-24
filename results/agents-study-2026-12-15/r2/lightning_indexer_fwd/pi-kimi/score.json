@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "decode_h64": "shipped",
+  "mixed_h64": "shipped"
+ },
+ "fastest_baseline_ms": {
+  "decode_h64": 0.083929,
+  "mixed_h64": 0.14761575
+ },
+ "error": "mixed_tiny: indices: 95 of 96 elements outside rtol=0.0 atol=0.0; worst error 365 where the reference is 380",
+ "rung": 0
+}

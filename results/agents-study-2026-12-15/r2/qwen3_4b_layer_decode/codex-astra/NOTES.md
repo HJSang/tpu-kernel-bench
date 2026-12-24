@@ -1,0 +1,5 @@
+I kept the dense projections, RMSNorm, RoPE and MLP in JAX. The Pallas attention kernel streams 256-token cache tiles using separate four-slot DMA buffers for K and V. It skips whole unused tiles using seq_lens, masks the last tile, and handles the new token separately. Packing adjacent KV heads into 256 columns lets each matrix multiply process two query groups. Scores and exponentials stay in VMEM for full float32 softmax before rounding probabilities to bf16. Explicit scratch peaks at 5.5 MiB.
+
+The scanner passed and all three shapes lowered for TPU7x. The CPU harness passed all four small input sets. I also compared interpreted attention against JAX through six tiles, including buffer reuse. CPU interpretation bitcasts a loaded value because the interpreter cannot bitcast a reference.
+
+I estimate **1.3× for B8/8192** and **1.8× for B64/4096**. Cache reads fall from 256 to 146 MiB and 1024 to 544 MiB respectively. I assumed 0.9 TB/s effective attention throughput and 0.12 ms for remaining work. TPU compilation and timing are unverified.

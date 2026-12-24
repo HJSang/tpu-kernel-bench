@@ -1,0 +1,5 @@
+The Pallas kernel streams 256 rows at a time and processes 32 full rows per inner iteration. It computes both row reductions in float32, shares the reciprocal RMS across outputs, and rounds normalized activations to bf16 only for the forward multiply. It accumulates 32 independent float32 weight gradients in VMEM. JAX sums these once at the end.
+
+The scanner passed. All four odd-row input sets passed the CPU harness in TPU interpret mode. I also tested the odd workload padded to a full 256-row block. All three shapes passed TPU7x lowering and offline compilation with JAX 0.12.1 and libtpu 0.0.53.1. The compiler reported 11.45 MiB of scoped VMEM for both timed shapes.
+
+I estimate **1.45× at 8,192 rows** and **1.5× at 32,768 rows**. The compiled baseline reads x four times and dy twice. Fusion halves large-array HBM traffic from 16 to 8 bytes per element. These estimates allow for vector operations, register spills, and pipeline startup, which matters more on the shorter workload. No TPU was available for timing or timed-shape correctness checks.

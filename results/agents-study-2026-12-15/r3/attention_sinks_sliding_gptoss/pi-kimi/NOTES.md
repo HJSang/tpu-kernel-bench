@@ -1,0 +1,5 @@
+Implemented a single fused Pallas TPU kernel. Each program handles one 128-token tile and all query heads, loading one 256-token K/V tile per KV head. It computes bf16-rounded scaled QK scores, applies the exact sliding/causal mask, performs the sink-inclusive float32 softmax, rounds probabilities to bf16, and accumulates PV in float32. Handling all heads in one program avoids the baseline’s K/V repetition, transposes, per-block intermediates, and output concatenation. Timed shapes need no padding; only the 150-token correctness shape is padded to 256 tokens and sliced back. Peak scoped block storage is only a few MiB, below the 32 MiB default limit.
+
+Validated with the CPU harness on all four input sets at seeds 0 and 17, the solution scanner, and TPU7x lowering for all three workloads (all lowering errors null).
+
+Expected speedup is roughly 1.5–2.5x on both 4096 and 8192 tokens, primarily from fusion, fewer program launches, and eliminating repeated K/V and layout intermediates; the 8192 workload should retain the same per-token gain.

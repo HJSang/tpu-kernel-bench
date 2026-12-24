@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen3_30b_a3b_decode_b8_ctx4096": "baseline",
+  "qwen3_30b_a3b_decode_b64_ctx2048": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen3_30b_a3b_decode_b8_ctx4096": 3.44581125,
+  "qwen3_30b_a3b_decode_b64_ctx2048": 8.6275025
+ },
+ "error": "qwen3_30b_a3b_decode_b8_ctx4096: out: 715 of 14336 elements outside rtol=0.03 atol=0.03; worst error 0.188 where the reference is -1.12",
+ "rung": 0
+}

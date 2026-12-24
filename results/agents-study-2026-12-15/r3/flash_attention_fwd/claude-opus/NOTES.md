@@ -1,0 +1,7 @@
+# flash_attention_fwd solution
+
+**Approach.** I wrote a Pallas TPU flash-attention kernel. The grid is `(batch*heads, seq/bq)` with `bq = 512` (smaller when seq is not a multiple of 512). Each step handles one q block. All of K and V for the current head sits in VMEM: its block index changes only when the head changes, so it is fetched from HBM once per head and prefetched during the previous head's work. Inside the kernel a `fori_loop` walks the kv chunks that are fully visible, with no masking. After that one 512-wide diagonal chunk gets the causal mask. Blocks above the diagonal are skipped entirely. Logits, the running max and sum, and the output accumulator are float32; p is cast to bf16 for the PV matmul, as the baseline does. The division by l is exact.
+
+**Checked.** The scan passes. The CPU interpret check passes on `tiny` and `small_multi_batch`. A separate interpret-mode check at seq 1024 and 2048 exercises the 512-block path: max error is 0.30x of the tolerance. `lower_check` for TPU7x reports no errors on all six workloads. VMEM use is under 10 MiB, and I raised the limit to 48 MiB. I did no timing on a TPU.
+
+**Expected speedup.** These are estimates only. The baseline builds the full seq×seq logits in HBM; this kernel never writes them, and it does about half the matmul and exp work because of causal skipping. I expect roughly 3–5x on b4_s1024 and b1_s2048, and more than 5x on b1_s4096 and b1_s8192, where the baseline is memory-bound.

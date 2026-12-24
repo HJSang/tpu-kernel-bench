@@ -1,0 +1,71 @@
+{
+  "scope": "Post hoc restricted view of the original 52 tasks. Use for fixed-shape retest comparisons only. No claim of certification on other inputs or devices.",
+  "retained": [
+    "add_rmsnorm",
+    "attention_prefill_gqa",
+    "attention_prefill_sliding_gemma3",
+    "attention_sinks_sliding_gptoss",
+    "causal_conv1d_silu_prefill",
+    "clamped_swiglu_gptoss",
+    "deepseek_v3_dense_layer_decode",
+    "dense_decoder_stack_verify",
+    "gdn_decode_conv_state",
+    "gdn_prefill",
+    "gelu_tanh_and_mul",
+    "gemma3_27b_layer_prefill_sliding",
+    "gemma3_sandwich_norm",
+    "gpt_oss_20b_layer_decode",
+    "hybrid_gdn_stack_decode",
+    "lightning_indexer_fwd",
+    "linear_bf16",
+    "linear_softmax_cross_entropy_fwd_bwd",
+    "llama31_8b_layer_decode",
+    "llama31_8b_layer_prefill",
+    "lm_head_argmax",
+    "mla_decode_absorbed",
+    "moe_layer_gptoss",
+    "moe_router_topk_decode",
+    "qkv_proj_qknorm_rope",
+    "qwen35_27b_gdn_layer_decode",
+    "ragged_gather_reduce",
+    "rmsnorm_eps1e-5",
+    "rmsnorm_fwd_bwd",
+    "rmsnorm_one_plus_w_gemma3",
+    "rmsnorm_one_plus_w_qwen35",
+    "rope_partial_qwen35",
+    "rope_yarn_gptoss",
+    "rope_yarn_interleaved_deepseek",
+    "router_sigmoid_grouped_topk",
+    "router_topk_softmax_gptoss",
+    "scaled_embedding_gemma3",
+    "silu_and_mul",
+    "sparse_mla_fwd",
+    "swiglu_mlp_bwd",
+    "token_logprob_fwd_bwd"
+  ],
+  "previous_exclusions": {
+    "placeholder_shapes": [
+      "flash_attention_bwd",
+      "flash_attention_fwd",
+      "grouped_matmul_fwd",
+      "ragged_paged_attention"
+    ],
+    "provisional_tolerance": [
+      "mxfp4_linear_gptoss",
+      "kda_fwd_bwd",
+      "ragged_paged_attention",
+      "grouped_matmul_fwd"
+    ],
+    "rounding": [
+      "rope_llama3"
+    ],
+    "historical_host_clock": [
+      "moe_experts_deepseek_ep_shard",
+      "moe_experts_qwen3moe"
+    ]
+  },
+  "invalid_plain_comparison": [
+    "moe_decoder_stack_decode",
+    "qwen3_30b_a3b_layer_decode"
+  ]
+}

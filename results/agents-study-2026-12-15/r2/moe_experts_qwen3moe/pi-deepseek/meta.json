@@ -1,0 +1,11 @@
+{
+ "task": "moe_experts_qwen3moe",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797380015.009473,
+ "agent_error": "TimeoutException: Request timed out: This error is likely due to exceeding 'timeout' \u2014 the total time a long running request (like process or directory watch) can be active \u2014 or 'request_timeout'. You can modify these by passing 'timeout' or 'request_timeout' when making the request. Use '0' to disable the timeout.",
+ "end": 1797383203.3854754,
+ "minutes": 53.1
+}

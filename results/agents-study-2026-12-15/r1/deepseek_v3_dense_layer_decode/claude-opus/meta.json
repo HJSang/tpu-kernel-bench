@@ -1,0 +1,11 @@
+{
+ "task": "deepseek_v3_dense_layer_decode",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797377894.8812926,
+ "exit_code": 0,
+ "end": 1797378256.3589077,
+ "minutes": 6.0
+}

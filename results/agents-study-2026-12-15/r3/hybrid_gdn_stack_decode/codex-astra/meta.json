@@ -1,0 +1,11 @@
+{
+ "task": "hybrid_gdn_stack_decode",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797379185.1594677,
+ "exit_code": 0,
+ "end": 1797379696.5321875,
+ "minutes": 8.5
+}

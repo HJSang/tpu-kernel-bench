@@ -1,0 +1,5 @@
+Implemented an explicit analytic forward/VJP rather than differentiating `log_softmax`. The projection and both gradient projections use BF16 operands with FP32 accumulation. Softmax statistics and loss remain FP32; probabilities are converted once to BF16 before the target update and shared by both backward matmuls.
+
+Validated with the supplied scanner and TPU7x lowering at every workload shape (all errors null). CPU/reference checks passed all correctness-only workloads on seeds 0, 1, and 2, all four input sets for `tokamax_small`, and all four input sets for `public_medium_smoke`, including strict loss checks and the saturated-logit control.
+
+No TPU timing was available. I expect approximately 1.2–2.0x on `tokamax_small` and 1.1–1.6x on `public_medium_smoke`: the baseline lowers to FP32-input matmuls and retains autodiff’s log-softmax backward path, while this version uses native BF16 MXU operations and a simpler analytic gradient. The medium workload has more unavoidable materialized-softmax traffic, so its expected gain is more conservative.

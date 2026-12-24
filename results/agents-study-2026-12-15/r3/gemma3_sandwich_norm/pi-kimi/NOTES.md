@@ -1,0 +1,5 @@
+Implemented one fused Pallas TPU kernel for both RMSNorms and the residual addition. Each program handles 64 complete rows (8 rows for the small odd workload), keeping the row live between norms and writing `h` and `x_ffn` directly. Accumulation and normalization are float32; outputs and the residual addition are bf16. Full-width tiles avoid a second pass over hidden dimension, while 64-row tiles amortize repeated weight loads. The 64 MiB VMEM limit is explicit and the working set is far below it.
+
+Checked: solution scanner passes; CPU interpret-mode correctness passes `odd_tokens`; an additional 64x5376 check passes with zero out-of-tolerance elements; TPU v7x lowering succeeds for all three workloads.
+
+Expected speedup: about 1.05–1.2x on decode (one fused launch and less intermediate traffic, though fixed overhead dominates), and about 1.25–1.45x on prefill. The prefill baseline likely rereads/writes `h` between norm kernels; fusion removes that traffic, reducing ideal HBM traffic from roughly 440 MB to 355 MB, versus about 161 us and 127 us respectively at 2.8 TB/s.

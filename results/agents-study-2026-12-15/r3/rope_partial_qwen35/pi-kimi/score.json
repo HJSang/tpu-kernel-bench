@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen35_27b_prefill_8192": "baseline",
+  "qwen35_27b_decode_b64": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen35_27b_prefill_8192": 0.337788,
+  "qwen35_27b_decode_b64": 0.0063845
+ },
+ "error": "qwen35_27b_prefill_8192: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: infer-vector-layout: non-noop i1 reshape is unsupported\n\nThe MLIR operation involved:\n  %23 = \"xir.reshape\"(%22) : (vector<16xi1>) -> vector<16x1xi1>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

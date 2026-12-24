@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_preprint}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{15364B}
+\definecolor{gain}{HTML}{006F64}
+\definecolor{cost}{HTML}{A34422}
+\definecolor{muted}{HTML}{465F70}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={From Agent Attempts to Decoder Layers: Where Isolated TPU Kernel Evaluation Breaks},pdfauthor={Hejian Sang, Yuanda Xu, Zhengze Zhou},pdfsubject={Audit of isolated TPU kernel evaluation, selection, dispatch, and decoder-layer integration},pdfdisplaydoctitle=true}
+\usepackage{array}
+\usepackage{microtype}
+\input{sections/boundary}
+\emergencystretch=2em
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.7}\setcounter{totalnumber}{4}
+% let long identifiers break after underscores
+\AtBeginDocument{\let\oldus\_\renewcommand{\_}{\oldus\allowbreak}}
+
+\title{From Agent Attempts to Decoder Layers:\\Where Isolated TPU Kernel Evaluation Breaks}
+\author{%
+  Hejian Sang$^{1,*}$\quad
+  Yuanda Xu$^{2}$\quad
+  Zhengze Zhou$^{3}$\\[3pt]
+  {\mdseries\small $^{1}$RadixArk\quad $^{2}$Princeton University\quad $^{3}$Cornell University}\\[2pt]
+  {\mdseries\small $^{*}$Corresponding author:\ \href{mailto:hejian.sang@radixark.ai}{\texttt{hejian.sang@radixark.ai}}}%
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Isolated kernel benchmarks tell us which generated programs pass and score well on average, yet those signals break down between agent evaluation and library deployment.
+Tracing 780 attempts across 52 primary tasks and five harness--model configurations on TPU v7x, we audit the pool at raw scoring and follow selected subsets through frozen re-measurement, exact-shape dispatch (all 38 mixed decisions) and decoder-layer integration (five rejected files).
+First, frontier pass rates saturate and two configurations appear tied on fallback-diluted geometric mean speedup ($2.078\times$), yet risk-adjusted wins diverge sharply in outcome patterns; host timing alone flips 145 of 780 attempts (24.3\% of device-timed passes).
+Second, ten of 250 mean-selected decisions reproduce $>5\%$ slowdowns on a fresh reservation (none under a 0.95 floor, at 0.7\% overall / 0.95\% active cost), and static exact-shape wrappers yield zero $>5\%$ slowdowns across all 38 mixed decisions (10/10 ABBA disputed retain R3 gains; 27/28 single-process remaining exceed $1\times$, with ID~724 at $0.9992\times$, ID~648 an R2 tie, and one RMSNorm keeping a $0.6$--$0.8\%$ replay gap); however, on realistic amended shapes, 3 of 18 selections fail (including a compile-time vector-memory OOM from Codex/Astra).
+Third, inside a Qwen3-4B decoder layer, an isolated activation win reverses from saving $13\,\mu$s to costing $346\,\mu$s (still $+107.7\,\mu$s dense and $+150.3\,\mu$s under SplashAttention with a pre-fused \texttt{gate\_up} producer), and an isolated Gemma~3 RMSNorm win ($-11.8\%$) reverses to $+2.03\%$ at 4,096 tokens, whereas QKV gains turn sub-additive under SplashAttention (losing 36--75\% of isolated savings).
+Reliable evaluation therefore requires reporting per-workload risk under device timing, dispatching only on validated static shapes, testing realistic shapes and timing the caller whenever interfaces or fusion boundaries change.
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/design}
+\input{sections/selection}
+\input{sections/agents}
+\input{sections/results}
+\input{sections/experiments}
+\input{sections/layer}
+\input{sections/related}
+\input{sections/discussion}
+
+\enlargethispage{1.1\baselineskip}
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\small
+\input{sections/appendix_selection}
+\input{sections/appendix_retest}
+\input{sections/appendix_layer}
+\input{sections/appendix_stress}
+\input{sections/appendix_clock}
+\input{sections/appendix_tasks}
+\input{sections/appendix_details}
+\input{sections/appendix_repro}
+
+\end{document}

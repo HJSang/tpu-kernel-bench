@@ -1,0 +1,26 @@
+{
+ "task": "sparse_mla_fwd",
+ "impl": "<study>/sparse_mla_fwd/claude-fable__r3/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "merged_tiny": {
+   "error": null
+  },
+  "empty_retrieval": {
+   "error": null
+  },
+  "partial_pages": {
+   "error": null
+  },
+  "decode_h64_topk512": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `sparse_mla_attention` HLO name `sparse_mla_attention.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.8, 128).\n\nThe MLIR operation involved:\n  %114 = \"xir.memref_slice\"(%arg9, %64, %34) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<12x512xi32, #xir.tiled<(8,128),[4,1]>, #xir.memory_space<hbm>>, i32, i32) -> memref<12x512xi32, #xir.tiled<(8,128),[4,1]>, #xir.memory_space<hbm>>\nNOTE: Could not find layout to express slice on dimension 0. NOTE: One way to avoid this error is to align the trailing dimensions of the slice to the tile (\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "mixed_h32_topk512": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `sparse_mla_attention` HLO name `sparse_mla_attention.1`: Slice sizes along tiled dimensions must be aligned to tiles. Failed to verify that the size at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.8, 128).\n\nThe MLIR operation involved:\n  %2482 = \"xir.memref_slice\"(%arg9, %40, %40) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<60x512xi32, #xir.tiled<(8,128),[4,1]>, #xir.memory_space<hbm>>, i32, i32) -> memref<15x512xi32, #xir.tiled<(8,128),[4,1]>, #xir.memory_space<hbm>>\nNOTE: Could not find layout to express slice on dimension 0. NOTE: One way to avoid this error is to align the trailing dimensions of the slice to the tile (\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

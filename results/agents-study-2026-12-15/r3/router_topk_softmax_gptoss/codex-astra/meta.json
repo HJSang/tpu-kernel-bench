@@ -1,0 +1,11 @@
+{
+ "task": "router_topk_softmax_gptoss",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797381711.4641101,
+ "exit_code": 0,
+ "end": 1797382245.3640335,
+ "minutes": 8.9
+}

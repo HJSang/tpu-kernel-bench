@@ -1,0 +1,5 @@
+I kept the dense projections in XLA and used two Pallas passes over 512-token cache blocks. The index maps reuse the last visible block through the masked tail. Each pass loads paired KV heads from the original layout for 256-wide matmuls. The new token participates in the global float32 softmax, with bf16 probability rounding before value accumulation. Double-buffered blocks total at most 2.125 MiB per kernel.
+
+The source scan, TPU v7x lowering for all three workloads, and all four untimed CPU harness cases passed. An extra three-block attention test, including empty, boundary and full lengths, differed from plain JAX by at most 0.000062. CPU interpretation uses equivalent value transforms because it lacks reference reshape support.
+
+I estimate 1.4× for batch 8 and 1.8× for batch 64. The kernels need 146 of 256 MiB and 576 of 1024 MiB of KV data respectively, without appending to either cache. Unchanged weight traffic matters more at batch 8. TPU compilation and timing remain unverified. Strided VMEM load throughput is the main uncertainty.

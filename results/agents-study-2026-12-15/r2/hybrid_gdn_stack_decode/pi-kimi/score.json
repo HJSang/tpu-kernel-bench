@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen35_2b_b1_ctx4096": "baseline",
+  "qwen35_2b_b8_ctx4096": "baseline",
+  "qwen35_2b_b32_ctx1024": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen35_2b_b1_ctx4096": 1.6298125,
+  "qwen35_2b_b8_ctx4096": 2.9044,
+  "qwen35_2b_b32_ctx1024": 3.96128025
+ },
+ "error": "qwen35_2b_b1_ctx4096: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `gqa_decode` HLO name `gqa_decode.6`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %16 = \"xir.vector_load\"(%arg7, %15) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<1xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

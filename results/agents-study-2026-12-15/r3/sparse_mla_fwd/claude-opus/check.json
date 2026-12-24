@@ -1,0 +1,19 @@
+{
+ "task": "sparse_mla_fwd",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "merged_tiny": {
+   "error": null
+  },
+  "empty_retrieval": {
+   "error": null
+  },
+  "partial_pages": {
+   "error": null
+  }
+ }
+}

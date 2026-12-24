@@ -1,0 +1,5 @@
+I used one Pallas kernel for the forward recurrence and analytic reverse pass. Each program handles one batch and a tile of value channels across all heads. Segment IDs in scalar memory select live state slots, with an isolated slot for padding. I store eight diagonals of each state tile in VMEM. Row rotations and lane reductions implement the projections in FP32. The reverse pass reuses saved decayed states and residuals. JAX handles normalization, gate activation and the remaining gradient reductions.
+
+For public_training_smoke I estimate a 2–4× speedup over 2.99 ms. The eight programs perform 2,048 token steps in each direction. They avoid chunk matrix operations and keep the 64 MiB of decayed states off HBM. Double-buffered blocks and scratch require about 34.1 MiB per program under a 48 MiB limit.
+
+The source scanner, CPU harness on both untimed workloads and TPU7x lowering on all shapes passed. I also repeated the non-tile case across eight heads to test four value tiles. No TPU was available to verify device compilation or timing.

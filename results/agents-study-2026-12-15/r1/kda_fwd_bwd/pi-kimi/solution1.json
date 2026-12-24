@@ -1,0 +1,20 @@
+{
+ "task": "kda_fwd_bwd",
+ "impl": "<study>/kda_fwd_bwd/pi-kimi__r1/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "tiny_varlen": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_fwd_body` HLO name `run.2`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %166 = \"xir.vector_load\"(%arg8, %165) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<2xf32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "non_tile_varlen": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_fwd_body` HLO name `run.2`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %216 = \"xir.vector_load\"(%arg8, %215) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<2xf32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "public_training_smoke": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_fwd_body` HLO name `run.2`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %324 = \"xir.vector_load\"(%arg8, %323) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<8xf32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

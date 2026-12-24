@@ -1,0 +1,11 @@
+{
+ "task": "dense_decoder_stack_verify",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797378382.295111,
+ "exit_code": 0,
+ "end": 1797378755.5916934,
+ "minutes": 6.2
+}

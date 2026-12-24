@@ -1,0 +1,31 @@
+name: CPU tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  cpu-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      JAX_PLATFORMS: cpu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -e ".[cpu]"
+      - name: Check shell script syntax and paper checksums
+        run: |
+          bash -n run_task.sh validation/*.sh validation/route_overlay/validation/*.sh
+          (cd paper && shasum -a 256 -c SHA256SUMS)
+      - name: Run pytest
+        run: pytest -q --durations=10
+      - name: Smoke check harness and TPU lowering
+        run: |
+          python -m tkb.harness dataset/problems/L1/rmsnorm_eps1e-6 --impl baseline --no-time --untimed-only --out /tmp/smoke.json
+          python -m tkb.lower_check dataset/problems/L1/rmsnorm_eps1e-6 --impl baseline

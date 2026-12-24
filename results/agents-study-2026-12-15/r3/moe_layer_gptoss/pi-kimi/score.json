@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "gpt_oss_20b_decode_b64": "baseline",
+  "gpt_oss_20b_prefill_4096": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "gpt_oss_20b_decode_b64": 0.73185725,
+  "gpt_oss_20b_prefill_4096": 13.102065750000001
+ },
+ "error": "odd_tokens: ValueError: Using PartitionSpec when you are not under a mesh context is not allowed. Please pass a NamedSharding instance or enter into a mesh context via `jax.set_mesh`. Got P()",
+ "rung": 0
+}

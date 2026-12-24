@@ -1,0 +1,20 @@
+{
+ "task": "clamped_swiglu_gptoss",
+ "impl": "<study>/clamped_swiglu_gptoss/pi-kimi__r3/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "odd_rows": {
+   "error": "out: 367 of 106560 elements outside rtol=0.02 atol=0.02; worst error 0.031 where the reference is -0.0325"
+  },
+  "gpt_oss_20b_expert_rows_8192": {
+   "error": "out: 82002 of 23592960 elements outside rtol=0.02 atol=0.02; worst error 0.031 where the reference is -0.0325"
+  },
+  "gpt_oss_20b_expert_rows_32768": {
+   "error": "out: 328790 of 94371840 elements outside rtol=0.02 atol=0.02; worst error 0.031 where the reference is -0.0325"
+  }
+ }
+}

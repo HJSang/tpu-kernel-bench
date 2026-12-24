@@ -1,0 +1,29 @@
+{
+ "clock": "host",
+ "fastest_baseline": {
+  "deepseek_v3_ep8_decode_b64": "baseline",
+  "deepseek_v3_ep8_prefill_4096": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "deepseek_v3_ep8_decode_b64": 7.053680252283812,
+  "deepseek_v3_ep8_prefill_4096": 525.9733434977534
+ },
+ "error": null,
+ "rung": 2,
+ "solution_ms": {
+  "deepseek_v3_ep8_decode_b64": 7.052972498058807,
+  "deepseek_v3_ep8_prefill_4096": 525.9310352521425
+ },
+ "noise_threshold": {
+  "deepseek_v3_ep8_decode_b64": 1.02,
+  "deepseek_v3_ep8_prefill_4096": 1.02
+ },
+ "faster_threshold": {
+  "deepseek_v3_ep8_decode_b64": 1.02,
+  "deepseek_v3_ep8_prefill_4096": 1.02
+ },
+ "speedup": {
+  "deepseek_v3_ep8_decode_b64": 1.0001003483602409,
+  "deepseek_v3_ep8_prefill_4096": 1.0000804444742277
+ }
+}

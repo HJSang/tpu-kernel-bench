@@ -1,0 +1,11 @@
+{
+ "task": "grouped_matmul_fwd",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797379088.9299033,
+ "exit_code": 0,
+ "end": 1797379470.1160161,
+ "minutes": 6.4
+}

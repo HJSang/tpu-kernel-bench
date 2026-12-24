@@ -1,0 +1,11 @@
+{
+ "task": "router_sigmoid_grouped_topk",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797381407.1902525,
+ "exit_code": 0,
+ "end": 1797381662.4513404,
+ "minutes": 4.3
+}

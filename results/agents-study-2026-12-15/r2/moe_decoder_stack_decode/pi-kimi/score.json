@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen3_30b_a3b_8l_b1_ctx2048": "baseline",
+  "qwen3_30b_a3b_8l_b8_ctx2048": "baseline",
+  "qwen3_30b_a3b_8l_b32_ctx1024": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen3_30b_a3b_8l_b1_ctx2048": 7.0076865,
+  "qwen3_30b_a3b_8l_b8_ctx2048": 12.4144465,
+  "qwen3_30b_a3b_8l_b32_ctx1024": 27.9058685
+ },
+ "error": "tiny: ValueError: Using PartitionSpec when you are not under a mesh context is not allowed. Please pass a NamedSharding instance or enter into a mesh context via `jax.set_mesh`. Got P()",
+ "rung": 0
+}

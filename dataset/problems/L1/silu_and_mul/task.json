@@ -1,0 +1,39 @@
+{
+  "name": "silu_and_mul",
+  "level": 1,
+  "op": "silu_and_mul",
+  "phase": "prefill+decode",
+  "models": ["llama31_8b", "qwen3_4b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["memory_bound", "operator_fusion"],
+  "inputs": {
+    "gate_up": {"shape": ["tokens", "packed_intermediate"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["tokens", "intermediate"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/silu_and_mul/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.35x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false, "axes": {"tokens": 7, "intermediate": 999, "packed_intermediate": 1998},
+     "provenance": "correctness-only: odd token and intermediate sizes"},
+    {"id": "qwen3_4b_prefill_8192", "timed": true, "axes": {"tokens": 8192, "intermediate": 9728, "packed_intermediate": 19456},
+     "provenance": "Qwen3-4B packed gate/up activation over an 8192-token prefill"},
+    {"id": "qwen3_4b_decode_b64", "timed": true, "axes": {"tokens": 64, "intermediate": 9728, "packed_intermediate": 19456},
+     "provenance": "Qwen3-4B packed gate/up activation at decode batch 64"},
+    {"id": "llama31_8b_prefill_4096", "timed": true, "axes": {"tokens": 4096, "intermediate": 14336, "packed_intermediate": 28672},
+     "provenance": "Llama-3.1-8B packed gate/up activation over a 4096-token prefill"},
+    {"id": "qwen3_4b_real_gate_up_layer18", "timed": false,
+     "axes": {"tokens": 64, "intermediate": 9728, "packed_intermediate": 19456, "fixture": "gate_up_18"},
+     "provenance": "real Qwen3-4B layer-18 gate and up projections (up to 21x their rms), from dataset/fixtures/qwen3_4b.npz"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3/modeling_qwen3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/llama/modeling_llama.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/activations.py",
+    "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
+    "https://huggingface.co/unsloth/Meta-Llama-3.1-8B/blob/main/config.json"
+  ]
+}

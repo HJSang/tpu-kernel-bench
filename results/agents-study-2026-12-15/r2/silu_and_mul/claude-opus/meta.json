@@ -1,0 +1,11 @@
+{
+ "task": "silu_and_mul",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797381817.3636422,
+ "exit_code": 0,
+ "end": 1797381886.2392201,
+ "minutes": 1.1
+}

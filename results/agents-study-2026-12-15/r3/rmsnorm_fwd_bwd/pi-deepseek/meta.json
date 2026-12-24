@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_fwd_bwd",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797381106.4255433,
+ "exit_code": 0,
+ "end": 1797381312.5238197,
+ "minutes": 3.4
+}

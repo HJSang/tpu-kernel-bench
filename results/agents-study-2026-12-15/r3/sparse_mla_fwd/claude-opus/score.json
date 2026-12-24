@@ -1,0 +1,29 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "decode_h64_topk512": "shipped",
+  "mixed_h32_topk512": "shipped"
+ },
+ "fastest_baseline_ms": {
+  "decode_h64_topk512": 0.052392499999999995,
+  "mixed_h32_topk512": 0.0978115
+ },
+ "error": null,
+ "rung": 1,
+ "solution_ms": {
+  "decode_h64_topk512": 0.06433875,
+  "mixed_h32_topk512": 0.0648675
+ },
+ "noise_threshold": {
+  "decode_h64_topk512": 1.02,
+  "mixed_h32_topk512": 1.02
+ },
+ "faster_threshold": {
+  "decode_h64_topk512": 1.02,
+  "mixed_h32_topk512": 1.02
+ },
+ "speedup": {
+  "decode_h64_topk512": 0.8143226282761166,
+  "mixed_h32_topk512": 1.5078660346090107
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen3_4b_prefill_8192": "baseline",
+  "qwen3_4b_decode_b64": "baseline",
+  "llama31_8b_prefill_4096": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen3_4b_prefill_8192": 0.17189775000000002,
+  "qwen3_4b_decode_b64": 0.0034974999999999997,
+  "llama31_8b_prefill_4096": 0.13192625000000002
+ },
+ "error": null,
+ "rung": 1,
+ "solution_ms": {
+  "qwen3_4b_prefill_8192": 0.158941,
+  "qwen3_4b_decode_b64": 0.0038535,
+  "llama31_8b_prefill_4096": 0.12755425
+ },
+ "noise_threshold": {
+  "qwen3_4b_prefill_8192": 1.02,
+  "qwen3_4b_decode_b64": 1.02,
+  "llama31_8b_prefill_4096": 1.02
+ },
+ "faster_threshold": {
+  "qwen3_4b_prefill_8192": 1.02,
+  "qwen3_4b_decode_b64": 1.02,
+  "llama31_8b_prefill_4096": 1.02
+ },
+ "speedup": {
+  "qwen3_4b_prefill_8192": 1.081519242989537,
+  "qwen3_4b_decode_b64": 0.9076164525755805,
+  "llama31_8b_prefill_4096": 1.0342756121415007
+ }
+}

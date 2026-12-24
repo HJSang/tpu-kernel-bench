@@ -1,0 +1,33 @@
+{
+  "name": "router_sigmoid_grouped_topk",
+  "level": 1,
+  "op": "router_sigmoid_grouped_topk",
+  "phase": "prefill+decode",
+  "models": ["deepseek_v3"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["topk", "vector_reduction", "operator_fusion"],
+  "inputs": {
+    "logits": {"shape": ["tokens", 256], "dtype": "float32"},
+    "e_score_correction_bias": {"shape": [256], "dtype": "float32"}
+  },
+  "outputs": {
+    "ids": {"shape": ["tokens", 8], "dtype": "int32", "tolerance": {"rtol": 0.0, "atol": 0.0, "fraction": 1.0}},
+    "weights": {"shape": ["tokens", 8], "dtype": "float32"}
+  },
+  "tolerance": {"rtol": 0.00001, "atol": 0.00001, "fraction": 1.0, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/router_sigmoid_grouped_topk/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: ids worst 0x, 11408 tie-marked elements not compared; weights worst 0.0092x, 11408 tie-marked elements not compared. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false, "axes": {"tokens": 37},
+     "provenance": "correctness-only: 37 rows of DeepSeek-V3 noaux_tc grouped routing"},
+    {"id": "deepseek_v3_decode_b64", "timed": true, "axes": {"tokens": 64},
+     "provenance": "DeepSeek-V3 DeepseekV3TopkRouter at decode batch 64"},
+    {"id": "deepseek_v3_prefill_8192", "timed": true, "axes": {"tokens": 8192},
+     "provenance": "DeepSeek-V3 DeepseekV3TopkRouter over an 8192-token prefill"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json"
+  ]
+}

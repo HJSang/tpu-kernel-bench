@@ -1,0 +1,32 @@
+\clearpage
+\section{How we chose the clock and repeat rule}
+\label{sec:validation}
+
+A baseline should tie itself (R2).
+We first ran this A/A test on six development tasks, with four fresh processes per task.
+After warm-up, each timed 30 blocking calls on the host and profiled 30 on device.
+The host includes dispatch and synchronization. Device time covers execution of the XLA program.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/clock.pdf}
+\caption{\textbf{Host timing gives two incorrect decisions in six self-comparisons.}
+Left, the spread across four processes for each of 18 timed workloads (note the unsampled $6.06$--$38.85\,\mu$s gap spanning $10\,\mu$s, and $58.74$--$103.15\,\mu$s gap; the dashed line labeled ``noise floor (2\%)'' denotes the 2\% tolerance margin).
+Right, the same processes scored on each clock, staggered vertically for legibility. A baseline should tie itself (R2).}
+\label{fig:clock}
+\end{figure}
+
+Host timing made RMSNorm appear slower than itself and a Qwen3-4B decoder layer appear faster (2/6, 95\% Clopper--Pearson CI 4.3--77.7\%; Figure~\ref{fig:clock}).
+All six tied on device, with at most 1.7\% spread (0/6, two-sided 95\% upper bound 45.9\%).
+One missing profiler event forces host time for the whole comparison.
+
+\paragraph{Short workloads need more repeats.}
+We ran two copies of the submission between two plain-JAX processes, with no additional comparators.
+Using plain JAX in both roles gave 57 ties and a false win on \texttt{add\_rmsnorm}.
+Its $3.2\,\mu$s decode call shifted by about $0.17\,\mu$s across processes.
+Two of four serial repeats produced false regressions even without competing scoring processes.
+
+Before scoring agent submissions we adopted a second block whenever any device sample in the first plain-JAX process falls below $10\,\mu$s (a threshold chosen post hoc from that $3.2\,\mu$s task; it does not trigger when only a \emph{candidate} is short or high-spread).
+A second session on the same hardware yielded 58 ties in 58 controls (two-sided 95\% Clopper--Pearson upper bound 6.2\%; host concurrency unverified from process logs, Appendix~\ref{app:repro}).
+All 40 resubmitted solutions kept their grades, including six failures, 15 correct submissions with regressions and 19 optimizations.
+These checks reuse inputs on one reservation. Section~\ref{sec:results} changes both.

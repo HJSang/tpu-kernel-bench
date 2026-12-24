@@ -1,0 +1,5 @@
+Implemented one fused Pallas TPU kernel for Q and K. It loads both tensors once, computes shared float32 angles and bf16 cos/sin tables, performs the partial rotation with the required bf16 product rounding, and writes both full outputs once. The 192 pass-through channels remain untouched mathematically. Small token blocks enable memory pipelining; position blocks are selected inside the kernel to satisfy TPU block-layout rules. The inverse-frequency table is a compile-time constant input.
+
+Validated with the supplied CPU correctness harness (`odd_tokens`: error null), `tkb.lower_check` on all three workloads (all errors null), and `scan_solution.py` (clean).
+
+Expected prefill speedup is roughly 2–3x: the baseline makes several full-array passes, while this version approaches the approximately 235 MB minimum Q/K input-plus-output traffic and shares trigonometric work. For decode, fusion removes many tiny operations and shares one launch for Q/K; I expect a modest roughly 1.2–1.6x gain, with fixed kernel overhead limiting the improvement.

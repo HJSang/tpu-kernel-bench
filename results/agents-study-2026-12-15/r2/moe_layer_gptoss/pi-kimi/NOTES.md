@@ -1,0 +1,5 @@
+Approach: decode and the small correctness workload retain the exact dense baseline. Prefill routes are stably sorted by expert, then two Megablox grouped GEMMs compute gate/up and down only for the 16,384 selected routes. Bias addition, GPT-OSS activation roundings, route weighting, inversion to token/slot order, and bf16 accumulation are preserved. A 256-row tile balances MXU work on partial expert tiles against repeated expert-weight reads.
+
+Checked: the static solution scanner passes; TPU v7x lowering succeeds for all three workloads; the supplied CPU correctness check passes; and a reduced-size grouped-versus-dense numerical test agrees (maximum absolute difference 0.000488).
+
+Expected speed: decode is 1.0× because it deliberately uses the baseline. Prefill should be roughly 3–5× faster: grouped execution performs about 5.4× less padded matmul work than the 32-expert dense baseline, while streaming each expert’s weights roughly 2–3 times. Its runtime should therefore be around 2.5–4 ms rather than 13.1 ms, with routing and activation memory traffic accounting for the remaining overhead.

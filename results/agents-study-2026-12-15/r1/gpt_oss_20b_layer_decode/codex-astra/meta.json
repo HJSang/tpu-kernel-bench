@@ -1,0 +1,11 @@
+{
+ "task": "gpt_oss_20b_layer_decode",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797378651.382568,
+ "exit_code": 0,
+ "end": 1797378971.992713,
+ "minutes": 5.3
+}

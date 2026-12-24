@@ -1,0 +1,38 @@
+{
+  "name": "mla_decode_absorbed",
+  "level": 2,
+  "op": "mla_decode_absorbed",
+  "phase": "decode",
+  "models": ["deepseek_v3"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["attention", "operator_fusion", "vmem_tiling", "weight_streaming"],
+  "inputs": {
+    "q_nope": {"shape": ["batch", 128, 128], "dtype": "bfloat16"},
+    "q_pe": {"shape": ["batch", 128, 64], "dtype": "bfloat16"},
+    "w_uk": {"shape": [128, 128, 512], "dtype": "bfloat16"},
+    "w_uv": {"shape": [128, 512, 128], "dtype": "bfloat16"},
+    "c_kv": {"shape": ["batch", "capacity", 512], "dtype": "bfloat16"},
+    "k_pe": {"shape": ["batch", "capacity", 64], "dtype": "bfloat16"},
+    "seq_lens": {"shape": ["batch"], "dtype": "int32"}
+  },
+  "outputs": {
+    "out": {"shape": ["batch", 128, 128], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/mla_decode_absorbed/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 1.2x, 6.1e-05 outside. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_batch_capacity", "timed": false, "axes": {"batch": 2, "capacity": 64},
+     "provenance": "correctness-only: two requests with valid lengths 1 and 37 in a capacity-64 poisoned cache"},
+    {"id": "deepseek_v3_decode_b8_c8192", "timed": true, "axes": {"batch": 8, "capacity": 8192},
+     "provenance": "DeepSeek-V3 absorbed MLA decode, batch 8 and capacity 8192"},
+    {"id": "deepseek_v3_decode_b64_c4096", "timed": true, "axes": {"batch": 64, "capacity": 4096},
+     "provenance": "DeepSeek-V3 absorbed MLA decode, batch 64 and capacity 4096"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/modeling_rope_utils.py",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json"
+  ]
+}

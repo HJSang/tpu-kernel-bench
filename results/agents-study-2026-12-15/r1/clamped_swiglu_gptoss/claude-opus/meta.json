@@ -1,0 +1,11 @@
+{
+ "task": "clamped_swiglu_gptoss",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797377811.5077217,
+ "exit_code": 0,
+ "end": 1797377923.1295562,
+ "minutes": 1.9
+}

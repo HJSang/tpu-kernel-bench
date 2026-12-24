@@ -1,0 +1,11 @@
+{
+ "task": "gdn_decode_conv_state",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797378313.5958252,
+ "exit_code": 0,
+ "end": 1797378355.5222566,
+ "minutes": 0.7
+}

@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen35_27b_b1_4096": "baseline",
+  "qwen35_27b_b4_1024": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen35_27b_b1_4096": 48.19856575,
+  "qwen35_27b_b4_1024": 33.3899435
+ },
+ "error": "qwen35_27b_b1_4096: JaxRuntimeError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `gdn_chunk64` HLO name `gdn_chunk64.1`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 2 is a multiple of 8\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nat location: loc(\"get:\"(\"get/get\"(callsite(\"_kernel.<locals>.body\"(\"<study>/gdn_prefill/pi-kimi__r3/solution.py\":42:13 to :32) at \"_kernel.<locals>.body\"(\"<study>/gdn_prefill/pi-kimi__r3/solution.py\":42:13 to :32)))))\n\nThe MLIR operation involved:\n  %47 = \"xir.vector_load\"(%arg2, %37, %45, %46, %9) <{operandSegmentSizes = array<i32: 1, 4, 0>, strides = array<i32>}> : (memref<1x4096x16x128xbf16, #xir.tiled<(8,128)(2,1),[8192,2,1,1]>, #xir.memory_space<vmem, tc>>, index, index, index, index) -> vector<1x64x1x128xbf16>\n\nfailed to infer layout with initial layouts for body in scf.for op\n\nat location: loc(\"scan:\"(\"scan\"(\"_kernel\"(\"<study>/gdn_prefill/pi-kimi__r3/solution.py\":76:12 to :55))))\n\nThe MLIR operation involved:\n  \n%41 = \"scf.for\"(%11, %8, %10, %40) ({\n^bb0(%arg10: i32, %arg11: vector<128x128xf32>):\n  %43 = \"xir.assume_layout\"(%arg11) {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<128x128xf32>) -> vector<128x128xf32>\n  %44 = \"arith.muli\"(%arg10, %8) <{overflowFlags = #arith.overflow<none>}> {in_layout = [#xir_tc.vpad<\"none\">, #xir_tc.vpad<\"none\">], out_layout = [#xir_tc.vpad<\"none\">]} : (i32, i32) -> i32\n  %45 = \"arith.index_cast\"(%44) {in_layout = [#xir_tc.vpad<\"none\">], out_layout = [#xir_tc.vpad<\"none\">]} : (i32) -> index\n  %46 = \"arith.index_cast\"(%28) {in_layout = [#xir_tc.vpad<\"none\">], out_layout = [#xir_tc.vpad<\"none\">]} : (i32) -> index\n  %47 = \"xir.vector_load\"(%arg2, %37, %45, %46, %9) <{operandSegmentSizes = array<i32: 1, 4, 0>, strides = array<i32>}> : (memref<1x4096x16x128xbf16, #xir",
+ "rung": 0
+}

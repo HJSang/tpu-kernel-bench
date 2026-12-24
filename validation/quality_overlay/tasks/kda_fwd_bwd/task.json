@@ -1,0 +1,62 @@
+{
+  "name": "kda_fwd_bwd",
+  "family": "training",
+  "direction": "forward_and_vjp",
+  "mechanisms": ["recurrent_state", "chunked_scan", "operator_fusion", "custom_vjp", "fp32_accumulation", "variable_length_segments"],
+  "inputs": {
+    "query": {"shape": ["heads", "batch", "time", "key_dim"], "dtype": "bfloat16"},
+    "key": {"shape": ["heads", "batch", "time", "key_dim"], "dtype": "bfloat16"},
+    "value": {"shape": ["heads", "batch", "time", "value_dim"], "dtype": "bfloat16"},
+    "gate": {"shape": ["heads", "batch", "time", "key_dim"], "dtype": "bfloat16"},
+    "beta": {"shape": ["heads", "batch", "time"], "dtype": "bfloat16"},
+    "initial_state": {"shape": ["batch", "segments", "heads", "key_dim", "value_dim"], "dtype": "float32"},
+    "a_log": {"shape": ["heads"], "dtype": "float32"},
+    "delta_time_bias": {"shape": ["gate_bias_size"], "dtype": "float32"},
+    "segment_ids": {"shape": ["batch", "time"], "dtype": "int32"},
+    "dout": {"shape": ["heads", "batch", "time", "value_dim"], "dtype": "bfloat16"},
+    "dfinal_state": {"shape": ["batch", "segments", "heads", "key_dim", "value_dim"], "dtype": "float32"}
+  },
+  "outputs": {
+    "output": {"shape": ["heads", "batch", "time", "value_dim"], "dtype": "bfloat16"},
+    "final_state": {"shape": ["batch", "segments", "heads", "key_dim", "value_dim"], "dtype": "float32"},
+    "dquery": {"shape": ["heads", "batch", "time", "key_dim"], "dtype": "bfloat16"},
+    "dkey": {"shape": ["heads", "batch", "time", "key_dim"], "dtype": "bfloat16"},
+    "dvalue": {"shape": ["heads", "batch", "time", "value_dim"], "dtype": "bfloat16"},
+    "dgate": {"shape": ["heads", "batch", "time", "key_dim"], "dtype": "bfloat16",
+      "tolerance": {"rtol": 0.1, "atol": 0.1, "fraction": 0.9999}},
+    "dbeta": {"shape": ["heads", "batch", "time"], "dtype": "bfloat16",
+      "tolerance": {"rtol": 0.1, "atol": 0.1, "fraction": 0.9999}},
+    "dinitial_state": {"shape": ["batch", "segments", "heads", "key_dim", "value_dim"], "dtype": "float32"},
+    "da_log": {"shape": ["heads"], "dtype": "float32",
+      "tolerance": {"rtol": 0.1, "atol": 0.1, "fraction": 1.0}},
+    "ddelta_time_bias": {"shape": ["gate_bias_size"], "dtype": "float32",
+      "tolerance": {"rtol": 0.1, "atol": 0.1, "fraction": 0.9999}}
+  },
+  "tolerance": {"rtol": 0.05, "atol": 0.05, "fraction": 0.9999,
+    "calibrated": false,
+    "coverage": "provisional public-smoke bounds derived from upstream BF16 test bands; TPU calibration is required"},
+  "workloads": [
+    {"id": "tiny_varlen", "timed": false,
+     "axes": {"heads": 2, "batch": 2, "time": 96, "key_dim": 32, "value_dim": 32,
+       "segments": 4, "gate_bias_size": 64, "lengths": [[24, 40, 24], [32, 16, 32]]},
+     "provenance": "correctness-only varlen, padding, and unused-state smoke case"},
+    {"id": "non_tile_varlen", "timed": false,
+     "axes": {"heads": 2, "batch": 1, "time": 160, "key_dim": 64, "value_dim": 64,
+       "segments": 3, "gate_bias_size": 128, "lengths": [[45, 80, 20]]},
+     "provenance": "Tokamax public varlen test lengths with a padded non-chunk tail, not a production profile"},
+    {"id": "public_training_smoke", "timed": true,
+     "axes": {"heads": 8, "batch": 2, "time": 256, "key_dim": 64, "value_dim": 64,
+       "segments": 2, "gate_bias_size": 512, "lengths": [[128, 128], [160, 96]]},
+     "provenance": "small public-smoke composition of Tokamax test mechanisms, not a production training profile"},
+    {"id": "singleton_and_padding", "timed": false,
+     "axes": {"heads": 2, "batch": 2, "time": 96, "key_dim": 32, "value_dim": 32,
+       "segments": 4, "gate_bias_size": 64, "lengths": [[1, 63, 1], [31, 1, 32]]},
+     "provenance": "correctness-only: singleton segments straddle the 64-token boundary, leaving padding and unused state slots"}
+  ],
+  "sources": [
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/kda/api.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/kda/pallas_mosaic_tpu.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/kda/pallas_mosaic_tpu_kernel_test.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/kda/xla_chunked.py"
+  ]
+}

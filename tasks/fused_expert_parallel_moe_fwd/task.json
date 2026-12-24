@@ -1,0 +1,41 @@
+{
+  "name": "fused_expert_parallel_moe_fwd",
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["expert_parallelism", "routing", "collectives", "grouped_matmul", "operator_fusion", "static_shape_buckets"],
+  "inputs": {
+    "x": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"},
+    "w1": {"shape": ["experts", "hidden", "two_intermediate"], "dtype": "bfloat16"},
+    "w2": {"shape": ["experts", "intermediate", "hidden"], "dtype": "bfloat16"},
+    "gating": {"shape": ["tokens", "experts"], "dtype": "float32"}
+  },
+  "outputs": {
+    "output": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.03, "atol": 0.03, "fraction": 0.9999,
+    "calibrated": false,
+    "coverage": "provisional public-smoke bound; must be calibrated on TPU before any result is reported"},
+  "workloads": [
+    {"id": "tiny", "timed": false,
+     "axes": {"tokens": 32, "hidden": 128, "intermediate": 64, "two_intermediate": 128,
+       "experts": 8, "topk": 4, "capacity": 128, "ep": 8, "routing": "random"},
+     "provenance": "correctness-only public smoke case"},
+    {"id": "near_tie_and_empty_experts", "timed": false,
+     "axes": {"tokens": 32, "hidden": 128, "intermediate": 64, "two_intermediate": 128,
+       "experts": 8, "topk": 4, "capacity": 128, "ep": 8, "routing": "near_tie"},
+     "provenance": "correctness-only near-cutoff routing case; not an exact-tie ordering contract"},
+    {"id": "public_mesh_small", "timed": true,
+     "axes": {"tokens": 256, "hidden": 512, "intermediate": 256, "two_intermediate": 512,
+       "experts": 32, "topk": 4, "capacity": 128, "ep": 8, "routing": "random"},
+     "provenance": "Tokamax public eight-device SMALL test geometry, not a production profile"},
+    {"id": "public_mesh_imbalanced", "timed": true,
+     "axes": {"tokens": 256, "hidden": 512, "intermediate": 256, "two_intermediate": 512,
+       "experts": 32, "topk": 4, "capacity": 128, "ep": 8, "routing": "skewed"},
+     "provenance": "synthetic routing imbalance on the Tokamax public SMALL geometry, not a measured serving distribution"}
+  ],
+  "sources": [
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/experimental/fused_moe/layer.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/experimental/fused_moe/test_fused_ep_moe_v2.py",
+    "https://github.com/vllm-project/vllm-torchtpu/blob/cd6782f/src/vllm_torchtpu/layers/adapter/fused_moe_ep.py"
+  ]
+}

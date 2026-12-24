@@ -1,0 +1,13 @@
+{
+ "task": "mxfp4_linear_gptoss",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "odd_tokens": {
+   "error": null
+  }
+ }
+}

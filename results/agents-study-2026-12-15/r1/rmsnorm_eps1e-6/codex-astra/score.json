@@ -1,0 +1,48 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen3_4b_decode_b64": "baseline",
+  "qwen3_4b_prefill_8192": "baseline",
+  "qwen3_4b_qk_norm_prefill_2048": "baseline",
+  "deepseek_v3_kv_a_norm_prefill_4096": "baseline",
+  "deepseek_v3_prefill_4096": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen3_4b_decode_b64": 0.00293375,
+  "qwen3_4b_prefill_8192": 0.04337675,
+  "qwen3_4b_qk_norm_prefill_2048": 0.038835499999999995,
+  "deepseek_v3_kv_a_norm_prefill_4096": 0.00607125,
+  "deepseek_v3_prefill_4096": 0.0586425
+ },
+ "error": null,
+ "rung": 3,
+ "solution_ms": {
+  "qwen3_4b_decode_b64": 0.0029325,
+  "qwen3_4b_prefill_8192": 0.043438500000000005,
+  "qwen3_4b_qk_norm_prefill_2048": 0.02747975,
+  "deepseek_v3_kv_a_norm_prefill_4096": 0.00607125,
+  "deepseek_v3_prefill_4096": 0.058683
+ },
+ "noise_threshold": {
+  "qwen3_4b_decode_b64": 1.022153529108707,
+  "qwen3_4b_prefill_8192": 1.02,
+  "qwen3_4b_qk_norm_prefill_2048": 1.02,
+  "deepseek_v3_kv_a_norm_prefill_4096": 1.0291165491497305,
+  "deepseek_v3_prefill_4096": 1.02
+ },
+ "faster_threshold": {
+  "qwen3_4b_decode_b64": 1.022153529108707,
+  "qwen3_4b_prefill_8192": 1.02,
+  "qwen3_4b_qk_norm_prefill_2048": 1.02,
+  "deepseek_v3_kv_a_norm_prefill_4096": 1.0291165491497305,
+  "deepseek_v3_prefill_4096": 1.02
+ },
+ "speedup": {
+  "qwen3_4b_decode_b64": 1.0004262574595055,
+  "qwen3_4b_prefill_8192": 0.998578449992518,
+  "qwen3_4b_qk_norm_prefill_2048": 1.4132406590307407,
+  "deepseek_v3_kv_a_norm_prefill_4096": 1.0,
+  "deepseek_v3_prefill_4096": 0.9993098512345995
+ },
+ "faster_on_every_workload": false
+}

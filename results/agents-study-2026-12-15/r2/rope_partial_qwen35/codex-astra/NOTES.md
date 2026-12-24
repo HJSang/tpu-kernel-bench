@@ -1,0 +1,5 @@
+I compute signed float32 angles once for Q and K and round cosine and sine to bf16. A single Pallas kernel processes up to 128 tokens per block in groups of 16. Each lane permutation swaps the two rotary halves for two heads at once. The products and sum use bf16. A mask preserves channels 64–127, and the kernel copies channels 128–255 directly.
+
+The scanner and four seven-token CPU harness cases passed. I also checked zero rotation and bitwise preservation of the unrotated channels. All three shapes passed TPU lowering and offline TPU7x compilation with libtpu 0.0.53.1. Peak scoped VMEM was 6.65 MiB.
+
+I expect **2–3× for prefill**. Offline compilation showed temporary HBM allocation falling from 201.5 MB to zero. The 235 MB of input and output traffic alone takes about 84 µs at 2.8 TB/s. I expect **1.3–1.7× for decode** because one block replaces separate rotation, slicing and concatenation kernels, though fixed overhead limits the gain. These estimates are unmeasured. An optional static profiler failed on prototype bf16 instructions, so I used normal compilation and inspected the generated code.

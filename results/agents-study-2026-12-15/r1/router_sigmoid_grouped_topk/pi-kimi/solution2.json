@@ -1,0 +1,84 @@
+{
+ "task": "router_sigmoid_grouped_topk",
+ "impl": "<study>/router_sigmoid_grouped_topk/pi-kimi__r1/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "odd_tokens": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_router_kernel` HLO name `run.1`: infer-vector-layout: non-noop i1 reshape is unsupported\n\nThe MLIR operation involved:\n  %67 = \"xir.reshape\"(%66) : (vector<32x8xi1>) -> vector<32x8x1xi1>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "deepseek_v3_decode_b64": {
+   "error": null,
+   "samples_ms": [
+    0.6591529963770881,
+    0.3092960032518022,
+    0.28811000083805993,
+    0.2853719997801818,
+    0.2909059985540807,
+    0.2715149967116304,
+    0.27215699810767546,
+    0.284451998595614,
+    0.26710599922807887,
+    0.2700850018300116,
+    0.273122001090087,
+    0.27589700039243326,
+    0.2596790000097826,
+    0.26248799986205995,
+    0.26679199800128117,
+    0.2647060027811676,
+    0.26572999922791496,
+    0.2630749950185418,
+    0.2668609959073365,
+    0.2650200040079653,
+    0.2545930037740618,
+    0.2641969986143522,
+    0.2677769953152165,
+    0.26220399740850553,
+    0.25800400180742145,
+    0.2763510055956431,
+    0.27258600312052295,
+    0.26262599567417055,
+    0.25577100313967094,
+    0.266190996626392
+   ],
+   "device_samples_ms": [
+    0.045467,
+    0.045529,
+    0.045508,
+    0.045433,
+    0.045474,
+    0.045565,
+    0.04545,
+    0.045525,
+    0.045431,
+    0.045508,
+    0.045443,
+    0.045522,
+    0.045498,
+    0.04552,
+    0.045473,
+    0.045672,
+    0.045565,
+    0.045532,
+    0.045573,
+    0.04548,
+    0.04569,
+    0.045532,
+    0.04552,
+    0.045522,
+    0.045427,
+    0.045448,
+    0.045477,
+    0.045541,
+    0.045553,
+    0.045499
+   ]
+  },
+  "deepseek_v3_prefill_8192": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_router_kernel` HLO name `run.1`: infer-vector-layout: non-noop i1 reshape is unsupported\n\nThe MLIR operation involved:\n  %67 = \"xir.reshape\"(%66) : (vector<32x8xi1>) -> vector<32x8x1xi1>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

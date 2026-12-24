@@ -1,0 +1,11 @@
+{
+ "task": "llama31_8b_layer_prefill",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797379278.0328841,
+ "exit_code": 0,
+ "end": 1797379507.6060123,
+ "minutes": 3.8
+}

@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "llama1b_b1_ctx2048": "baseline",
+  "llama1b_b8_ctx2048": "baseline",
+  "llama1b_b1_ctx8192": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "llama1b_b1_ctx2048": 1.13341925,
+  "llama1b_b8_ctx2048": 1.64225075,
+  "llama1b_b1_ctx8192": 1.3078475
+ },
+ "error": "tiny: JaxRuntimeError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 1 is a multiple of 2\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nat location: loc(\"get:\"(\"get/get\"(callsite(\"_kernel.<locals>.score_b.<locals>.compute.<locals>.score_kv\"(\"<study>/dense_decoder_stack_decode/pi-kimi__r1/solution.py\":128:27 to :47) at \"_kernel.<locals>.score_b.<locals>.compute.<locals>.score_kv\"(\"<study>/dense_decoder_stack_decode/pi-kimi__r1/solution.py\":128:27 to :47)))))\n\nThe MLIR operation involved:\n  %678 = \"xir.vector_load\"(%arg33, %28, %677, %28) <{operandSegmentSizes = array<i32: 1, 3, 0>, strides = array<i32>}> : (memref<128x2x64xbf16, #xir.tiled<(2,128)(2,1),[1,1,1]>, #xir.memory_space<vmem, tc>>, index, index, index) -> vector<128x1x64xbf16>\n\nfailed to infer layout with initial layouts for body in scf.for op\n\nat location: loc(\"scan:\"(\"scan\"(callsite(\"_kernel.<locals>.score_b.<locals>.compute\"(\"<study>/dense_decoder_stack_decode/pi-kimi__r1/solution.py\":132:16 to :57) at callsite(\"_kernel.<locals>.pipe1\"(\"<study>/dense_decoder_stack_decode/pi-kimi__r1/solution.py\":48:12 to :31) at \"_kernel.<locals>.score_b\"(\"<study>/dense_decoder_stack_decode/pi-kimi__r1/solution.py\":133:12 to 134:47))))))\n\nThe MLIR operation involved:\n  \n\"scf.for\"(%27, %25, %23) ({\n^bb0(%arg59: i32):\n  %677 = \"arith.index_cast\"(%arg59) {in_layout = [#xir_tc.vpad<\"none\">], out_layout = [#xir_tc.vpad<\"none\">]} : (i32) -> index\n  %678 = \"xir.vector_load\"(%arg33, %28, %677, %28) <{operandSegmentSizes = array<i32: 1, 3, 0>, strides = array<i32>}> : (memref<128x2x64xbf16, #xir.tiled<(2,128)(2,1),[1,1,1]>, #xir.memory_space<vmem, tc>>, index, index, index) -> vector<128x1x64xbf16>\n  %679",
+ "rung": 0
+}

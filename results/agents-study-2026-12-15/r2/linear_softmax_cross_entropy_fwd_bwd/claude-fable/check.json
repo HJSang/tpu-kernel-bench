@@ -1,0 +1,19 @@
+{
+ "task": "linear_softmax_cross_entropy_fwd_bwd",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "tiny": {
+   "error": null
+  },
+  "non_tile_small": {
+   "error": null
+  },
+  "large_logits": {
+   "error": null
+  }
+ }
+}

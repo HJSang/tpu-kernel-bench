@@ -1,0 +1,5 @@
+Approach: retained the baseline’s XLA bf16/float32-accumulating projection and MLP GEMMs, which are dominated by unavoidable weight streaming. Replaced the recurrent section with one Pallas TPU kernel that processes 24 value heads (eight repeated Q/K heads) per program. It performs Q/K normalization, decay, prediction, delta/state update, output projection, and gated RMS norm while keeping each state tile in VMEM. This avoids materializing repeated Q/K arrays, intermediate states, predictions, and pre-norm outputs, and reads/writes each recurrent state once. Tile VMEM use is only a few MiB, below the 32 MiB default.
+
+Checked: solution scanner passes; TPU v7x lowering reports null errors for odd batch, B8, and B64; all four odd-batch CPU input sets pass the reference check.
+
+Expected speedup (not device-measured): approximately 1.02–1.06x on B8 and 1.10–1.25x on B64. B8 is close to the full-layer HBM weight-streaming floor, leaving limited headroom. B64 has 402 MB of unavoidable recurrent-state read/write traffic, so eliminating extra state passes and intermediate kernels should provide a larger gain.

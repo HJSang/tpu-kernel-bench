@@ -1,0 +1,11 @@
+{
+ "task": "rope_yarn_interleaved_deepseek",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797381496.9063327,
+ "exit_code": 0,
+ "end": 1797382079.7997231,
+ "minutes": 9.7
+}

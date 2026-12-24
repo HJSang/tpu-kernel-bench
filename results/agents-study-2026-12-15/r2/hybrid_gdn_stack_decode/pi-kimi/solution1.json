@@ -1,0 +1,26 @@
+{
+ "task": "hybrid_gdn_stack_decode",
+ "impl": "<study>/hybrid_gdn_stack_decode/pi-kimi__r2/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "tiny": {
+   "error": null
+  },
+  "boundary": {
+   "error": null
+  },
+  "qwen35_2b_b1_ctx4096": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `gqa_decode` HLO name `gqa_decode.6`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %16 = \"xir.vector_load\"(%arg7, %15) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<1xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "qwen35_2b_b8_ctx4096": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `gqa_decode` HLO name `gqa_decode.6`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %16 = \"xir.vector_load\"(%arg7, %15) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<8xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "qwen35_2b_b32_ctx1024": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `gqa_decode` HLO name `gqa_decode.6`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %16 = \"xir.vector_load\"(%arg7, %15) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<32xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

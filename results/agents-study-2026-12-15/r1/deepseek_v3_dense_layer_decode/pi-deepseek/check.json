@@ -1,0 +1,13 @@
+{
+ "task": "deepseek_v3_dense_layer_decode",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "odd_batch_latent_cache": {
+   "error": null
+  }
+ }
+}

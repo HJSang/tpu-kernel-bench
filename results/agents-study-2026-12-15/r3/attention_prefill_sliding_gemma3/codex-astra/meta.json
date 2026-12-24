@@ -1,0 +1,11 @@
+{
+ "task": "attention_prefill_sliding_gemma3",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797377884.9272208,
+ "exit_code": 0,
+ "end": 1797378089.8350854,
+ "minutes": 3.4
+}

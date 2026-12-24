@@ -1,0 +1,19 @@
+{
+ "task": "moe_router_topk_decode",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "exact_cutoff_tie_t1": {
+   "error": null
+  },
+  "exact_cutoff_tie_t8": {
+   "error": null
+  },
+  "glm288_t4": {
+   "error": null
+  }
+ }
+}

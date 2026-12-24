@@ -1,0 +1,11 @@
+{
+ "task": "qwen35_27b_gdn_layer_decode",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797380435.4425101,
+ "exit_code": 0,
+ "end": 1797380815.5346892,
+ "minutes": 6.3
+}

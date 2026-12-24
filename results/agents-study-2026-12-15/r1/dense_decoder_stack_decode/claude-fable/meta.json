@@ -1,0 +1,11 @@
+{
+ "task": "dense_decoder_stack_decode",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797377981.132302,
+ "exit_code": 0,
+ "end": 1797378965.7525132,
+ "minutes": 16.4
+}

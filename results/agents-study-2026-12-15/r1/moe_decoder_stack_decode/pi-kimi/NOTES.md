@@ -1,0 +1,5 @@
+Approach: kept the baseline implementation unchanged for batch 1 and batch 8, including full-float32 activation/weight matmuls and its selected-expert gathers. For batch 32, where most experts are selected, switched the expert MLP to dense all-expert gate, up, and down matmuls. Each expert weight slab is therefore read once per layer rather than gathered once per token; only the top-k expert outputs are gathered and combined afterward.
+
+Checked: the solution scanner passes; both CPU correctness-only workloads pass; and TPU v7x lowering succeeds for all five workloads.
+
+Expected speed: batch 1 and batch 8 should match the baseline because they use identical operations. Batch 32 should be substantially faster than 27.94 ms: expert-weight traffic falls from up to 19.3 GB to 9.7 GB across eight layers, with dense XLA matmuls replacing the large gathered-weight path. The added arithmetic is small relative to v7x MXU throughput, so I expect roughly a 2–3x workload speedup, subject to XLA’s actual fusion and scheduling.

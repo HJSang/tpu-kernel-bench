@@ -1,0 +1,11 @@
+{
+ "task": "linear_softmax_cross_entropy_fwd_bwd",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797379083.2237487,
+ "exit_code": 0,
+ "end": 1797379692.9315004,
+ "minutes": 10.2
+}

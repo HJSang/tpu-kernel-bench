@@ -1,0 +1,465 @@
+{
+ "full": {
+  "totals": {
+   "best": {
+    "n": 260,
+    "selected": 195,
+    "fallback": 65,
+    "regression": 10,
+    "tie": 4,
+    "gain": 181,
+    "severe": 10
+   },
+   "gm5": {
+    "n": 260,
+    "selected": 181,
+    "fallback": 79,
+    "regression": 7,
+    "tie": 0,
+    "gain": 174,
+    "severe": 7
+   },
+   "simple": {
+    "n": 260,
+    "selected": 188,
+    "fallback": 72,
+    "regression": 0,
+    "tie": 4,
+    "gain": 184,
+    "severe": 0
+   },
+   "fixed": {
+    "n": 260,
+    "selected": 185,
+    "fallback": 75,
+    "regression": 0,
+    "tie": 1,
+    "gain": 184,
+    "severe": 0
+   },
+   "r3": {
+    "n": 260,
+    "selected": 184,
+    "fallback": 76,
+    "regression": 0,
+    "tie": 0,
+    "gain": 184,
+    "severe": 0
+   },
+   "agg": {
+    "n": 260,
+    "selected": 171,
+    "fallback": 89,
+    "regression": 1,
+    "tie": 0,
+    "gain": 170,
+    "severe": 0
+   }
+  },
+  "changed": [
+   {
+    "task": "llama31_8b_layer_prefill",
+    "agent": "claude-opus",
+    "best": {
+     "id": 347,
+     "mean": 1.0130806880853358,
+     "worst_latency": 1.067581382819343,
+     "grade": 1
+    },
+    "simple": null
+   },
+   {
+    "task": "qkv_proj_qknorm_rope",
+    "agent": "claude-opus",
+    "best": {
+     "id": 481,
+     "mean": 1.3827429816365595,
+     "worst_latency": 1.2073389946073267,
+     "grade": 1
+    },
+    "simple": null
+   },
+   {
+    "task": "qkv_proj_qknorm_rope",
+    "agent": "pi-kimi",
+    "best": {
+     "id": 492,
+     "mean": 1.1241879812096927,
+     "worst_latency": 1.1974866022910395,
+     "grade": 1
+    },
+    "simple": null
+   },
+   {
+    "task": "ragged_gather_reduce",
+    "agent": "claude-fable",
+    "best": {
+     "id": 528,
+     "mean": 1.3038747652715452,
+     "worst_latency": 1.252741250441156,
+     "grade": 1
+    },
+    "simple": {
+     "id": 530,
+     "mean": 1.1164716278666904,
+     "worst_latency": 1.000075166493784,
+     "grade": 3
+    }
+   },
+   {
+    "task": "ragged_gather_reduce",
+    "agent": "pi-deepseek",
+    "best": {
+     "id": 536,
+     "mean": 1.3528015403228237,
+     "worst_latency": 1.1884839204552369,
+     "grade": 1
+    },
+    "simple": null
+   },
+   {
+    "task": "rmsnorm_one_plus_w_gemma3",
+    "agent": "claude-opus",
+    "best": {
+     "id": 585,
+     "mean": 1.1933292844753802,
+     "worst_latency": 1.1119838581826043,
+     "grade": 1
+    },
+    "simple": null
+   },
+   {
+    "task": "rmsnorm_one_plus_w_gemma3",
+    "agent": "pi-kimi",
+    "best": {
+     "id": 597,
+     "mean": 1.0034493132257039,
+     "worst_latency": 1.0791692950810616,
+     "grade": 1
+    },
+    "simple": null
+   },
+   {
+    "task": "rope_partial_qwen35",
+    "agent": "claude-opus",
+    "best": {
+     "id": 630,
+     "mean": 1.529268943674819,
+     "worst_latency": 1.0888599913307326,
+     "grade": 1
+    },
+    "simple": {
+     "id": 632,
+     "mean": 1.1890314146919585,
+     "worst_latency": 0.9152435167615434,
+     "grade": 3
+    }
+   },
+   {
+    "task": "rope_partial_qwen35",
+    "agent": "pi-kimi",
+    "best": {
+     "id": 643,
+     "mean": 1.57829640285502,
+     "worst_latency": 1.0729754250325432,
+     "grade": 1
+    },
+    "simple": {
+     "id": 642,
+     "mean": 1.0250329164677332,
+     "worst_latency": 1.0168100231726955,
+     "grade": 3
+    }
+   },
+   {
+    "task": "silu_and_mul",
+    "agent": "claude-opus",
+    "best": {
+     "id": 722,
+     "mean": 1.0050576303421521,
+     "worst_latency": 1.1017869907076485,
+     "grade": 1
+    },
+    "simple": null
+   }
+  ],
+  "fixed_vs_adaptive": 1
+ },
+ "short_tasks": [
+  "add_rmsnorm",
+  "gelu_tanh_and_mul",
+  "gemma3_sandwich_norm",
+  "rmsnorm_eps1e-5",
+  "rmsnorm_one_plus_w_gemma3",
+  "rmsnorm_one_plus_w_qwen35",
+  "rope_llama3",
+  "rope_partial_qwen35",
+  "rope_yarn_gptoss",
+  "router_topk_softmax_gptoss",
+  "scaled_embedding_gemma3",
+  "silu_and_mul"
+ ],
+ "forward": {
+  "totals": {
+   "best": {
+    "n": 60,
+    "selected": 41,
+    "fallback": 19,
+    "regression": 6,
+    "tie": 4,
+    "gain": 31,
+    "severe": 6
+   },
+   "gm5": {
+    "n": 60,
+    "selected": 31,
+    "fallback": 29,
+    "regression": 3,
+    "tie": 0,
+    "gain": 28,
+    "severe": 3
+   },
+   "simple": {
+    "n": 60,
+    "selected": 37,
+    "fallback": 23,
+    "regression": 1,
+    "tie": 4,
+    "gain": 32,
+    "severe": 0
+   },
+   "fixed": {
+    "n": 60,
+    "selected": 35,
+    "fallback": 25,
+    "regression": 1,
+    "tie": 2,
+    "gain": 32,
+    "severe": 0
+   },
+   "r3": {
+    "n": 60,
+    "selected": 35,
+    "fallback": 25,
+    "regression": 1,
+    "tie": 2,
+    "gain": 32,
+    "severe": 0
+   },
+   "agg": {
+    "n": 60,
+    "selected": 26,
+    "fallback": 34,
+    "regression": 2,
+    "tie": 0,
+    "gain": 24,
+    "severe": 0
+   }
+  },
+  "changed": [
+   {
+    "task": "rmsnorm_one_plus_w_gemma3",
+    "agent": "claude-opus",
+    "best": {
+     "id": 585,
+     "mean": 1.1937524635782502,
+     "worst_latency": 1.1092660484508663,
+     "grade": 1
+    },
+    "simple": null
+   },
+   {
+    "task": "rmsnorm_one_plus_w_gemma3",
+    "agent": "pi-kimi",
+    "best": {
+     "id": 597,
+     "mean": 1.0029023174809382,
+     "worst_latency": 1.0794617258965904,
+     "grade": 1
+    },
+    "simple": null
+   },
+   {
+    "task": "rmsnorm_one_plus_w_qwen35",
+    "agent": "pi-kimi",
+    "best": {
+     "id": 612,
+     "mean": 0.9953147959022897,
+     "worst_latency": 1.0906237598758972,
+     "grade": 1
+    },
+    "simple": null
+   },
+   {
+    "task": "rope_partial_qwen35",
+    "agent": "claude-opus",
+    "best": {
+     "id": 630,
+     "mean": 1.5234253268252762,
+     "worst_latency": 1.0972293993719444,
+     "grade": 1
+    },
+    "simple": {
+     "id": 632,
+     "mean": 1.193649179573787,
+     "worst_latency": 0.9065515888583758,
+     "grade": 3
+    }
+   },
+   {
+    "task": "rope_partial_qwen35",
+    "agent": "pi-kimi",
+    "best": {
+     "id": 643,
+     "mean": 1.5769112070857658,
+     "worst_latency": 1.0746304055656573,
+     "grade": 1
+    },
+    "simple": {
+     "id": 642,
+     "mean": 1.0194540136727632,
+     "worst_latency": 1.0281214406346961,
+     "grade": 1
+    }
+   },
+   {
+    "task": "silu_and_mul",
+    "agent": "claude-opus",
+    "best": {
+     "id": 722,
+     "mean": 1.004553346656475,
+     "worst_latency": 1.1030021443888494,
+     "grade": 1
+    },
+    "simple": null
+   }
+  ],
+  "fixed_vs_adaptive": 0
+ },
+ "reverse": {
+  "totals": {
+   "best": {
+    "n": 60,
+    "selected": 38,
+    "fallback": 22,
+    "regression": 5,
+    "tie": 0,
+    "gain": 33,
+    "severe": 5
+   },
+   "gm5": {
+    "n": 60,
+    "selected": 31,
+    "fallback": 29,
+    "regression": 3,
+    "tie": 0,
+    "gain": 28,
+    "severe": 3
+   },
+   "simple": {
+    "n": 60,
+    "selected": 35,
+    "fallback": 25,
+    "regression": 0,
+    "tie": 0,
+    "gain": 35,
+    "severe": 0
+   },
+   "fixed": {
+    "n": 60,
+    "selected": 32,
+    "fallback": 28,
+    "regression": 0,
+    "tie": 0,
+    "gain": 32,
+    "severe": 0
+   },
+   "r3": {
+    "n": 60,
+    "selected": 32,
+    "fallback": 28,
+    "regression": 0,
+    "tie": 0,
+    "gain": 32,
+    "severe": 0
+   },
+   "agg": {
+    "n": 60,
+    "selected": 26,
+    "fallback": 34,
+    "regression": 1,
+    "tie": 0,
+    "gain": 25,
+    "severe": 0
+   }
+  },
+  "changed": [
+   {
+    "task": "rmsnorm_one_plus_w_gemma3",
+    "agent": "claude-opus",
+    "best": {
+     "id": 585,
+     "mean": 1.1910523026133364,
+     "worst_latency": 1.1188305109277752,
+     "grade": 1
+    },
+    "simple": null
+   },
+   {
+    "task": "rmsnorm_one_plus_w_gemma3",
+    "agent": "pi-kimi",
+    "best": {
+     "id": 597,
+     "mean": 1.0041751455386856,
+     "worst_latency": 1.0786797014855973,
+     "grade": 1
+    },
+    "simple": null
+   },
+   {
+    "task": "rope_partial_qwen35",
+    "agent": "claude-opus",
+    "best": {
+     "id": 630,
+     "mean": 1.5385532310617935,
+     "worst_latency": 1.075214205404567,
+     "grade": 1
+    },
+    "simple": {
+     "id": 632,
+     "mean": 1.18547122901617,
+     "worst_latency": 0.921766134490584,
+     "grade": 3
+    }
+   },
+   {
+    "task": "rope_partial_qwen35",
+    "agent": "pi-kimi",
+    "best": {
+     "id": 643,
+     "mean": 1.5787758188302983,
+     "worst_latency": 1.0726792333780266,
+     "grade": 1
+    },
+    "simple": {
+     "id": 642,
+     "mean": 1.026433583843751,
+     "worst_latency": 1.0141548382023355,
+     "grade": 3
+    }
+   },
+   {
+    "task": "silu_and_mul",
+    "agent": "claude-opus",
+    "best": {
+     "id": 722,
+     "mean": 1.0044712183015443,
+     "worst_latency": 1.103680366604611,
+     "grade": 1
+    },
+    "simple": null
+   }
+  ],
+  "fixed_vs_adaptive": 0
+ }
+}

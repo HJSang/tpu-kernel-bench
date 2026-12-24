@@ -1,0 +1,11 @@
+{
+ "task": "ragged_gather_reduce",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797380501.0036743,
+ "exit_code": 0,
+ "end": 1797381065.3767977,
+ "minutes": 9.4
+}

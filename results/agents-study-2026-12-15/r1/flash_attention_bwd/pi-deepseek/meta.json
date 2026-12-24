@@ -1,0 +1,11 @@
+{
+ "task": "flash_attention_bwd",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797378159.6606123,
+ "exit_code": 0,
+ "end": 1797378334.3971763,
+ "minutes": 2.9
+}

@@ -1,0 +1,11 @@
+{
+ "task": "lightning_indexer_fwd",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797379389.2480636,
+ "exit_code": 0,
+ "end": 1797379753.1135447,
+ "minutes": 6.1
+}

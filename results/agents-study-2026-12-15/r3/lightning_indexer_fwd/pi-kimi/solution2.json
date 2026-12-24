@@ -1,0 +1,23 @@
+{
+ "task": "lightning_indexer_fwd",
+ "impl": "<study>/lightning_indexer_fwd/pi-kimi__r3/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "mixed_tiny": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %23 = \"xir.vector_load\"(%arg6, %22) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<4xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "partial_last_page": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %23 = \"xir.vector_load\"(%arg6, %22) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<3xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "decode_h64": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %23 = \"xir.vector_load\"(%arg6, %22) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<13xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "mixed_h64": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %27 = \"xir.vector_load\"(%arg6, %26) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<13xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

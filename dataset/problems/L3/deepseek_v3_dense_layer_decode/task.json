@@ -1,0 +1,53 @@
+{
+  "name": "deepseek_v3_dense_layer_decode",
+  "level": 3,
+  "op": "mla_dense_decoder_layer",
+  "phase": "decode",
+  "models": ["deepseek_v3"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["multi_head_latent_attention", "kv_cache", "yarn_rope", "operator_fusion", "weight_streaming"],
+  "inputs": {
+    "x": {"shape": ["batch", 7168], "dtype": "bfloat16"},
+    "seq_lens": {"shape": ["batch"], "dtype": "int32"},
+    "c_kv_cache": {"shape": ["batch", "capacity", 512], "dtype": "bfloat16"},
+    "k_pe_cache": {"shape": ["batch", "capacity", 64], "dtype": "bfloat16"},
+    "input_norm": {"shape": [7168], "dtype": "bfloat16"},
+    "post_attention_norm": {"shape": [7168], "dtype": "bfloat16"},
+    "w_qa": {"shape": [7168, 1536], "dtype": "bfloat16"},
+    "q_norm": {"shape": [1536], "dtype": "bfloat16"},
+    "w_qb": {"shape": [1536, 24576], "dtype": "bfloat16"},
+    "w_kva": {"shape": [7168, 576], "dtype": "bfloat16"},
+    "kv_norm": {"shape": [512], "dtype": "bfloat16"},
+    "w_kvb": {"shape": [512, 32768], "dtype": "bfloat16"},
+    "wo": {"shape": [16384, 7168], "dtype": "bfloat16"},
+    "w_gate": {"shape": [7168, 18432], "dtype": "bfloat16"},
+    "w_up": {"shape": [7168, 18432], "dtype": "bfloat16"},
+    "w_down": {"shape": [18432, 7168], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "hidden": {"shape": ["batch", 7168], "dtype": "bfloat16"},
+    "new_c_kv": {"shape": ["batch", 512], "dtype": "bfloat16"},
+    "new_k_pe": {"shape": ["batch", 64], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.03, "atol": 0.03, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/deepseek_v3_dense_layer_decode/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: hidden worst 1.3x, 1.7e-05 outside; new_c_kv worst 0.45x; new_k_pe worst 0.64x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_batch_latent_cache", "timed": false,
+     "axes": {"batch": 2, "capacity": 64, "seq_lens": [0, 63]},
+     "provenance": "correctness-only DeepSeek-V3 dense layer: empty and partial latent caches"},
+    {"id": "decode_b8_ctx4096", "timed": true,
+     "axes": {"batch": 8, "capacity": 4096, "seq_lens": [0, 63, 511, 1024, 2047, 3071, 4095, 4096]},
+     "provenance": "DeepSeek-V3 layer 0-2 type at decode, batch 8 with uneven contexts"},
+    {"id": "decode_b32_ctx4096", "timed": true,
+     "axes": {"batch": 32, "capacity": 4096, "seq_lens": [0, 1, 31, 63, 127, 255, 511, 1023, 2047, 4095, 4096, 17, 33, 65, 129, 257, 513, 1025, 2049, 4094, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4050, 4077, 4093, 2]},
+     "provenance": "DeepSeek-V3 layer 0-2 type at decode, batch 32 with latent caches up to 4096"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/deepseek_v3/configuration_deepseek_v3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/modeling_rope_utils.py",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "task": "router_sigmoid_grouped_topk",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797381408.5435405,
+ "exit_code": 0,
+ "end": 1797381728.9545107,
+ "minutes": 5.3
+}

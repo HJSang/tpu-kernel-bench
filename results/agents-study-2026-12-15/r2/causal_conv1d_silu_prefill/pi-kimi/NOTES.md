@@ -1,0 +1,5 @@
+Implemented one fused Pallas TPU kernel over `[batch, channel/128]` program grids. Each program loads a complete token strip for 128 channels, concatenates the three BF16 history entries in VMEM, performs the four float32 multiply-accumulates, applies the required BF16 rounding and float32 SiLU, and writes both the output and updated state. This avoids materializing the baseline’s concatenated input and shifted convolution intermediates in HBM. The 128-channel tiles match the TPU vector width; the largest strip is 2 MiB, leaving room for double buffering and scratch within scoped VMEM.
+
+Checked `scan_solution.py`, the official CPU correctness workload, and TPU v7x lowering for every workload. Additional 8- and 16-token CPU tests matched the baseline bit-for-bit for both outputs.
+
+Expected speedup is roughly 1.5–2x on `b1_8192` and 2–3x on `b8_2048`: both timed cases move about 336 MiB of essential input/output data, while the baseline also materializes and rereads several large intermediates. Actual gains may be lower if SiLU vector math or noncontiguous strip DMA becomes limiting.

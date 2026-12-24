@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "gpt_oss_20b_gate_up_decode_b64": "baseline",
+  "gpt_oss_20b_gate_up_prefill_4096": "baseline",
+  "gpt_oss_20b_down_prefill_4096": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "gpt_oss_20b_gate_up_decode_b64": 0.63982525,
+  "gpt_oss_20b_gate_up_prefill_4096": 0.8262095,
+  "gpt_oss_20b_down_prefill_4096": 0.22223900000000002
+ },
+ "error": "gpt_oss_20b_gate_up_decode_b64: JaxRuntimeError: RESOURCE_EXHAUSTED: XLA:TPU compile permanent error. Ran out of memory in memory space vmem. Used 65.61M of 63.94M vmem. Exceeded vmem capacity by 1.68M.\n\nProgram vmem requirement 65.61M:\n    scoped           65.61M\n\n  Largest program allocations in vmem:\n\n  1. Size: 59.58M\n     XLA label: register allocator spill slots in HLO :: run.1\n     Allocation type: scoped\n     ==========================\n\n  2. Size: 3.00M\n     Operator: op_name=\"jit(run)/pallas_call\"\n     Shape: u8[3145728]{0}\n     Unpadded size: 3.00M\n     Tag: input window allocation for operator input 1. The window shape is u8[128,90,16], while the full shape is u8[5760,90,16]. The u8 shape/size shown above represents the raw byte size of this window in VMEM. This allocation has 2 buffering levels.\n     XLA label: run.1 = custom-call(copy.3.xr, copy.4.wr, copy.5.sr, reshape.5.br.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[64,90,32]{2,1,0}, u8[5760,90,16]{2,1,0}, u8[5760,90,1]{2,1,0}, bf16[5760,1]{1,0}}, frontend_attributes={kernel_metadata={}}\n     Allocation type: scoped\n     ==========================\n\n  3. Size: 3.00M\n     Operator: op_name=\"jit(run)/pallas_call\"\n     Shape: u8[3145728]{0}\n     Unpadded size: 3.00M\n     Tag: input window allocation for operator input 2. The window shape is u8[128,90,1], while the full shape is u8[5760,90,1]. The u8 shape/size shown above represents the raw byte size of this window in VMEM. This allocation has 2 buffering levels.\n     XLA label: run.1 = custom-call(copy.3.xr, copy.4.wr, copy.5.sr, reshape.5.br.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[64,90,32]{2,1,0}, u8[5760,90,16]{2,1,0}, u8[5760,90,1]{2,1,0}, bf16[5760,1]{1,0}}, frontend_attributes={kernel_metadata={}}\n     Allocation type: scoped\n     ==========================\n\n  4. Size: 32.0K\n     Operator: op_name=\"jit(run)/pallas_call\"\n     Shape: u8[32768]{0}\n     Unpadded size: 32.0K\n     Tag: output window allocation for operat",
+ "rung": 0
+}

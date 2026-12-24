@@ -1,0 +1,11 @@
+{
+ "task": "gdn_decode_conv_state",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797378540.7868092,
+ "agent_error": "CommandExitException: Command exited with code 143 and error:\n",
+ "end": 1797379268.9017243,
+ "minutes": 12.1
+}

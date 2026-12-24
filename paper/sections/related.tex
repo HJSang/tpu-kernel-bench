@@ -1,0 +1,45 @@
+\section{Related work}
+
+\paragraph{Accelerator kernel benchmarks and search.}
+KernelBench \citep{ouyang2025kernelbench} established multi-level correctness and $\mathrm{fast}_p$ evaluation for LLM-generated GPU kernels.
+JAXBench \citep{tschand2026jaxbench} brings that paradigm to TPUs with production MaxText operators, device-side profiling and Tokamax baselines, and MaxKernel \citep{wang2026maxkernel} evaluates iterative and graph-based multi-agent search on JAXBench and open-source TPU kernels.
+Rather than proposing another generation loop or headline leaderboard, we use TPU Kernel Bench as an instrument to trace where evaluation breaks across agent strategy and failure patterns, selection with shape dispatch, and decoder-layer integration.
+
+\paragraph{Evaluation rigor, hardware limits and metrics.}
+Recent audits show that raw speedups against unoptimized or noisy baselines mislead.
+KernelBench-Verified \citep{zhang2026verified} tightens baselines (TF32), hidden test distributions and memory tracking; SOL-ExecBench \citep{lin2026solexecbench} anchors scores to speed-of-light hardware limits; HPCAgent-Bench \citep{budanaz2026hpcagentbench} isolates harness and tool interventions with weighted token costs; Dragstrip \citep{du2026dragstrip} replaces saturated pass rates with end-to-end speedup coverage; and Beyond Speedups \citep{nayak2026beyond} documents prefill--decode tradeoffs and proposes reporting capability, correctness and coverage separately.
+Our study extends this audit lens to the decision rule that selects which candidate a library actually ships, testing persistence on a new reservation and comparing relative floors against absolute caller impact.
+
+\paragraph{Multi-shape selection, generalization and integration.}
+DuoDiscover \citep{agarwal2026duodiscover} aggregates speedups over 13 shapes per JAXBench operator and guards proxy evaluators against rank drift, while AscendArena \citep{huang2026ascendarena} enforces a per-workload floor when accepting NPU kernels.
+FlashInfer-Bench \citep{xing2026flashinferbench} dispatches generated kernels dynamically in serving traces, AgentKernelArena \citep{younesian2026agentkernelarena} tests transfer to unseen input shapes, and FastKernels \citep{oliaro2026fastkernels} evaluates kernels inside production-faithful pipelines and highlights disrupted fusion across compositional levels.
+Complementary to those systems, we hold shapes fixed to verify how accurately isolated timings predict compiled static dispatch on TPU, and we trace a concrete layer reversal to its packing fusion and consumer-fusion boundary.
+Table~\ref{tab:relcomp} summarizes how TPU Kernel Bench compares with the closest TPU and serving-aware kernel benchmarks across hardware, multi-shape risk rules, frozen retesting, static dispatch, layer integration and formal cross-checks.
+More broadly, our static shape-dispatch findings relate to compiler autotuning and input-specialized dispatch in XLA \citep{openxla2024architecture}, while our bandwidth analysis follows roofline reasoning \citep{lin2026solexecbench}.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Comparison with closely related kernel benchmarks.}
+Checks reflect properties documented at drafting time (\checkmark\ = included, $\circ$ = partial/optional, -- = absent); MaxKernel \citep{wang2026maxkernel} is discussed in text as a search framework rather than a benchmark rubric.
+\emph{Formal check} marks numerical reference cross-checks, not proofs of generated kernels.}
+\label{tab:relcomp}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+Benchmark & HW & Multi-shape & Floor & Frozen retest & Dev.\ clock & Dispatch & Layer & Formal check \\
+\midrule
+KernelBench \citep{ouyang2025kernelbench} & GPU & -- & -- & -- & -- & -- & \checkmark & -- \\
+KernelBench-Verified \citep{zhang2026verified} & GPU & $\circ$ & -- & -- & $\circ$ & -- & \checkmark & -- \\
+SOL-ExecBench \citep{lin2026solexecbench} & GPU & $\circ$ & -- & -- & \checkmark & -- & -- & -- \\
+FlashInfer-Bench \citep{xing2026flashinferbench} & GPU & \checkmark & -- & $\circ$ & \checkmark & \checkmark & $\circ$ & -- \\
+AgentKernelArena \citep{younesian2026agentkernelarena} & GPU & \checkmark & -- & $\circ$ & \checkmark & -- & -- & -- \\
+FastKernels \citep{oliaro2026fastkernels} & GPU & \checkmark & -- & -- & \checkmark & -- & \checkmark & -- \\
+AscendArena \citep{huang2026ascendarena} & NPU & \checkmark & \checkmark & -- & \checkmark & -- & -- & -- \\
+JAXBench \citep{tschand2026jaxbench} & TPU & \checkmark & -- & -- & \checkmark & -- & $\circ$ & -- \\
+DuoDiscover \citep{agarwal2026duodiscover} & TPU & \checkmark & -- & $\circ$ & \checkmark & -- & -- & -- \\
+\textbf{TKB (this study)} & TPU & \checkmark & \checkmark & \checkmark\ (int.) & \checkmark\ (R1--R3*) & $\circ$\ (10+28/39) & \checkmark\ (5/10+1) & $\circ$\ (17/52 num.) \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}{\raggedright\tiny *Device clock: 596/623 R1, 196/196 valid R2, 20/20 R3, 24 layer blocks, 28/28 Exp~8 (unlogged metadata noted in Appendix~\ref{app:repro}); Dispatch: 10 ABBA + 28 single-process of 39 mixed; Layer: 5/10 substituted + ID~347 full layer.\par}
+\end{table}

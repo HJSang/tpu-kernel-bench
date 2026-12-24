@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "kimi896_decode_t1": "shipped",
+  "kimi896_decode_t16": "shipped",
+  "kimi896_decode_t64": "shipped"
+ },
+ "fastest_baseline_ms": {
+  "kimi896_decode_t1": 0.0033935,
+  "kimi896_decode_t16": 0.00681825,
+  "kimi896_decode_t64": 0.007736750000000001
+ },
+ "error": "exact_cutoff_tie_t8: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_argmax` HLO name `router_argmax.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %1339 = \"xir.dynamic_gather\"(%87, %1338) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<8x896xf32>, vector<8x16xi32>) -> vector<8x16xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

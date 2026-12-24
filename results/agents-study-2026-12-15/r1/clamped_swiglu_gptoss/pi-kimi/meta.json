@@ -1,0 +1,11 @@
+{
+ "task": "clamped_swiglu_gptoss",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797377891.6638825,
+ "exit_code": 0,
+ "end": 1797378165.7941797,
+ "minutes": 4.6
+}

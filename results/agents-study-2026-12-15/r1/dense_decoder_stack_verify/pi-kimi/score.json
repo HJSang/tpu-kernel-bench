@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "llama1b_q4_b1": "baseline",
+  "llama1b_q8_b1": "baseline",
+  "llama1b_q8_b4": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "llama1b_q4_b1": 1.8013895,
+  "llama1b_q8_b1": 1.78696375,
+  "llama1b_q8_b4": 2.3796654999999998
+ },
+ "error": "tiny: JaxRuntimeError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_ffn_kernel` HLO name `run.2`: Bad rhs type: 256, 256\n\nat location: loc(\"dot_general:\"(\"ep_run_kernel/dot_general/ep_run_kernel/dot_general\"(callsite(\"_ffn_kernel.<locals>.body\"(\"<study>/dense_decoder_stack_verify/pi-kimi__r1/solution.py\":43:15 to :80) at \"_ffn_kernel.<locals>.body\"(\"<study>/dense_decoder_stack_verify/pi-kimi__r1/solution.py\":43:15 to :80)))))\n\nThe MLIR operation involved:\n  %754 = \"xir.matmul\"(%749, %751, %753) <{dimension_numbers = #xir.dot_dimension_numbers<[1], [0], [0], [1], [0, 0, 1, 1], [], []>, precision = #xir.contract_precision<fp32>, transpose_lhs = false, transpose_lhs_hint = false, transpose_rhs = false}> : (vector<8x256xf32>, vector<256x256xbf16>, vector<8x256xf32>) -> vector<8x256xf32>\n\nfailed to legalize operation 'xir.matmul': %754 = \"xir.matmul\"(%749, %751, %753) <{dimension_numbers = #xir.dot_dimension_numbers<[1], [0], [0], [1], [0, 0, 1, 1], [], []>, precision = #xir.contract_precision<fp32>, transpose_lhs = false, transpose_lhs_hint = false, transpose_rhs = false}> : (vector<8x256xf32>, vector<256x256xbf16>, vector<8x256xf32>) -> vector<8x256xf32>\n\nat location: loc(\"dot_general:\"(\"ep_run_kernel/dot_general/ep_run_kernel/dot_general\"(callsite(\"_ffn_kernel.<locals>.body\"(\"<study>/dense_decoder_stack_verify/pi-kimi__r1/solution.py\":43:15 to :80) at \"_ffn_kernel.<locals>.body\"(\"<study>/dense_decoder_stack_verify/pi-kimi__r1/solution.py\":43:15 to :80)))))\n\nThe MLIR operation involved:\n  %754 = \"xir.matmul\"(%749, %751, %753) <{dimension_numbers = #xir.dot_dimension_numbers<[1], [0], [0], [1], [0, 0, 1, 1], [], []>, precision = #xir.contract_precision<fp32>, transpose_lhs = false, transpose_lhs_hint = false, transpose_rhs = false}> : (vector<8x256xf32>, vector<256x256xbf16>, vector<8x256xf32>) -> vector<8x256xf32>\n\nPleas",
+ "rung": 0
+}

@@ -1,0 +1,11 @@
+{
+ "task": "moe_router_topk_decode",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797379829.175788,
+ "exit_code": 0,
+ "end": 1797380083.101702,
+ "minutes": 4.2
+}

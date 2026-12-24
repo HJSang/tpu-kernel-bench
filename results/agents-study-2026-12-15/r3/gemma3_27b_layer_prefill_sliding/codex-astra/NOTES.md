@@ -1,0 +1,5 @@
+I kept the dense projections and MLP in XLA. The Pallas attention kernel reuses one K/V head across two query heads. Each 128-query tile reads 1,152 keys and uses one of nine masks to select the causal 1,024-token window. The entire row fits in one float32 softmax, so probabilities round to bf16 before the V matmul. Double-buffering all blocks would take 18.25 MiB at 8,192 tokens, with no explicit scratch.
+
+The scanner passed. All three shapes lowered for TPU v7x. The CPU harness passed all four 1,100-token input sets. A smaller head-count test with uniform attention matched sliding sums exactly across the moving window boundary.
+
+I estimate **1.15× at 4,096** and **1.5× at 8,192**. Fitting the supplied baseline times to linear plus quadratic costs gives about 1.95 ms and 7.81 ms of quadratic work respectively. The kernel evaluates 28% and 14% of the dense scores and avoids writing them to HBM. These estimates allow about 1.1 ms per 4,096 tokens for local attention and layout changes. TPU compilation and timing remain unverified.

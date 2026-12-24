@@ -1,0 +1,5 @@
+The Pallas kernel computes expert-major logits with bf16 inputs and float32 accumulation, adds the bias, then rounds to bf16. Each widened logit carries a reversed expert ID in its low bits. Four signed maximum reductions select distinct winners in order, including on ties. Softmax uses the first winner as its maximum.
+
+I expect roughly **1.2× for decode**. The kernel issues all three input reads together and combines projection, selection and normalization in a single call. For **prefill I expect about 1.1×**. Double buffering 2,048 tokens at a time overlaps the next activation read with computation and eliminates the separate sort and softmax passes. Reading 45 MiB of activations still dominates.
+
+The scanner, seven-token CPU harness and TPU lowering checks passed. I also checked both matrix orientations on seven-token inputs including negative logits and ties. All three shapes compiled offline for one TPU7x core with libtpu 0.0.53.1, using at most 22.8 MiB of scoped VMEM. Speedups are estimates from compiler schedules and memory traffic. No TPU was available for execution or timing.

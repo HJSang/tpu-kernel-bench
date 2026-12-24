@@ -1,0 +1,37 @@
+{
+  "name": "lm_head_argmax",
+  "level": 2,
+  "op": "lm_head_greedy_argmax",
+  "phase": "decode",
+  "models": ["llama31_8b", "qwen3_4b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["weight_streaming", "mxu_alignment", "vector_reduction"],
+  "inputs": {
+    "hidden": {"shape": ["batch", "hidden_size"], "dtype": "bfloat16"},
+    "lm_head": {"shape": ["hidden_size", "vocab"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "tokens": {"shape": ["batch"], "dtype": "int32", "tolerance": {"rtol": 0.0, "atol": 0.0, "fraction": 1.0}},
+    "max_logit": {"shape": ["batch"], "dtype": "float32"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/lm_head_argmax/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: tokens worst 0x; max_logit worst 8.4e-06x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_batch_vocab1000", "timed": false, "axes": {"batch": 5, "hidden_size": 2560, "vocab": 1000},
+     "provenance": "correctness-only: odd batch and reduced vocabulary 1000"},
+    {"id": "qwen3_4b_decode_b1", "timed": true, "axes": {"batch": 1, "hidden_size": 2560, "vocab": 151936},
+     "provenance": "Qwen3-4B tied LM head and greedy selection at decode batch 1"},
+    {"id": "qwen3_4b_decode_b64", "timed": true, "axes": {"batch": 64, "hidden_size": 2560, "vocab": 151936},
+     "provenance": "Qwen3-4B tied LM head and greedy selection at decode batch 64"},
+    {"id": "llama31_8b_decode_b64", "timed": true, "axes": {"batch": 64, "hidden_size": 4096, "vocab": 128256},
+     "provenance": "Llama-3.1-8B LM head and greedy selection at decode batch 64"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3/modeling_qwen3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/llama/modeling_llama.py",
+    "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
+    "https://huggingface.co/unsloth/Meta-Llama-3.1-8B/blob/main/config.json"
+  ]
+}

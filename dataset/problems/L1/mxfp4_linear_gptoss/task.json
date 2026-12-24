@@ -1,0 +1,36 @@
+{
+  "name": "mxfp4_linear_gptoss",
+  "level": 1,
+  "op": "mxfp4_linear",
+  "phase": "prefill+decode",
+  "models": ["gpt_oss_20b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["fp4", "block_scaling", "bit_unpacking", "mxu_alignment", "weight_streaming"],
+  "inputs": {
+    "x": {"shape": ["tokens", "k"], "dtype": "bfloat16"},
+    "w_blocks": {"shape": ["n", "groups", 16], "dtype": "uint8"},
+    "w_scales": {"shape": ["n", "groups"], "dtype": "uint8"},
+    "bias": {"shape": ["n"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["tokens", "n"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": false,
+    "coverage": "provisional: the dequantized weights are exact in bf16, so the error is the matmul accumulation and two bf16 roundings"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false, "axes": {"tokens": 7, "k": 2880, "n": 160, "groups": 90},
+     "provenance": "correctness-only: odd token count, full gpt-oss input width (90 groups of 32)"},
+    {"id": "gpt_oss_20b_gate_up_decode_b64", "timed": true, "axes": {"tokens": 64, "k": 2880, "n": 5760, "groups": 90},
+     "provenance": "one gpt-oss-20b expert's gate_up projection (2880 -> 5760, 8.3 MB of MXFP4) at 64 routed tokens"},
+    {"id": "gpt_oss_20b_gate_up_prefill_4096", "timed": true, "axes": {"tokens": 4096, "k": 2880, "n": 5760, "groups": 90},
+     "provenance": "one expert's gate_up projection over 4096 routed tokens"},
+    {"id": "gpt_oss_20b_down_prefill_4096", "timed": true, "axes": {"tokens": 4096, "k": 2880, "n": 2880, "groups": 90},
+     "provenance": "one expert's down projection (2880 -> 2880) over 4096 routed tokens"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/integrations/mxfp4.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gpt_oss/modeling_gpt_oss.py",
+    "https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json"
+  ]
+}

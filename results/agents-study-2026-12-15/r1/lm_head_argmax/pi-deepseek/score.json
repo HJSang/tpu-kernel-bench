@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen3_4b_decode_b1": "baseline",
+  "qwen3_4b_decode_b64": "baseline",
+  "llama31_8b_decode_b64": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen3_4b_decode_b1": 0.23935025,
+  "qwen3_4b_decode_b64": 0.27047725,
+  "llama31_8b_decode_b64": 0.33802075
+ },
+ "error": "odd_batch_vocab1000: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 1 is divisible by the tile dimension 128. If it is, use tpu.assume_multiple to suppress this error.8, 128).\n\nThe MLIR operation involved:\n  %38 = \"xir.memref_slice\"(%arg2, %9, %8) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<2560x1000xbf16, #xir.tiled<(8,128)(2,1),[8,1]>, #xir.memory_space<hbm>>, i32, i32) -> memref<2560x896xbf16, #xir.tiled<(8,128)(2,1),[8,1]>, #xir.memory_space<hbm>>\nNOTE: Could not find layout to express slice on dimension 1. NOTE: One way to avoid this error is to align the trailing dimensions of the slice to the tile (\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

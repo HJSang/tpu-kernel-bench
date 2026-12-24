@@ -1,0 +1,20 @@
+{
+ "task": "attention_decode_gqa",
+ "impl": "<study>/attention_decode_gqa/pi-kimi__r2/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "odd_cache": {
+   "error": null
+  },
+  "llama31_8b_decode_b8_capacity8192": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `contiguous_gqa_decode` HLO name `contiguous_gqa_decode.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 2 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %45 = \"xir.memref_slice\"(%arg4, %arg0, %10, %arg1, %10) <{operandSegmentSizes = array<i32: 1, 4, 0>}> : (memref<8x8192x8x128xbf16, #xir.tiled<(8,128)(2,1),[8192,1,1,1]>, #xir.memory_space<hbm>>, i32, i32, i32, i32) -> memref<1x1024x1x128xbf16, #xir.tiled<(8,128)(2,1),[8192,1,1,1]>, #xir.memory_space<hbm>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 2\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "llama31_8b_decode_b64_capacity4096": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `contiguous_gqa_decode` HLO name `contiguous_gqa_decode.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 2 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %45 = \"xir.memref_slice\"(%arg4, %arg0, %10, %arg1, %10) <{operandSegmentSizes = array<i32: 1, 4, 0>}> : (memref<64x4096x8x128xbf16, #xir.tiled<(8,128)(2,1),[4096,1,1,1]>, #xir.memory_space<hbm>>, i32, i32, i32, i32) -> memref<1x512x1x128xbf16, #xir.tiled<(8,128)(2,1),[4096,1,1,1]>, #xir.memory_space<hbm>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 2\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

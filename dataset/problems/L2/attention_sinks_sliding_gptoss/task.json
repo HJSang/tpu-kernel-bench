@@ -1,0 +1,38 @@
+{
+  "name": "attention_sinks_sliding_gptoss",
+  "level": 2,
+  "op": "attention_sinks_sliding",
+  "phase": "prefill",
+  "models": ["gpt_oss_20b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["attention_sinks", "sliding_window_merge", "vmem_tiling", "mxu_alignment"],
+  "inputs": {
+    "q": {"shape": ["batch", "tokens", "q_heads", 64], "dtype": "bfloat16"},
+    "k": {"shape": ["batch", "tokens", "kv_heads", 64], "dtype": "bfloat16"},
+    "v": {"shape": ["batch", "tokens", "kv_heads", 64], "dtype": "bfloat16"},
+    "sinks": {"shape": ["q_heads"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["batch", "tokens", "q_heads", 64], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/attention_sinks_sliding_gptoss/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.57x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_window_crossing", "timed": false,
+     "axes": {"batch": 1, "tokens": 150, "q_heads": 8, "kv_heads": 1},
+     "provenance": "correctness-only: 150 tokens cross the 128 window; reduced heads retain eight query heads per KV head"},
+    {"id": "gpt_oss_20b_prefill_4096", "timed": true,
+     "axes": {"batch": 1, "tokens": 4096, "q_heads": 64, "kv_heads": 8},
+     "provenance": "gpt-oss-20B even-layer sliding causal attention over a 4096-token prefill"},
+    {"id": "gpt_oss_20b_prefill_8192", "timed": true,
+     "axes": {"batch": 1, "tokens": 8192, "q_heads": 64, "kv_heads": 8},
+     "provenance": "gpt-oss-20B even-layer sliding causal attention over an 8192-token prefill"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gpt_oss/modeling_gpt_oss.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/masking_utils.py",
+    "https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json"
+  ]
+}

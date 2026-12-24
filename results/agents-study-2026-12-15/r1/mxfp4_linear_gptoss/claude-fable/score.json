@@ -1,0 +1,36 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "gpt_oss_20b_gate_up_decode_b64": "baseline",
+  "gpt_oss_20b_gate_up_prefill_4096": "baseline",
+  "gpt_oss_20b_down_prefill_4096": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "gpt_oss_20b_gate_up_decode_b64": 0.64016575,
+  "gpt_oss_20b_gate_up_prefill_4096": 0.8264595,
+  "gpt_oss_20b_down_prefill_4096": 0.2224355
+ },
+ "error": null,
+ "rung": 3,
+ "solution_ms": {
+  "gpt_oss_20b_gate_up_decode_b64": 0.07587100000000001,
+  "gpt_oss_20b_gate_up_prefill_4096": 0.8260289999999999,
+  "gpt_oss_20b_down_prefill_4096": 0.22231075
+ },
+ "noise_threshold": {
+  "gpt_oss_20b_gate_up_decode_b64": 1.02,
+  "gpt_oss_20b_gate_up_prefill_4096": 1.02,
+  "gpt_oss_20b_down_prefill_4096": 1.02
+ },
+ "faster_threshold": {
+  "gpt_oss_20b_gate_up_decode_b64": 1.02,
+  "gpt_oss_20b_gate_up_prefill_4096": 1.02,
+  "gpt_oss_20b_down_prefill_4096": 1.02
+ },
+ "speedup": {
+  "gpt_oss_20b_gate_up_decode_b64": 8.437555192365988,
+  "gpt_oss_20b_gate_up_prefill_4096": 1.0005211681430073,
+  "gpt_oss_20b_down_prefill_4096": 1.0005611514512907
+ },
+ "faster_on_every_workload": false
+}

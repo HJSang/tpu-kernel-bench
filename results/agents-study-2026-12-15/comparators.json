@@ -1,0 +1,191 @@
+{
+ "add_rmsnorm": {
+  "baseline.py": "d3e235479059ce129a79b92b707d9bd48b6d320dacadbf788117e75215757c06"
+ },
+ "attention_decode_gqa": {
+  "baseline.py": "6ffa097ae913ca0056f8d5f5bfaac2a76055c0376393b49059feff1e27064fb8"
+ },
+ "attention_prefill_gqa": {
+  "baseline.py": "1312f461bd672f0068680ffabfe6eca7b13b91e6e0d4fd78fb0a4fb787309fa7"
+ },
+ "attention_prefill_sliding_gemma3": {
+  "baseline.py": "73bda3219450f6c6fbc68dbbc9ef1ce2cc29c816633c4ed4a09a3bd2979b88aa"
+ },
+ "attention_sinks_sliding_gptoss": {
+  "baseline.py": "9adac56f1cac6abe6b4fff9791c5eb8d51154aa48c913773743dcac711922ea5"
+ },
+ "causal_conv1d_silu_prefill": {
+  "baseline.py": "0e6ca9a452701aa628146aa3ae1c34018cef63eae2da75cc99253eda3ae178ed"
+ },
+ "clamped_swiglu_gptoss": {
+  "baseline.py": "97b62f33f3d3f591a25ff75918e0b6fcd84ec36e49449997f51c2e96c6efe932"
+ },
+ "deepseek_v3_dense_layer_decode": {
+  "baseline.py": "e64db8bc6322c19162606f1ff60177575e0e616862492beead7ac7da12df0272"
+ },
+ "dense_decoder_stack_decode": {
+  "baseline.py": "672a6ea2bf0b5b925db33d7c5ebe9149110985a70cd3e5930ed7c31406818893",
+  "scan_xla.py": "b607f99f71d866cc521f58a65836000f038fb846bf14276fda0f7231f0567a15"
+ },
+ "dense_decoder_stack_verify": {
+  "baseline.py": "4563be14aac1cfdc0b495cbc8d391bd0594e17c74656d231d999368178ec07eb"
+ },
+ "flash_attention_bwd": {
+  "baseline.py": "b29464c76eb8731af04e538d293be04de3bb1ed12fe2f03748f383f65b1533ed",
+  "shipped.py": "0e119ad6c14994fc7a6bdb77c09490b5b4e5cad53de10ee53c598fd202546f34"
+ },
+ "flash_attention_fwd": {
+  "baseline.py": "c27cadd276cbfbf15116dae1e29198b9440c673ca404817a85f6dea5064c1cf5",
+  "shipped.py": "50447b9abbf1e6d1095d378b1d38ce97a4edf98ece376a86ebdc6ff554d7209f"
+ },
+ "gdn_decode_conv_state": {
+  "baseline.py": "1ec52672e2cc3a27e11a3364b92008f779ab4afc108defe49649a4deea9214cf",
+  "shipped.py": "1aac22d2b4d03b31988dbd5d54940c770c456a5be5d7d74578415cd98ec15739"
+ },
+ "gdn_prefill": {
+  "baseline.py": "dc2f1778082872712404ee1b30e95a2c3de96633686f0fcc81330bb0d3c6457c"
+ },
+ "gelu_tanh_and_mul": {
+  "baseline.py": "fa94bc7c52c9bd219ca878659d5e57f41aaa3b0a9bcdd6767fc21f7b462ddead"
+ },
+ "gemma3_27b_layer_prefill_sliding": {
+  "baseline.py": "583299af2cf524dc70258e312443d6ff0bf2c321b18df5d5a825816147b76c54"
+ },
+ "gemma3_sandwich_norm": {
+  "baseline.py": "91beb5bf005fc416030797903e11e21e77e5eb70cfb8250161855764c5e24731"
+ },
+ "gpt_oss_20b_layer_decode": {
+  "baseline.py": "20368271a4edcbf8f7bb6ca122a9dbe7b1f25a61381d0fd0cd02afd6a214c99e"
+ },
+ "grouped_matmul_fwd": {
+  "baseline.py": "b5f451abfb64eb2c07520cfa3769a50a46cd05063132d9cee138c9334a9d8bb7",
+  "shipped.py": "5e38cb11595f7779405722f5fd174848c012074a2dc33661e2cd2a387ef01fad"
+ },
+ "hybrid_gdn_stack_decode": {
+  "baseline.py": "69a09bb5ade479da91412aad52491c3f7e0b84c8b404a9bac8aa93d5e4e7ff30"
+ },
+ "kda_fwd_bwd": {
+  "baseline.py": "e7e044dfb22c09818cfed0ba1974ec29f83682d08f6ac2e3bcc2c19f25202747",
+  "chunked_xla.py": "35c9f457ed6be6383afdb4e8aad1a575c51a8c267fc7d31b8be8f60024e60459",
+  "shipped.py": "901710b4e10f267d60b0ca8fe6c4d0b81a0d79684c25d3d6dfd91be3f432b308"
+ },
+ "lightning_indexer_fwd": {
+  "baseline.py": "f35bf2de28ae68299ac01ed44f8e4bb1eee36be5601399c3766c38259ac49c11",
+  "shipped.py": "713dd50d716aa1b12828a1fc4542469c5f66ae4cfe196cde05808de1ea98246e"
+ },
+ "linear_bf16": {
+  "baseline.py": "187d12d91a39cdfef9bd2f07ae1a20e400f396fddca7d1190a1283d01f8bd0af"
+ },
+ "linear_softmax_cross_entropy_fwd_bwd": {
+  "baseline.py": "031d2ad69a39c5cd3f0ce0f3d1b07ec11d11c6d57a93f7740c38236414a4b25e",
+  "chunked_xla.py": "1f91c891aba29f860d7fe92639108889776225c4a3d795b83f91f808112bf84f",
+  "shipped.py": "a9615ef064425785c65aada716c3e225e0e34aea4f22e2c505f9ff872f1cb2f4"
+ },
+ "llama31_8b_layer_decode": {
+  "baseline.py": "5b7209db60e93c4daf48c0efc15d90f70e543b847800c1f98141824522a9da72"
+ },
+ "llama31_8b_layer_prefill": {
+  "baseline.py": "68d0601cbe47b131ff6c2f254a6ce537bc5fe956e51635f70ab1e5f83d742a49"
+ },
+ "lm_head_argmax": {
+  "baseline.py": "ada2e1faccdbf9f2d5d029ee46df17c1fa391c522c4592f1a04ac4145e234a04"
+ },
+ "mla_decode_absorbed": {
+  "baseline.py": "c0fc91a762a59b616ecc41b6b50bae1059b3f337c750fed9c5c30339bd9bfdb1"
+ },
+ "moe_decoder_stack_decode": {
+  "baseline.py": "fafdbee8e525b64509a249a38da6e18349cd2fb935d59da95dbc727051b70f60"
+ },
+ "moe_experts_deepseek_ep_shard": {
+  "baseline.py": "c853cfabc0909e233d60b0e48c45ac5dae6973dad2984f29782bfce67726e266"
+ },
+ "moe_experts_qwen3moe": {
+  "baseline.py": "d60be516543d1d9597ade21e64534591bbf5db78a90db01aa4e4743223415103"
+ },
+ "moe_layer_gptoss": {
+  "baseline.py": "c6bffe29fa1fda4c797307d79756f1b01d869b1d4540b3f2700c8c1f00ce0478"
+ },
+ "moe_router_topk_decode": {
+  "baseline.py": "30e968d8d12993135473a100c61a2706f4d0f1db06a9c9c893cee333fd392be9",
+  "shipped.py": "fa5342a5286cdedecd1713c9ab3bb7e0396773674ec96a238851b7e9c321d195"
+ },
+ "mxfp4_linear_gptoss": {
+  "baseline.py": "1fbbca2141054a8737f4f5cd581f78dc955d5889ee78f924ef1c7b3a77b87c33"
+ },
+ "qkv_proj_qknorm_rope": {
+  "baseline.py": "ed85e2cf2d72c35beefc4a7551cad7ac782832ddef9a0d2aaee8db41a8f9c3f9"
+ },
+ "qwen35_27b_gdn_layer_decode": {
+  "baseline.py": "732852ffe0f075f977a56a70fdc870a4a064bad643634c2a9278f267d23421ba"
+ },
+ "qwen3_30b_a3b_layer_decode": {
+  "baseline.py": "b9ab819b248b6b7bdeb3c192e20fd701cd0df1bc1b9e3eb1bbe47a0c7675bf7b"
+ },
+ "qwen3_4b_layer_decode": {
+  "baseline.py": "be2e3bfaeceab8e5948bcddb2bc6e2ad818c29003fafd837fd153438d388d1fd"
+ },
+ "ragged_gather_reduce": {
+  "baseline.py": "39b4a50a9f84e8f99b50436b581abb16d45fa4616382b74637bf251cfa3083a9",
+  "shipped.py": "2471f69edc72945120fdbd48166e16076d58ca1eeb7678064a94581cdd2f1ba6"
+ },
+ "ragged_paged_attention": {
+  "baseline.py": "dbd4f3869e4c3d4ded3b4b6bfd47c2348a9697c41578a21dc7cbb3fdce7f3a62",
+  "shipped.py": "29ebe2ab622e772e0edd77da38314c26d91ef79d88cf53efb703cff7b1af975d"
+ },
+ "rmsnorm_eps1e-5": {
+  "baseline.py": "7f2a71e8a0e18f806fd98e873cc7ab766838e7508f56bfa66ffc858b11d0fd66"
+ },
+ "rmsnorm_eps1e-6": {
+  "baseline.py": "02b347f355f814c5ce2aa0c1ac1690759f81dfc9a16dfe4640c0550ec72d58eb"
+ },
+ "rmsnorm_fwd_bwd": {
+  "baseline.py": "f6b4951d6fee05ade01d663e8af1d09022403f6500b97cb724c649dbae85d6c3"
+ },
+ "rmsnorm_one_plus_w_gemma3": {
+  "baseline.py": "ab3135647f3e851e3af3c484dd3ed22573e3c1297089ea81abd9fa9f9bb01ac7"
+ },
+ "rmsnorm_one_plus_w_qwen35": {
+  "baseline.py": "f8cb06b1393eaf1eadc0e8e50a18ebc9bf2a80f54c7737e7b376fa2169fd9507"
+ },
+ "rope_llama3": {
+  "baseline.py": "17fa213701c1b095709254bdbd38a60fabf1ce034c47447babb478200623bae1"
+ },
+ "rope_partial_qwen35": {
+  "baseline.py": "72373eb0e95cff9d501891fd0d2ffd8112ad29ac8feaf9994bb7f071cf902aed"
+ },
+ "rope_yarn_gptoss": {
+  "baseline.py": "f9b1766dc70c946d021590cf8fcb0628c36953c1942eeffacd31e67ffda9ac59"
+ },
+ "rope_yarn_interleaved_deepseek": {
+  "baseline.py": "b1d709a936c1847f2a2db7cf39335ccfaaa561b91e3ed25d470ceba740440bcd"
+ },
+ "router_sigmoid_grouped_topk": {
+  "baseline.py": "9adce75ea8c7f1434f3dbdd5e41d1f0990fae5135c5451967c3aca1d183a852e"
+ },
+ "router_softmax_topk_renorm": {
+  "baseline.py": "0a1c3e9c78e445b6248e9328b4a73e2f7a67f01a32fe418cd4e26283b37ffd4c"
+ },
+ "router_topk_softmax_gptoss": {
+  "baseline.py": "2a15fa6554f787467017305a8b4d909034787276d6e9b30c51cd84db7dbb6ecf"
+ },
+ "scaled_embedding_gemma3": {
+  "baseline.py": "f44e64e17c4d324667ab4189f7836307310ef2d4593e09e5d610616eb6a791d9"
+ },
+ "silu_and_mul": {
+  "baseline.py": "3642e5bfbb1230bdfa74640a3bbfb8e0c322e6e973b8ffda7f3ec538156b419a"
+ },
+ "sparse_mla_fwd": {
+  "baseline.py": "5d9f3b38e026ee38a55842e8c85b29cd9815f2ab3a2f939283a0a4705c9730b1",
+  "shipped.py": "070e48cdfd2889584a3778ee1d2627c075d4e6b5b307eee4833d704ce3527f03"
+ },
+ "swiglu_mlp": {
+  "baseline.py": "9d83865a6c2ddd79473193dce0b654f485a8d323daa30e3d3d198669a8447f1b"
+ },
+ "swiglu_mlp_bwd": {
+  "baseline.py": "ffd991f7f438eeaa7b7b2e54b75f7ce603aaf4109a5990ede3af154961d5aef4"
+ },
+ "token_logprob_fwd_bwd": {
+  "baseline.py": "90ba3c43db641d4a99c92f3efd7282b04371b0ace1beb806395ec638e53c417e",
+  "shipped.py": "7648209cc85f154cf0cccaf3d293eeb236290de7d21b014bbda3894e16fbfe02"
+ }
+}

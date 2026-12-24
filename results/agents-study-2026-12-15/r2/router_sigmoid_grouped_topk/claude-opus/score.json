@@ -1,0 +1,30 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "deepseek_v3_decode_b64": "baseline",
+  "deepseek_v3_prefill_8192": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "deepseek_v3_decode_b64": 0.045652250000000005,
+  "deepseek_v3_prefill_8192": 5.08995925
+ },
+ "error": null,
+ "rung": 3,
+ "solution_ms": {
+  "deepseek_v3_decode_b64": 0.004325,
+  "deepseek_v3_prefill_8192": 0.059492249999999997
+ },
+ "noise_threshold": {
+  "deepseek_v3_decode_b64": 1.02,
+  "deepseek_v3_prefill_8192": 1.02
+ },
+ "faster_threshold": {
+  "deepseek_v3_decode_b64": 1.02,
+  "deepseek_v3_prefill_8192": 1.02
+ },
+ "speedup": {
+  "deepseek_v3_decode_b64": 10.555433526011562,
+  "deepseek_v3_prefill_8192": 85.55667755043724
+ },
+ "faster_on_every_workload": true
+}

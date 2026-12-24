@@ -1,0 +1,5 @@
+I used JAX with an analytic gradient for sum-reduced cross-entropy. The same label mask selects the target logit and supplies the one-hot term in the gradient. The loss uses a stable FP32 softmax. Both gradient products share a BF16 logit gradient and accumulate in FP32. For batches up to 256, a second product adds the BF16 rounding residual to the weight gradient to improve accuracy with large activations.
+
+The scanner passed and all five shapes lowered for TPU7x. Both timed StableHLO graphs have three matrix products and no gather, scatter, or explicit transpose. The CPU harness passed all three untimed workloads. Another 100 seeds per untimed workload passed with zero elementwise outliers.
+
+I estimate 1.15× on tokamax_small from removing indexed operations and simplifying the backward reduction. I estimate 1.10× on public_medium_smoke because sharing a BF16 gradient reduces potential memory traffic, but the three matrix products consume more of the runtime. TPU execution was unavailable. Actual gains depend on XLA fusion and buffer placement.

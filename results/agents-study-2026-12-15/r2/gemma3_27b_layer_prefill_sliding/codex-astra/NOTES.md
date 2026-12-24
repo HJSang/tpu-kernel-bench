@@ -1,0 +1,5 @@
+I used JAX batched matmuls for sliding attention. The first 1,024 tokens use a single causal mask. Subsequent 256-token blocks attend over 1,280 keys with an exact 1,024-token causal window per row. Both query heads sharing a KV head use the same right operand. Softmax runs in float32 and probabilities round to bf16 before the value product. XLA handles the dense projections and MLP.
+
+The solution scanner passed. All three shapes lowered for TPU v7x. The CPU harness passed all four 1,100-token input sets. I also checked window indices at both timed lengths and compared smaller overlapping tiles against dense attention.
+
+I estimate **1.2× for prefill_4096** and **1.55× for prefill_8192**. The implementation computes 29.7% and 15.2% of the baseline attention scores, respectively. I estimated the quadratic share from the two baseline times, kept linear costs unchanged, and allowed for extra KV copies and layout changes. No TPU was available to verify these estimates or run the timed shapes.

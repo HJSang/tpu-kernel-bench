@@ -1,0 +1,38 @@
+{
+  "name": "attention_prefill_gqa",
+  "level": 2,
+  "op": "attention_prefill_gqa",
+  "phase": "prefill",
+  "models": ["llama31_8b", "qwen3_30b_a3b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["mxu_alignment", "operator_fusion", "vmem_tiling", "gqa"],
+  "inputs": {
+    "q": {"shape": ["batch", "tokens", "q_heads", "head_dim"], "dtype": "bfloat16"},
+    "k": {"shape": ["batch", "tokens", "kv_heads", "head_dim"], "dtype": "bfloat16"},
+    "v": {"shape": ["batch", "tokens", "kv_heads", "head_dim"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["batch", "tokens", "q_heads", "head_dim"], "dtype": "bfloat16",
+      "tolerance": {"atol": 0.02}}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/attention_prefill_gqa/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.82x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_gqa", "timed": false, "axes": {"batch": 1, "tokens": 37, "q_heads": 4, "kv_heads": 2, "head_dim": 128},
+     "provenance": "correctness-only: 37 tokens and nonstandard 4 query / 2 KV heads expose masking and head mapping"},
+    {"id": "llama31_8b_prefill_2048", "timed": true, "axes": {"batch": 1, "tokens": 2048, "q_heads": 32, "kv_heads": 8, "head_dim": 128},
+     "provenance": "Llama-3.1-8B eager full causal GQA after RoPE, 32 query / 8 KV heads, batch 1 x 2048"},
+    {"id": "llama31_8b_prefill_8192", "timed": true, "axes": {"batch": 1, "tokens": 8192, "q_heads": 32, "kv_heads": 8, "head_dim": 128},
+     "provenance": "Llama-3.1-8B eager full causal GQA after RoPE, 32 query / 8 KV heads, batch 1 x 8192"},
+    {"id": "qwen3_30b_a3b_prefill_b4_2048", "timed": true, "axes": {"batch": 4, "tokens": 2048, "q_heads": 32, "kv_heads": 4, "head_dim": 128},
+     "provenance": "Qwen3-30B-A3B eager full causal GQA after RoPE, 32 query / 4 KV heads, batch 4 x 2048"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/llama/modeling_llama.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
+    "https://huggingface.co/unsloth/Meta-Llama-3.1-8B/blob/main/config.json",
+    "https://huggingface.co/Qwen/Qwen3-30B-A3B/blob/main/config.json"
+  ]
+}

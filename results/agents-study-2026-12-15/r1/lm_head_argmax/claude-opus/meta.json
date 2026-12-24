@@ -1,0 +1,11 @@
+{
+ "task": "lm_head_argmax",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797379334.9790413,
+ "exit_code": 0,
+ "end": 1797379634.6350155,
+ "minutes": 5.0
+}

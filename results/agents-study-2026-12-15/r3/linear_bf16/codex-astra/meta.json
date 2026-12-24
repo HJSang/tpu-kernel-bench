@@ -1,0 +1,11 @@
+{
+ "task": "linear_bf16",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797379386.47448,
+ "exit_code": 0,
+ "end": 1797379763.7895088,
+ "minutes": 6.3
+}

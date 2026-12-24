@@ -1,0 +1,5 @@
+Implemented a single fused Pallas TPU kernel. Before entering the kernel, the bf16 input is viewed as uint32, so each 32-bit lane contains one adjacent gate/up pair. Contiguous `(128, 128)` tiles are loaded; shifts and masks recover gate and up, avoiding strided HBM reads and vector layout reshapes. The kernel then applies the clamps, native TPU logistic, and bf16-rounded products, and stores one bf16 output tile. Native out-of-bounds block semantics handle 37 rows and the final 64 columns.
+
+Validated all four secret-style input sets for the 37-row workload on CPU interpret mode, TPU v7x lowering at rows 37, 8192, and 32768, and the solution scanner. VMEM use is far below 32 MiB.
+
+Expected speedup is approximately 1.5–2.5x on both timed workloads. The baseline and solution share the same activation arithmetic, but this path replaces two strided input streams with packed contiguous DMA and avoids separate deinterleaving/layout work; both workloads should benefit similarly.

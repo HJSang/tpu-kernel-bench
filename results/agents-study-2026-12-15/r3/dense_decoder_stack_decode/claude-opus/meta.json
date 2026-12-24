@@ -1,0 +1,11 @@
+{
+ "task": "dense_decoder_stack_decode",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797378172.1427307,
+ "exit_code": 0,
+ "end": 1797378930.637397,
+ "minutes": 12.6
+}

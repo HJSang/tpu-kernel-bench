@@ -1,0 +1,11 @@
+{
+ "task": "moe_router_topk_decode",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797380145.015879,
+ "exit_code": 0,
+ "end": 1797380477.4754663,
+ "minutes": 5.5
+}

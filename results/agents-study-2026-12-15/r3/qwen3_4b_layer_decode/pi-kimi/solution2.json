@@ -1,0 +1,20 @@
+{
+ "task": "qwen3_4b_layer_decode",
+ "impl": "<study>/qwen3_4b_layer_decode/pi-kimi__r3/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "odd_empty_and_full_cache": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `decode_attention` HLO name `decode_attention.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 2 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %58 = \"xir.memref_slice\"(%arg6, %arg0, %7, %arg1, %7) <{operandSegmentSizes = array<i32: 1, 4, 0>}> : (memref<3x64x8x128xbf16, #xir.tiled<(8,128)(2,1),[64,1,1,1]>, #xir.memory_space<vmem, tc>>, i32, i32, i32, i32) -> memref<1x64x1x128xbf16, #xir.tiled<(8,128)(2,1),[64,1,1,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 2\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "qwen3_4b_decode_b8_ctx8192": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `decode_attention` HLO name `decode_attention.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 2 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %59 = \"xir.memref_slice\"(%arg6, %arg0, %8, %arg1, %8) <{operandSegmentSizes = array<i32: 1, 4, 0>}> : (memref<8x8192x8x128xbf16, #xir.tiled<(8,128)(2,1),[8192,1,1,1]>, #xir.memory_space<hbm>>, i32, i32, i32, i32) -> memref<1x256x1x128xbf16, #xir.tiled<(8,128)(2,1),[8192,1,1,1]>, #xir.memory_space<hbm>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 2\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "qwen3_4b_decode_b64_ctx4096": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `decode_attention` HLO name `decode_attention.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 2 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %59 = \"xir.memref_slice\"(%arg6, %arg0, %8, %arg1, %8) <{operandSegmentSizes = array<i32: 1, 4, 0>}> : (memref<64x4096x8x128xbf16, #xir.tiled<(8,128)(2,1),[4096,1,1,1]>, #xir.memory_space<hbm>>, i32, i32, i32, i32) -> memref<1x256x1x128xbf16, #xir.tiled<(8,128)(2,1),[4096,1,1,1]>, #xir.memory_space<hbm>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 2\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

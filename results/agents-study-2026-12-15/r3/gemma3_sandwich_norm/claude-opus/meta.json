@@ -1,0 +1,11 @@
+{
+ "task": "gemma3_sandwich_norm",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797378882.9035559,
+ "exit_code": 0,
+ "end": 1797378931.4347334,
+ "minutes": 0.8
+}

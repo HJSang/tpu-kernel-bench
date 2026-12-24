@@ -1,0 +1,11 @@
+{
+ "task": "mxfp4_linear_gptoss",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797380286.8870325,
+ "exit_code": 0,
+ "end": 1797380554.7829773,
+ "minutes": 4.5
+}

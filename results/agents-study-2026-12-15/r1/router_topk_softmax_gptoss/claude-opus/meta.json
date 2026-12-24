@@ -1,0 +1,11 @@
+{
+ "task": "router_topk_softmax_gptoss",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797381495.8806627,
+ "exit_code": 0,
+ "end": 1797381693.3088295,
+ "minutes": 3.3
+}

@@ -1,0 +1,35 @@
+{
+  "name": "rmsnorm_fwd_bwd",
+  "level": 1,
+  "op": "rmsnorm",
+  "phase": "train",
+  "models": ["qwen3_4b"],
+  "family": "training",
+  "direction": "forward+backward",
+  "mechanisms": ["memory_bound", "vector_reduction", "operator_fusion"],
+  "inputs": {
+    "x": {"shape": ["rows", "hidden"], "dtype": "bfloat16"},
+    "weight": {"shape": ["hidden"], "dtype": "bfloat16"},
+    "dy": {"shape": ["rows", "hidden"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "y": {"shape": ["rows", "hidden"], "dtype": "bfloat16"},
+    "dx": {"shape": ["rows", "hidden"], "dtype": "bfloat16"},
+    "dweight": {"shape": ["hidden"], "dtype": "float32"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/rmsnorm_fwd_bwd/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: y worst 0.31x; dx worst 0.26x; dweight worst 0.0035x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_rows", "timed": false, "axes": {"rows": 37, "hidden": 2560},
+     "provenance": "correctness-only: odd row count, Qwen3-4B hidden size 2560"},
+    {"id": "qwen3_4b_train_8192", "timed": true, "axes": {"rows": 8192, "hidden": 2560},
+     "provenance": "Qwen3RMSNorm forward and VJP for 8192 training rows"},
+    {"id": "qwen3_4b_train_32768", "timed": true, "axes": {"rows": 32768, "hidden": 2560},
+     "provenance": "Qwen3RMSNorm forward and VJP for 32768 training rows"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3/modeling_qwen3.py",
+    "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "task": "router_topk_softmax_gptoss",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797381692.9772563,
+ "exit_code": 0,
+ "end": 1797382525.3436708,
+ "minutes": 13.9
+}

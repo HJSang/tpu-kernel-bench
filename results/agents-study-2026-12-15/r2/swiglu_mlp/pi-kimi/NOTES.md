@@ -1,0 +1,5 @@
+Approach: the batch-64 Llama decode uses one Pallas kernel for both gate/up projections and SwiGLU. It shares each x-tile load, accumulates both matmuls in float32, and writes only one bf16 intermediate; XLA performs the down projection. Tiles are M=64, N=512, K=256, with roughly 1.5 MiB of live/double-buffered VMEM. All other workloads use the unmodified baseline because batch 1 has negligible intermediate traffic and prefill is MXU-bound.
+
+Checked: the solution scanner passes; TPU v7x lowering succeeds for all five workloads; the supplied CPU correctness workload passes; and direct interpret-mode tests of the fused kernel pass for padded batch 1 and batch 64 with multiple K/N tiles.
+
+Expected speedup: batch 64 about 1.02–1.06x, primarily from removing gate/up intermediate stores, reloads, and a separate elementwise pass while streaming the same weights. Batch 1 and both prefills should be 1.00x because they retain the baseline path. No TPU timing was available locally.

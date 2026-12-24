@@ -1,0 +1,26 @@
+{
+ "task": "dense_decoder_stack_decode",
+ "impl": "<study>/dense_decoder_stack_decode/pi-kimi__r2/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "tiny": {
+   "error": null
+  },
+  "boundary": {
+   "error": null
+  },
+  "llama1b_b1_ctx2048": {
+   "error": "JaxRuntimeError: RESOURCE_EXHAUSTED: Allocation (size=134217728) would exceed memory (size=67108864) :: #allocation15 [shape = 'u8[134217728]{0}', space=vmem, size = 0x8000000, scoped, tag = 'input window allocation for operator input 7. The window shape is bf16[16,2048,2048], while the full shape is bf16[16,2048,2048]. The u8 shape/size shown above represents the raw byte size of this window in VMEM. This allocation is single buffered.'] :: run.1"
+  },
+  "llama1b_b8_ctx2048": {
+   "error": "JaxRuntimeError: RESOURCE_EXHAUSTED: Allocation (size=536870912) would exceed memory (size=67108864) :: #allocation8 [shape = 'u8[536870912]{0}', space=vmem, size = 0x20000000, scoped, tag = 'input window allocation for operator input 2. The window shape is bf16[16,8,2048,8,64], while the full shape is bf16[16,8,2048,8,64]. The u8 shape/size shown above represents the raw byte size of this window in VMEM. This allocation is single buffered.'] :: run.1"
+  },
+  "llama1b_b1_ctx8192": {
+   "error": "JaxRuntimeError: RESOURCE_EXHAUSTED: Allocation (size=268435456) would exceed memory (size=67108864) :: #allocation7 [shape = 'u8[268435456]{0}', space=vmem, size = 0x10000000, scoped, tag = 'input window allocation for operator input 2. The window shape is bf16[16,1,8192,8,64], while the full shape is bf16[16,1,8192,8,64]. The u8 shape/size shown above represents the raw byte size of this window in VMEM. This allocation is single buffered.'] :: run.1"
+  }
+ }
+}

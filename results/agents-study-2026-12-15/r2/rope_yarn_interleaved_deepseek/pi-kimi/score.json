@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "deepseek_v3_prefill_8192": "baseline",
+  "deepseek_v3_decode_b64_long_context": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "deepseek_v3_prefill_8192": 1.4535975,
+  "deepseek_v3_decode_b64_long_context": 0.01041725
+ },
+ "error": "deepseek_v3_prefill_8192: JaxRuntimeError: RESOURCE_EXHAUSTED: XLA:TPU compile permanent error. Ran out of memory in memory space vmem. Used 274.31M of 63.94M vmem. Exceeded vmem capacity by 210.37M.\n\nProgram vmem requirement 274.31M:\n    scoped          274.31M\n\n  Largest program allocations in vmem:\n\n  1. Size: 266.25M\n     XLA label: register allocator spill slots in HLO :: rope_yarn_interleaved.1\n     Allocation type: scoped\n     ==========================\n\n  2. Size: 4.00M\n     Operator: op_name=\"jit(run)/rope_yarn_interleaved/pallas_call\"\n     Shape: u8[4194304]{0}\n     Unpadded size: 4.00M\n     Tag: input window allocation for operator input 0. The window shape is bf16[128,8192], while the full shape is bf16[8192,8192]. The u8 shape/size shown above represents the raw byte size of this window in VMEM. This allocation has 2 buffering levels.\n     XLA label: rope_yarn_interleaved.1 = custom-call(copy.6.q_ref, reshape.5.k_ref, pos_ref.1, constant.1.inv_ref), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[8192,8192]{1,0}, bf16[4096,128]{1,0}, s32[8192]{0}, f32[32]{0}}, frontend_attributes={kernel_metadata={}}\n     Allocation type: scoped\n     ==========================\n\n  3. Size: 4.00M\n     Operator: op_name=\"jit(run)/rope_yarn_interleaved/pallas_call\"\n     Shape: u8[4194304]{0}\n     Unpadded size: 4.00M\n     Tag: output window allocation for operator output 0. The window shape is bf16[128,8192], while the full shape is bf16[8192,8192]. The u8 shape/size shown above represents the raw byte size of this window in VMEM. This allocation has 2 buffering levels.\n     XLA label: rope_yarn_interleaved.1 = custom-call(copy.6.q_ref, reshape.5.k_ref, pos_ref.1, constant.1.inv_ref), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[8192,8192]{1,0}, bf16[4096,128]{1,0}, s32[8192]{0}, f32[32]{0}}, frontend_attributes={kernel_metadata={}}\n     Allocation type: scoped\n     ==========================\n\n  4. Size: 32.0K\n     Operator: op_name=\"jit(run)/rope_yar",
+ "rung": 0
+}

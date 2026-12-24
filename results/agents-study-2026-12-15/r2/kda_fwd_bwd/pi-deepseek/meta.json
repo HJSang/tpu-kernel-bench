@@ -1,0 +1,11 @@
+{
+ "task": "kda_fwd_bwd",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797379268.9020524,
+ "exit_code": 0,
+ "end": 1797379421.5524347,
+ "minutes": 2.5
+}

@@ -1,0 +1,11 @@
+{
+ "task": "token_logprob_fwd_bwd",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797382128.1514509,
+ "exit_code": 0,
+ "end": 1797382389.2566082,
+ "minutes": 4.4
+}

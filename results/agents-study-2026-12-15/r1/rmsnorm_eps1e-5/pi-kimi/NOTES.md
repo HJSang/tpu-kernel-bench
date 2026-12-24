@@ -1,0 +1,5 @@
+Approach: the 8192x4096 prefill uses one fused Pallas TPU kernel over 64-row blocks (128 pipelined programs). It loads each input block once, computes the row sums of squares in float32, applies rsqrt with epsilon 1e-5, rounds the scale to bf16, and performs the normalization and weight multiplies in bf16. The extra scale rounding has less than 0.2% relative error, within the 2% tolerance, and preserves an intermediate bf16 normalized value. The kernel needs well under 32 MiB of VMEM, including pipelining. Decode and odd-row correctness use the original plain-JAX path, avoiding any decode regression.
+
+Checked: the solution scanner passes; the supplied CPU correctness check passes; TPU v7x lowering reports no errors for all three workloads. I also directly exercised the Pallas kernel on a 128x4096 random input and its harness correctness check passed.
+
+Expected speed: decode 1.0x (same baseline path). Prefill approximately 1.1–1.25x: the baseline sustains about 2.08 TB/s of essential input/output traffic, while explicit 512 KiB-block pipelining and fewer full-tensor float32 vector operations should move the fused kernel closer to copy bandwidth.

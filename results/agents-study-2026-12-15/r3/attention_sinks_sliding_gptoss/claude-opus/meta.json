@@ -1,0 +1,11 @@
+{
+ "task": "attention_sinks_sliding_gptoss",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797377884.9289892,
+ "exit_code": 0,
+ "end": 1797378019.6396692,
+ "minutes": 2.2
+}

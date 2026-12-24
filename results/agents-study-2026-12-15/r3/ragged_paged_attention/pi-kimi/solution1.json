@@ -1,0 +1,90 @@
+{
+ "task": "ragged_paged_attention",
+ "impl": "<study>/ragged_paged_attention/pi-kimi__r3/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "tiny_decode": {
+   "error": "JaxRuntimeError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `fast_decode` HLO name `fast_decode.1`: infer-vector-layout: non-noop i1 reshape is unsupported\n\nat location: loc(\"broadcast_in_dim:\"(\"broadcast_in_dim/broadcast_in_dim\"(callsite(\"_decode_kernel.<locals>.body\"(\"<study>/ragged_paged_attention/pi-kimi__r3/solution.py\":95:30 to :44) at \"_decode_kernel.<locals>.body\"(\"<study>/ragged_paged_attention/pi-kimi__r3/solution.py\":95:30 to :44)))))\n\nThe MLIR operation involved:\n  %204 = \"xir.reshape\"(%192) : (vector<32xi1>) -> vector<32x1xi1>\n\nfailed to infer layout with initial layouts for after body in scf.while op\n\nat location: loc(\"while:\"(\"while\"(\"_decode_kernel\"(\"<study>/ragged_paged_attention/pi-kimi__r3/solution.py\":114:26 to :58))))\n\nThe MLIR operation involved:\n  \n%31:5 = \"scf.while\"(%17, %17, %9, %10, %8) ({\n^bb0(%arg24: i32, %arg25: i32, %arg26: vector<4x128xf32>, %arg27: vector<4xf32>, %arg28: vector<4xf32>):\n  %273 = \"xir.assume_layout\"(%arg26) {in_layout = [#xir_tc.vpad<\"32,{*,*},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{*,*},(8,128)\">]} : (vector<4x128xf32>) -> vector<4x128xf32>\n  %274 = \"xir.assume_layout\"(%arg27) {in_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">], out_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">]} : (vector<4xf32>) -> vector<4xf32>\n  %275 = \"xir.assume_layout\"(%arg28) {in_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">], out_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">]} : (vector<4xf32>) -> vector<4xf32>\n  %276 = \"arith.muli\"(%arg24, %12) <{overflowFlags = #arith.overflow<none>}> {in_layout = [#xir_tc.vpad<\"none\">, #xir_tc.vpad<\"none\">], out_layout = [#xir_tc.vpad<\"none\">]} : (i32, i32) -> i32\n  %277 = \"arith.cmpi\"(%276, %22) <{predicate = 2 : i64}> {in_layout = [#xir_tc.vpad<\"none\">, #xir_tc.vpad<\"none\">], out_layout = [#xir_tc.vpad<\"none\">]} : (i32, i32) -> i1\n  \"scf.condition\"(%277, %arg24, %arg25, %273, %2"
+  },
+  "tiny_mixed_ragged": {
+   "error": null
+  },
+  "decode_s128_kv1024": {
+   "error": "JaxRuntimeError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `fast_decode` HLO name `fast_decode.1`: infer-vector-layout: non-noop i1 reshape is unsupported\n\nat location: loc(\"broadcast_in_dim:\"(\"broadcast_in_dim/broadcast_in_dim\"(callsite(\"_decode_kernel.<locals>.body\"(\"<study>/ragged_paged_attention/pi-kimi__r3/solution.py\":95:30 to :44) at \"_decode_kernel.<locals>.body\"(\"<study>/ragged_paged_attention/pi-kimi__r3/solution.py\":95:30 to :44)))))\n\nThe MLIR operation involved:\n  %1767 = \"xir.reshape\"(%1755) : (vector<256xi1>) -> vector<256x1xi1>\n\nfailed to infer layout with initial layouts for after body in scf.while op\n\nat location: loc(\"while:\"(\"while\"(\"_decode_kernel\"(\"<study>/ragged_paged_attention/pi-kimi__r3/solution.py\":114:26 to :58))))\n\nThe MLIR operation involved:\n  \n%50:5 = \"scf.while\"(%32, %32, %9, %8, %7) ({\n^bb0(%arg84: i32, %arg85: i32, %arg86: vector<8x128xf32>, %arg87: vector<8xf32>, %arg88: vector<8xf32>):\n  %1916 = \"xir.assume_layout\"(%arg86) {in_layout = [#xir_tc.vpad<\"32,{*,*},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{*,*},(8,128)\">]} : (vector<8x128xf32>) -> vector<8x128xf32>\n  %1917 = \"xir.assume_layout\"(%arg87) {in_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">], out_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">]} : (vector<8xf32>) -> vector<8xf32>\n  %1918 = \"xir.assume_layout\"(%arg88) {in_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">], out_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">]} : (vector<8xf32>) -> vector<8xf32>\n  %1919 = \"arith.muli\"(%arg84, %24) <{overflowFlags = #arith.overflow<none>}> {in_layout = [#xir_tc.vpad<\"none\">, #xir_tc.vpad<\"none\">], out_layout = [#xir_tc.vpad<\"none\">]} : (i32, i32) -> i32\n  %1920 = \"arith.cmpi\"(%1919, %37) <{predicate = 2 : i64}> {in_layout = [#xir_tc.vpad<\"none\">, #xir_tc.vpad<\"none\">], out_layout = [#xir_tc.vpad<\"none\">]} : (i32, i32) -> i1\n  \"scf.condition\"(%1920, %arg84, %arg85"
+  },
+  "decode_s128_kv2048": {
+   "error": "JaxRuntimeError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `fast_decode` HLO name `fast_decode.1`: infer-vector-layout: non-noop i1 reshape is unsupported\n\nat location: loc(\"broadcast_in_dim:\"(\"broadcast_in_dim/broadcast_in_dim\"(callsite(\"_decode_kernel.<locals>.body\"(\"<study>/ragged_paged_attention/pi-kimi__r3/solution.py\":95:30 to :44) at \"_decode_kernel.<locals>.body\"(\"<study>/ragged_paged_attention/pi-kimi__r3/solution.py\":95:30 to :44)))))\n\nThe MLIR operation involved:\n  %1767 = \"xir.reshape\"(%1755) : (vector<256xi1>) -> vector<256x1xi1>\n\nfailed to infer layout with initial layouts for after body in scf.while op\n\nat location: loc(\"while:\"(\"while\"(\"_decode_kernel\"(\"<study>/ragged_paged_attention/pi-kimi__r3/solution.py\":114:26 to :58))))\n\nThe MLIR operation involved:\n  \n%50:5 = \"scf.while\"(%32, %32, %9, %8, %7) ({\n^bb0(%arg84: i32, %arg85: i32, %arg86: vector<8x128xf32>, %arg87: vector<8xf32>, %arg88: vector<8xf32>):\n  %1916 = \"xir.assume_layout\"(%arg86) {in_layout = [#xir_tc.vpad<\"32,{*,*},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{*,*},(8,128)\">]} : (vector<8x128xf32>) -> vector<8x128xf32>\n  %1917 = \"xir.assume_layout\"(%arg87) {in_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">], out_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">]} : (vector<8xf32>) -> vector<8xf32>\n  %1918 = \"xir.assume_layout\"(%arg88) {in_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">], out_layout = [#xir_tc.vpad<\"32,{*,*},(8,128),-2\">]} : (vector<8xf32>) -> vector<8xf32>\n  %1919 = \"arith.muli\"(%arg84, %24) <{overflowFlags = #arith.overflow<none>}> {in_layout = [#xir_tc.vpad<\"none\">, #xir_tc.vpad<\"none\">], out_layout = [#xir_tc.vpad<\"none\">]} : (i32, i32) -> i32\n  %1920 = \"arith.cmpi\"(%1919, %37) <{predicate = 2 : i64}> {in_layout = [#xir_tc.vpad<\"none\">, #xir_tc.vpad<\"none\">], out_layout = [#xir_tc.vpad<\"none\">]} : (i32, i32) -> i1\n  \"scf.condition\"(%1920, %arg84, %arg85"
+  },
+  "mixed_s8_t128_kv1024": {
+   "error": null,
+   "samples_ms": [
+    0.48685700312489644,
+    0.2465839934302494,
+    0.1986599963856861,
+    0.1790020032785833,
+    0.17610100621823221,
+    0.17432699678465724,
+    0.1838269963627681,
+    0.177748006535694,
+    0.16869299724930897,
+    0.15707099373685196,
+    0.1558659932925366,
+    0.15388600149890408,
+    0.17112799832830206,
+    0.1591540058143437,
+    0.15287700080079958,
+    0.155494999489747,
+    0.16127600247273222,
+    0.15501400048378855,
+    0.16038299509091303,
+    0.16104200039990246,
+    0.15191399870673195,
+    0.15346400323323905,
+    0.15215299936244264,
+    0.15503199392696843,
+    0.1536390045657754,
+    0.16684899310348555,
+    0.16124499961733818,
+    0.151068001287058,
+    0.1516170013928786,
+    0.15273399912985042
+   ],
+   "device_samples_ms": [
+    0.021536,
+    0.021634,
+    0.02172,
+    0.021569,
+    0.021646,
+    0.021688,
+    0.021336,
+    0.021672,
+    0.021424,
+    0.021741,
+    0.021529,
+    0.021643,
+    0.021663,
+    0.02148,
+    0.021586,
+    0.021733,
+    0.021457,
+    0.021761,
+    0.021552,
+    0.021481,
+    0.021755,
+    0.021731,
+    0.021457,
+    0.021611,
+    0.021491,
+    0.021563,
+    0.021321,
+    0.021873,
+    0.021496,
+    0.021817
+   ]
+  }
+ }
+}

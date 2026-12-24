@@ -1,0 +1,5 @@
+One Pallas program routes 128 tokens in float32. Decode pads to one tile. Transposing the biased and unbiased scores puts tokens in lanes and aligns each 32-expert group with four vector tiles. Max reductions count tied winners to recover the top-two sum. Pairwise group comparisons give stable ranks. Eight rounds select the maximum eligible score, break ties by minimum expert ID, and retrieve the unbiased weight with the same mask. Double-buffered input and output blocks use under 0.3 MiB, with no explicit scratch.
+
+The source scan, TPU v7x lowering at all three shapes, and CPU interpret harness on all four 37-row sets passed. Additional 37-row tests covered ties, repeated group maxima, sigmoid underflow, and large bias differences.
+
+I estimate 2–5× for decode and 8–20× for prefill. Both avoid three general top-k operations, scatter, and indexed gather. Decode pays for padding and launch overhead. Prefill fills every tile and amortizes setup over 64 blocks. These are estimates only. TPU compilation and timing were unavailable.

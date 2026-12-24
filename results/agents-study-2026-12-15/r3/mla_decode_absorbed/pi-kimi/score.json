@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "deepseek_v3_decode_b8_c8192": "baseline",
+  "deepseek_v3_decode_b64_c4096": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "deepseek_v3_decode_b8_c8192": 0.1486295,
+  "deepseek_v3_decode_b64_c4096": 0.53948
+ },
+ "error": "odd_batch_capacity: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `mla_flash_decode` HLO name `mla_flash_decode.1`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %19 = \"xir.vector_load\"(%arg5, %18) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<2xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

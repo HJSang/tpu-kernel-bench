@@ -1,0 +1,11 @@
+{
+ "task": "dense_decoder_stack_decode",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797378005.0686882,
+ "exit_code": 0,
+ "end": 1797378437.6312964,
+ "minutes": 7.2
+}

@@ -1,0 +1,5 @@
+Implemented a chunk-64 gated-delta recurrence in `/work/solution.py`. Query/key normalization preserves the 16-head layout and broadcasts over each three-value-head group. Each chunk precomputes its decay-scaled K/K and Q/K products, a blocked unit-triangular inverse, and the state-independent part of delta. The sequential scan now advances 64 tokens per step, combining Q and K into one state matmul; the original scan remains for the five-token workload.
+
+Validated the source scanner, the provided odd-token correctness check, and TPU v7x lowering at all three shapes (all errors null). Additional CPU tests against the float64 reference covered 16–256 tokens; against the baseline at 1024 tokens, outputs and state had zero tolerance violations. A separate bf16-matmul rounding model also passed through 1024 tokens, including final-state tolerances.
+
+Expected speedup is roughly 4–8x for b1/4096 and 3–6x for b4/1024: the timed scans have 64 and 16 iterations instead of 4096 and 1024, with state-independent work parallelized and recurrent matmuls mapped to the MXU. No TPU timing was available locally.

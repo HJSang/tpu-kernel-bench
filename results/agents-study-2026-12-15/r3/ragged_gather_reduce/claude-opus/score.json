@@ -1,0 +1,35 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "public_two_route_8192": "shipped",
+  "public_generic_7168": "shipped",
+  "qwen3_5_397b_tp8_prefill_8192": "shipped"
+ },
+ "fastest_baseline_ms": {
+  "public_two_route_8192": 0.288728,
+  "public_generic_7168": 0.34922475,
+  "qwen3_5_397b_tp8_prefill_8192": 2.03815975
+ },
+ "error": null,
+ "rung": 1,
+ "solution_ms": {
+  "public_two_route_8192": 0.5522005,
+  "public_generic_7168": 0.39698525,
+  "qwen3_5_397b_tp8_prefill_8192": 2.14121775
+ },
+ "noise_threshold": {
+  "public_two_route_8192": 1.02,
+  "public_generic_7168": 1.02,
+  "qwen3_5_397b_tp8_prefill_8192": 1.02
+ },
+ "faster_threshold": {
+  "public_two_route_8192": 1.02,
+  "public_generic_7168": 1.02,
+  "qwen3_5_397b_tp8_prefill_8192": 1.02
+ },
+ "speedup": {
+  "public_two_route_8192": 0.5228680524555845,
+  "public_generic_7168": 0.8796920036701614,
+  "qwen3_5_397b_tp8_prefill_8192": 0.9518694443850936
+ }
+}

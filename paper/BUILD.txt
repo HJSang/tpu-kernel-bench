@@ -1,0 +1,10 @@
+Run this command here with Tectonic 0.15.0:
+
+tectonic -X compile main.tex --reruns 3
+
+Or with standard TeX Live / TinyTeX (pdfTeX-1.40.29: pdflatex + bibtex):
+
+pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+
+Uses the self-contained NeurIPS-style arXiv package neurips_preprint.sty (no fancyhdr required).
+The four matplotlib PDF figures are included. This repository includes scripts for decisions.pdf (figures/decisions.py), paired_example.pdf (figures/paired_example.py), and optimization.pdf (figures/analyze_study.py --paired), along with results/; only the clock.pdf script (make_figures.py) is absent.

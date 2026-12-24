@@ -1,0 +1,19 @@
+{
+ "task": "rmsnorm_eps1e-6",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "odd_rows": {
+   "error": null
+  },
+  "qwen3_4b_real_residual_layer18": {
+   "error": null
+  },
+  "qwen3_4b_real_q_heads_layer34": {
+   "error": null
+  }
+ }
+}

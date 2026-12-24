@@ -1,0 +1,11 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "public_training_smoke": "chunked_xla"
+ },
+ "fastest_baseline_ms": {
+  "public_training_smoke": 2.989557
+ },
+ "error": "public_training_smoke: JaxRuntimeError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `kda_fwd` HLO name `kda_fwd.1`: infer-vector-layout: unsupported shape cast\n\nat location: loc(\"reshape:\"(\"reshape/reshape\"(callsite(\"_fwd_kernel.<locals>.kernel.<locals>.inner\"(\"<study>/kda_fwd_bwd/pi-deepseek__r1/solution.py\":56:13 to :38) at \"_fwd_kernel.<locals>.kernel.<locals>.inner\"(\"<study>/kda_fwd_bwd/pi-deepseek__r1/solution.py\":56:13 to :38)))))\n\nThe MLIR operation involved:\n  %42 = \"xir.reshape\"(%41) : (vector<512xf32>) -> vector<8x64xf32>\n\nfailed to infer vector layout in region body\n\nat location: loc(\"run_scoped:\"(\"run_scoped\"(\"_fwd_kernel.<locals>.kernel\"(\"<study>/kda_fwd_bwd/pi-deepseek__r1/solution.py\":116:4 to 122:59))))\n\nThe MLIR operation involved:\n  \n\"xir.region\"() ({\n  %33 = \"memref.alloca\"() <{operandSegmentSizes = array<i32: 0, 0>}> {in_layout = [], out_layout = [#xir_tc.vpad<\"none\">]} : () -> memref<8xf32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>\n  %34 = \"memref.alloca\"() <{operandSegmentSizes = array<i32: 0, 0>}> {in_layout = [], out_layout = [#xir_tc.vpad<\"none\">]} : () -> memref<512xf32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>\n  %35 = \"memref.alloca\"() <{operandSegmentSizes = array<i32: 0, 0>}> {in_layout = [], out_layout = [#xir_tc.vpad<\"none\">]} : () -> memref<16x7x8x64xbf16, #xir.tiled<(8,128)(2,1),[7,1,1,1]>, #xir.memory_space<vmem, tc>>\n  %36 = \"memref.alloca\"() <{operandSegmentSizes = array<i32: 0, 0>}> {in_layout = [], out_layout = [#xir_tc.vpad<\"none\">]} : () -> memref<16x2x8x64xbf16, #xir.tiled<(8,128)(2,1),[2,1,1,1]>, #xir.memory_space<vmem, tc>>\n  %37 = \"memref.alloca\"() <{operandSegmentSizes = array<i32: 0, 0>}> {in_layout = [], out_layout = [#xir_tc.vpad<\"none\">]} : () -> memref<16x8x72x64xf32, #xir.tiled<(1,128),[576,72,1,1]>, #xir.memory_space<vmem, tc>>\n  %38 = \"memref.alloca\"() <{operandSegmentSizes = array<i32: 0, 0>}> ",
+ "rung": 0
+}

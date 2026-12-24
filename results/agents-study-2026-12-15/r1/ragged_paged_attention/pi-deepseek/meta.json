@@ -1,0 +1,11 @@
+{
+ "task": "ragged_paged_attention",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797380566.8220468,
+ "exit_code": 0,
+ "end": 1797380655.34562,
+ "minutes": 1.5
+}

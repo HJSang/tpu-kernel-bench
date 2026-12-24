@@ -1,0 +1,32 @@
+{
+  "name": "clamped_swiglu_gptoss",
+  "level": 1,
+  "op": "clamped_swiglu",
+  "phase": "prefill+decode",
+  "models": ["gpt_oss_20b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["memory_bound", "operator_fusion"],
+  "inputs": {
+    "gate_up": {"shape": ["rows", 5760], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["rows", 2880], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/clamped_swiglu_gptoss/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.72x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_rows", "timed": false, "axes": {"rows": 37},
+     "provenance": "correctness-only: 37 rows with wide inputs exercising both clamp branches"},
+    {"id": "gpt_oss_20b_expert_rows_8192", "timed": true, "axes": {"rows": 8192},
+     "provenance": "gpt-oss-20B expert activation over 8192 routed rows"},
+    {"id": "gpt_oss_20b_expert_rows_32768", "timed": true, "axes": {"rows": 32768},
+     "provenance": "gpt-oss-20B expert activation over 32768 routed rows"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gpt_oss/modeling_gpt_oss.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json"
+  ]
+}

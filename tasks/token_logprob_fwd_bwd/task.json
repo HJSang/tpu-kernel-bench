@@ -1,0 +1,41 @@
+{
+  "name": "token_logprob_fwd_bwd",
+  "family": "training",
+  "direction": "forward_and_vjp",
+  "mechanisms": ["vmem_tiling", "fp32_accumulation", "operator_fusion"],
+  "inputs": {
+    "logits": {"shape": ["m", "vocab"], "dtype": "float32"},
+    "token_ids": {"shape": ["m"], "dtype": "int32"},
+    "dlogprob": {"shape": ["m"], "dtype": "float32"}
+  },
+  "outputs": {
+    "logprob": {"shape": ["m"], "dtype": "float32",
+      "tolerance": {"rtol": 0.00001, "atol": 0.00005}},
+    "dlogits": {"shape": ["m", "vocab"], "dtype": "float32"}
+  },
+  "tolerance": {"rtol": 0.00002, "atol": 0.000002, "calibrated": true,
+    "environment": "TPU v7x, JAX 0.12.1, 2026-11-23",
+    "calibration_artifact": "results/validation-new-tasks-2026-11-23-r2/token_logprob_fwd_bwd/error-calibration.json",
+    "coverage": "public workloads, four input sets each: worst error 0.16x of the bound for dlogits (shipped) and 0.009x for logprob; no element outside. Production logit distributions not covered"},
+  "workloads": [
+    {"id": "odd_vocab_repeated_targets", "timed": false,
+     "axes": {"m": 8, "vocab": 1000, "logit_scale": 3.0, "repeated_targets": true},
+     "provenance": "correctness-only odd-vocabulary padding and repeated-target case; not a production profile"},
+    {"id": "saturated_multigroup", "timed": false,
+     "axes": {"m": 8, "vocab": 9001, "logit_scale": 20.0},
+     "provenance": "correctness-only saturated-logit and multi-group odd-vocabulary case; not a production profile"},
+    {"id": "qwen3_m64", "timed": true,
+     "axes": {"m": 64, "vocab": 151936, "logit_scale": 3.0},
+     "provenance": "upstream Qwen3 production vocabulary and admitted short row bucket with synthetic values; not a production profile"},
+    {"id": "qwen3_m256", "timed": true,
+     "axes": {"m": 256, "vocab": 151936, "logit_scale": 3.0},
+     "provenance": "upstream Tunix Qwen3 production M/V shape with synthetic values; not a measured production profile"},
+    {"id": "qwen35_relaxed_m64", "timed": true,
+     "axes": {"m": 64, "vocab": 248320, "logit_scale": 3.0},
+     "provenance": "synthetic Qwen3.5-like vocabulary admitted with strict_vocab=False; not a production profile"}
+  ],
+  "sources": [
+    "https://github.com/google/tunix/blob/06f9f30/tunix/zero_tim_kernel/canonical_logsoftmax.py",
+    "https://github.com/google/tunix/blob/06f9f30/tests/zero_tim_kernel/canonical_logsoftmax_test.py"
+  ]
+}

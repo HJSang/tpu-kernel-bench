@@ -1,0 +1,11 @@
+{
+ "task": "gdn_decode_conv_state",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797378592.636919,
+ "exit_code": 0,
+ "end": 1797379562.838533,
+ "minutes": 16.2
+}

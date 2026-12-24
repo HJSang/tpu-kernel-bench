@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_one_plus_w_gemma3",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797381117.2332656,
+ "exit_code": 0,
+ "end": 1797381248.8940718,
+ "minutes": 2.2
+}

@@ -1,0 +1,11 @@
+{
+ "task": "rope_yarn_gptoss",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797381211.4348905,
+ "exit_code": 0,
+ "end": 1797381601.79543,
+ "minutes": 6.5
+}

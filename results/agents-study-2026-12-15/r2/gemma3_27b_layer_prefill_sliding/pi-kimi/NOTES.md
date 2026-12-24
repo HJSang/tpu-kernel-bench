@@ -1,0 +1,5 @@
+Implemented the baseline layer with a custom Pallas TPU sliding-attention kernel. Each program handles 128 queries and both query heads sharing one KV head. It reads only a 1152-key block (1024-key window plus the query block and alignment slack), applies the exact causal/window mask, and retains bf16 score, probability, and output rounding with float32 accumulation and softmax. All projections, norms, RoPE, residuals, and MLP operations retain the baseline JAX implementation.
+
+Validated with the supplied CPU correctness harness on all four input sets of `odd_tokens_window` (`error: null`). `tkb.lower_check` succeeds for 1100, 4096, and 8192 tokens, and the solution scanner passes. Kernel storage is comfortably below 32 MiB VMEM.
+
+Expected speedup is approximately 1.1–1.25x for prefill_4096 and 1.25–1.5x for prefill_8192. The attention score/softmax work drops by about 3.5x and 7.1x respectively versus dense causal attention, while pairing GQA heads halves K/V window traffic. The projection and MLP matmuls remain unchanged, limiting the end-to-end gain.

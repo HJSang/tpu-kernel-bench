@@ -1,0 +1,49 @@
+{
+  "name": "llama31_8b_layer_prefill",
+  "level": 3,
+  "op": "llama_decoder_layer",
+  "phase": "prefill",
+  "models": ["llama31_8b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["operator_fusion", "mxu_alignment", "vmem_tiling", "causal_attention", "gqa", "rope"],
+  "inputs": {
+    "x": {"shape": ["batch", "tokens", "hidden"], "dtype": "bfloat16"},
+    "attn_norm": {"shape": ["hidden"], "dtype": "bfloat16"},
+    "ffn_norm": {"shape": ["hidden"], "dtype": "bfloat16"},
+    "wq": {"shape": ["hidden", "q_dim"], "dtype": "bfloat16"},
+    "wk": {"shape": ["hidden", "kv_dim"], "dtype": "bfloat16"},
+    "wv": {"shape": ["hidden", "kv_dim"], "dtype": "bfloat16"},
+    "wo": {"shape": ["q_dim", "hidden"], "dtype": "bfloat16"},
+    "w_gate": {"shape": ["hidden", "intermediate"], "dtype": "bfloat16"},
+    "w_up": {"shape": ["hidden", "intermediate"], "dtype": "bfloat16"},
+    "w_down": {"shape": ["intermediate", "hidden"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "hidden": {"shape": ["batch", "tokens", "hidden"], "dtype": "bfloat16"},
+    "k": {"shape": ["batch", "tokens", "kv_heads", "head_dim"], "dtype": "bfloat16"},
+    "v": {"shape": ["batch", "tokens", "kv_heads", "head_dim"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.03, "atol": 0.03, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/llama31_8b_layer_prefill/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: hidden worst 1.1x, 6.4e-06 outside; k worst 0.9x; v worst 0.56x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false,
+     "axes": {"batch": 2, "tokens": 19, "hidden": 4096, "intermediate": 14336,
+       "q_heads": 32, "kv_heads": 8, "head_dim": 128, "q_dim": 4096, "kv_dim": 1024},
+     "provenance": "correctness-only: Llama-3.1-8B layer, two requests of 19 tokens"},
+    {"id": "llama31_8b_prefill_2048", "timed": true,
+     "axes": {"batch": 1, "tokens": 2048, "hidden": 4096, "intermediate": 14336,
+       "q_heads": 32, "kv_heads": 8, "head_dim": 128, "q_dim": 4096, "kv_dim": 1024},
+     "provenance": "Llama-3.1-8B LlamaDecoderLayer, causal prefill of 2048 tokens"},
+    {"id": "llama31_8b_prefill_8192", "timed": true,
+     "axes": {"batch": 1, "tokens": 8192, "hidden": 4096, "intermediate": 14336,
+       "q_heads": 32, "kv_heads": 8, "head_dim": 128, "q_dim": 4096, "kv_dim": 1024},
+     "provenance": "Llama-3.1-8B LlamaDecoderLayer, causal prefill of 8192 tokens; per-head/chunked CPU oracle"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/llama/modeling_llama.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/modeling_rope_utils.py",
+    "https://huggingface.co/unsloth/Meta-Llama-3.1-8B/blob/main/config.json"
+  ]
+}

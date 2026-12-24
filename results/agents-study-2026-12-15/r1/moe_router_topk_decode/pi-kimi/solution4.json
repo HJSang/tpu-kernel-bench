@@ -1,0 +1,93 @@
+{
+ "task": "moe_router_topk_decode",
+ "impl": "<study>/moe_router_topk_decode/pi-kimi__r1/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "exact_cutoff_tie_t1": {
+   "error": null
+  },
+  "exact_cutoff_tie_t8": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_argmax` HLO name `router_argmax.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %1339 = \"xir.dynamic_gather\"(%87, %1338) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<8x896xf32>, vector<8x16xi32>) -> vector<8x16xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "glm288_t4": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_argmax` HLO name `router_argmax.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %467 = \"xir.dynamic_gather\"(%466, %459) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<4x288xf32>, vector<4x8xi32>) -> vector<4x8xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "kimi896_decode_t1": {
+   "error": null,
+   "samples_ms": [
+    0.34422799944877625,
+    0.277587998425588,
+    0.26468199939699844,
+    0.2615139965200797,
+    0.2735210000537336,
+    0.2581649969215505,
+    0.24522400053683668,
+    0.25013100093929097,
+    0.2747670005192049,
+    0.2623129985295236,
+    0.2512099963496439,
+    0.25185100093949586,
+    0.279605999821797,
+    0.24647499958518893,
+    0.24022500292630866,
+    0.24173199926735833,
+    0.2501089984434657,
+    0.2379649959038943,
+    0.24888999905670062,
+    0.23694900301052257,
+    0.24571000540163368,
+    0.2404669940005988,
+    0.23983999562915415,
+    0.23466999846277758,
+    0.24865900195436552,
+    0.23599000269314274,
+    0.24074900284176692,
+    0.23416500334860757,
+    0.25661799736553803,
+    0.23930300085339695
+   ],
+   "device_samples_ms": [
+    0.00349,
+    0.00327,
+    0.003406,
+    0.003496,
+    0.003624,
+    0.00336,
+    0.003442,
+    0.003419,
+    0.003469,
+    0.003298,
+    0.003215,
+    0.003427,
+    0.003511,
+    0.003641,
+    0.003293,
+    0.003355,
+    0.003837,
+    0.003264,
+    0.003213,
+    0.003748,
+    0.003687,
+    0.003323,
+    0.003216,
+    0.003528,
+    0.003504,
+    0.003449,
+    0.003482,
+    0.003562,
+    0.003614,
+    0.003445
+   ]
+  },
+  "kimi896_decode_t16": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_argmax` HLO name `router_argmax.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %2815 = \"xir.dynamic_gather\"(%144, %2814) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<16x896xf32>, vector<16x16xi32>) -> vector<16x16xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "kimi896_decode_t64": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_argmax` HLO name `router_argmax.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %10330 = \"xir.dynamic_gather\"(%489, %10329) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<64x896xf32>, vector<64x16xi32>) -> vector<64x16xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

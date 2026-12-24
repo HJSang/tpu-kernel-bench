@@ -1,0 +1,11 @@
+{
+ "task": "moe_router_topk_decode",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797380180.4007385,
+ "exit_code": 0,
+ "end": 1797380870.5267687,
+ "minutes": 11.5
+}

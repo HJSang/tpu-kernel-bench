@@ -1,0 +1,165 @@
+% Minimal self-contained NeurIPS-style arXiv preprint package.
+% Requires no external header/footer packages (no fancyhdr dependency).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{neurips_preprint}[2026/12/22 NeurIPS-style arXiv preprint]
+
+\newif\if@np@preprint\@np@preprinttrue
+\newif\if@np@submission\@np@submissionfalse
+\DeclareOption{preprint}{\@np@preprinttrue\@np@submissionfalse}
+\DeclareOption{submission}{\@np@submissiontrue\@np@preprintfalse}
+\ProcessOptions\relax
+
+% Fonts: classic NeurIPS Times roman + Helvetica sans + crisp Latin Modern mono
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% Page geometry: exact NeurIPS US Letter single-column layout (5.5in x 9in)
+\RequirePackage[
+  letterpaper,
+  textwidth=5.5in,
+  textheight=9.0in,
+  top=1.0in,
+  headheight=12pt,
+  headsep=25pt,
+  footskip=30pt,
+  centering
+]{geometry}
+
+% Paragraph style: NeurIPS uses flush-left paragraphs with vertical spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+
+% Footnotes
+\setlength{\footnotesep}{6.65pt}
+\setlength{\skip\footins}{9pt plus 4pt minus 2pt}
+\def\footnoterule{\kern-3pt \hrule width 12pc height 0.4pt \kern 2.6pt}
+
+% Floats and captions
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{20pt plus 2pt minus 4pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{20pt plus 2pt minus 4pt}
+\RequirePackage[font=small,labelfont=bf,skip=6pt]{caption}
+
+% List spacing matched to NeurIPS
+\def\@listi{\leftmargin\leftmargini
+  \parsep 4pt plus 1pt minus 1pt
+  \topsep 4pt plus 1pt minus 1pt
+  \itemsep 2pt plus 1pt minus 1pt}
+\let\@listI\@listi
+
+% Section headings: exact NeurIPS hierarchy and spacing
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}%
+  {-2.0ex \@plus -0.5ex \@minus -0.2ex}%
+  {1.5ex \@plus 0.3ex \@minus 0.2ex}%
+  {\large\bfseries\raggedright}%
+}
+\renewcommand{\subsection}{%
+  \@startsection{subsection}{2}{\z@}%
+  {-1.8ex \@plus -0.5ex \@minus -0.2ex}%
+  {0.8ex \@plus 0.2ex}%
+  {\normalsize\bfseries\raggedright}%
+}
+\renewcommand{\subsubsection}{%
+  \@startsection{subsubsection}{3}{\z@}%
+  {-1.5ex \@plus -0.5ex \@minus -0.2ex}%
+  {0.5ex \@plus 0.2ex}%
+  {\normalsize\bfseries\raggedright}%
+}
+\renewcommand{\paragraph}{%
+  \@startsection{paragraph}{4}{\z@}%
+  {1.5ex \@plus 0.5ex \@minus 0.2ex}%
+  {-1em}%
+  {\normalsize\bfseries}%
+}
+
+% Title block: iconic NeurIPS 4pt top rule and 1pt bottom rule
+\newcommand{\@toptitlebar}{\hrule height 4\p@ \vskip 0.25in \vskip -\parskip}
+\newcommand{\@bottomtitlebar}{\vskip 0.29in \vskip -\parskip \hrule height 1\p@ \vskip 0.09in}
+
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth
+    \linewidth\hsize
+    \vskip 0.1in
+    \@toptitlebar
+    \centering
+    {\LARGE\bfseries \@title\par}%
+    \@bottomtitlebar
+    \vskip 0.08in
+    \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}%
+      \if@np@submission Anonymous Author(s)\else \@author\fi
+    \end{tabular}%
+    \vskip 0.22in \@minus 0.1in
+  }%
+}
+
+\renewcommand{\maketitle}{%
+  \par
+  \begingroup
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+    \def\@makefnmark{\hbox to\z@{$^{\@thefnmark}$\hss}}%
+    \long\def\@makefntext##1{\parindent 1em\noindent
+      \hbox to1.8em{\hss $\m@th ^{\@thefnmark}$}##1}%
+    \newpage
+    \global\@topnum\z@
+    \@maketitle
+    \thispagestyle{neuripsfirst}%
+  \endgroup
+  \setcounter{footnote}{0}%
+  \global\let\thanks\relax
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@thanks\@empty
+  \global\let\@author\@empty
+  \global\let\@date\@empty
+  \global\let\@title\@empty
+}
+
+% Abstract: centered header with NeurIPS side margins
+\renewenvironment{abstract}{%
+  \vskip 0.075in%
+  \centerline{\large\bfseries Abstract}%
+  \vspace{0.5ex}%
+  \begin{quote}\small
+}{%
+  \end{quote}%
+  \vskip 0.06in%
+}
+
+% Page styles (zero dependency on fancyhdr)
+\def\ps@neuripsfirst{%
+  \let\@mkboth\@gobbletwo
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\hfil\small\thepage\hfil}%
+  \if@np@preprint
+    \def\@oddfoot{\rlap{\small Preprint.}\hfil\small\thepage\hfil}%
+  \fi
+  \let\@evenfoot\@oddfoot
+}
+\def\ps@neuripsplain{%
+  \let\@mkboth\@gobbletwo
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\hfil\small\thepage\hfil}%
+  \let\@evenfoot\@oddfoot
+}
+\pagestyle{neuripsplain}
+
+% Font sizes matching NeurIPS 10pt body defaults
+\renewcommand{\normalsize}{\@setfontsize\normalsize\@xpt\@xipt}
+\renewcommand{\small}{\@setfontsize\small\@ixpt{10.5}}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize\@ixpt{10}}
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize\@viipt\@viiipt}
+\renewcommand{\tiny}{\@setfontsize\tiny\@vipt\@viipt}
+\renewcommand{\large}{\@setfontsize\large\@xiipt{14}}
+\renewcommand{\Large}{\@setfontsize\Large\@xivpt{18}}
+\renewcommand{\LARGE}{\@setfontsize\LARGE\@xviipt{20}}
+\renewcommand{\huge}{\@setfontsize\huge\@xxpt{23}}
+\renewcommand{\Huge}{\@setfontsize\Huge\@xxvpt{28}}
+
+\endinput

@@ -1,0 +1,5 @@
+Implemented a single fused Pallas TPU kernel over 8-row, full-vocabulary blocks. It computes each row’s FP32 max and sum of exponentials, the log normalizer, and the analytic VJP directly. The target logit is gathered separately for the scalar log-probability. This reads the large logits matrix once and writes dlogits once, avoids materializing log-softmax/probability intermediates in HBM, and evaluates exp only once per logit. Scoped VMEM is raised to 64 MiB for the 248320-column blocks.
+
+Checked `scan_solution.py` (clean), TPU v7x lowering for every workload (all errors null), and the CPU harness on both correctness-only workloads (both pass). The large shapes use exact `(8,128)`-aligned blocks; odd-vocabulary blocks equal the full input dimensions.
+
+Expected speedup is approximately 1.5–2x on all three timed workloads. The dominant traffic falls from roughly three large-matrix transfers toward two, with fewer kernel launches and less vector work. Expected gains should be similar per element for qwen3_m64, qwen3_m256, and qwen35_relaxed_m64, though fixed launch overhead may make the relative gain smallest on qwen3_m64.

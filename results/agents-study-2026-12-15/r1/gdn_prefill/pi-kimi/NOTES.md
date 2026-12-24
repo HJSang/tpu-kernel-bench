@@ -1,0 +1,5 @@
+Implemented an algebraically equivalent chunk-64 Gated DeltaNet prefill. Within each chunk, cumulative log decays scale the initial-state and intra-chunk terms; a unit-lower-triangular solve computes all delta residuals, then matrix products produce outputs and the next state. This reduces the sequential scan from 4096/1024 token steps to 64/16 chunk steps while retaining float32 recurrent arithmetic and HIGHEST-precision products. The original sequential path handles the five-token workload.
+
+Checked the solution scanner, the provided odd-token CPU harness, and TPU v7x lowering for every workload (all errors null). Additional float64-reference tests at 64 and 128 tokens, including batch 2 and multiple seeds, had zero tolerance failures; observed state errors were below 2e-6.
+
+Expected speedup is substantial on both timed workloads (roughly 3–8x, subject to TPU triangular-solve lowering): both process 4096 total tokens, so they perform similar matrix work, but replace thousands of tiny recurrent steps with batched 64-token MXU operations and much shorter scans. No workload-specific slower path is anticipated.

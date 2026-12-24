@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "llama1b_q4_b1": "baseline",
+  "llama1b_q8_b1": "baseline",
+  "llama1b_q8_b4": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "llama1b_q4_b1": 1.7944797499999998,
+  "llama1b_q8_b1": 1.7847075000000001,
+  "llama1b_q8_b4": 2.379374
+ },
+ "error": "tiny: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `kernel` HLO name `run.3`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %35 = \"xir.vector_load\"(%arg6, %34) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<2xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

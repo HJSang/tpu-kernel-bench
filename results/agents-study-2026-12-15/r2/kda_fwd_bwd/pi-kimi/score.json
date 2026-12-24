@@ -1,0 +1,11 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "public_training_smoke": "chunked_xla"
+ },
+ "fastest_baseline_ms": {
+  "public_training_smoke": 2.989557
+ },
+ "error": "tiny_varlen: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Only 32-bit scalar vector.extracts supported. Cast your input to a 32-bit type first.\n\nThe MLIR operation involved:\n  %317 = \"vector.extract\"(%316) <{static_position = array<i64: 0, 0, 0, 0>}> : (vector<1x1x1x1xbf16>) -> bf16\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

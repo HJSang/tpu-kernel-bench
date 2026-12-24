@@ -1,0 +1,14 @@
+{
+  "task": "rope_llama3",
+  "jax": "0.12.1",
+  "devices": [
+    "cpu:0"
+  ],
+  "workloads": {
+    "odd_tokens": {
+      "error": "q_out: 32 of 151552 elements outside rtol=0.02 atol=0.02; worst error 0.0869 where the reference is 0"
+    }
+  },
+  "trial_id": 617,
+  "mode": "CPU interpret, untimed workload only"
+}

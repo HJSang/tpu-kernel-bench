@@ -1,0 +1,26 @@
+{
+ "task": "gdn_decode_conv_state",
+ "impl": "<study>/gdn_decode_conv_state/claude-opus__r3/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "continuing_mixed_tiny": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.8, 128).\n\nThe MLIR operation involved:\n  %109 = \"xir.memref_slice\"(%arg11, %104, %33) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<70x256xf32, #xir.tiled<(8,128),[2,1]>, #xir.memory_space<vmem, tc>>, i32, i32) -> memref<64x256xf32, #xir.tiled<(8,128),[2,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not find layout to express slice on dimension 0. NOTE: One way to avoid this error is to align the trailing dimensions of the slice to the tile (\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "fresh_short_boundaries": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.8, 128).\n\nThe MLIR operation involved:\n  %109 = \"xir.memref_slice\"(%arg11, %104, %33) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<72x256xf32, #xir.tiled<(8,128),[2,1]>, #xir.memory_space<vmem, tc>>, i32, i32) -> memref<64x256xf32, #xir.tiled<(8,128),[2,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not find layout to express slice on dimension 0. NOTE: One way to avoid this error is to align the trailing dimensions of the slice to the tile (\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "decode_8_h2_v8": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.8, 128).\n\nThe MLIR operation involved:\n  %109 = \"xir.memref_slice\"(%arg11, %104, %33) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<72x256xf32, #xir.tiled<(8,128),[2,1]>, #xir.memory_space<vmem, tc>>, i32, i32) -> memref<64x256xf32, #xir.tiled<(8,128),[2,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not find layout to express slice on dimension 0. NOTE: One way to avoid this error is to align the trailing dimensions of the slice to the tile (\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "decode_64_h8_v24": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.8, 128).\n\nThe MLIR operation involved:\n  %141 = \"xir.memref_slice\"(%arg11, %136, %65) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<128x1024xf32, #xir.tiled<(8,128),[8,1]>, #xir.memory_space<vmem, tc>>, i32, i32) -> memref<64x1024xf32, #xir.tiled<(8,128),[8,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not find layout to express slice on dimension 0. NOTE: One way to avoid this error is to align the trailing dimensions of the slice to the tile (\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "mixed_8_decode_3_prefill": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.8, 128).\n\nThe MLIR operation involved:\n  %109 = \"xir.memref_slice\"(%arg11, %104, %33) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<592x256xf32, #xir.tiled<(8,128),[2,1]>, #xir.memory_space<vmem, tc>>, i32, i32) -> memref<64x256xf32, #xir.tiled<(8,128),[2,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not find layout to express slice on dimension 0. NOTE: One way to avoid this error is to align the trailing dimensions of the slice to the tile (\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

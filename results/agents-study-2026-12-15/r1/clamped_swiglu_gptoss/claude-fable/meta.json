@@ -1,0 +1,11 @@
+{
+ "task": "clamped_swiglu_gptoss",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797377814.5202143,
+ "exit_code": 0,
+ "end": 1797379088.0569265,
+ "minutes": 21.2
+}

@@ -1,0 +1,5 @@
+Implemented a fused Pallas TPU kernel for the two timed shapes. It loads flattened contiguous query blocks, reshapes them to expose interleaved pairs, computes YaRN angles and bf16 sin/cos once per token block, rotates all 128 heads and the shared key, and writes both outputs in the same program. The inverse frequencies are shape-independent float32 constants computed identically to the reference. The 37-token correctness shape retains a plain-JAX fallback.
+
+Checked the solution scanner, the small harness correctness workload, direct oracle comparisons for the 64-token and 128-token Pallas paths (zero differing elements on CPU), and TPU v7x lowering for all three workloads (all errors null). The largest blocks are 2 MiB per query input/output; scratch and double buffering fit within the explicitly requested 64 MiB VMEM limit.
+
+Expected prefill time is roughly 0.15–0.35 ms versus 1.454 ms, since the fused streaming kernel avoids baseline layout/fusion overhead and approaches the HBM/vector-execution bound. Expected decode time is roughly 5–8 us versus 10.43 us from using one fused program rather than several small XLA operations.

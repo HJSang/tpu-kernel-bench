@@ -1,0 +1,54 @@
+\section{From agent attempts to library selection}
+\label{sec:results}
+
+On the original measurements, the mean rule selected 195 programs across the 260 task--configuration groups.
+The floor changed just ten choices across six tasks, and as Section~\ref{sec:agents} foreshadows, five come from CC/Opus and none from Codex/Astra.
+Those ten programs provide a direct test of the noise explanation.
+If their slowdowns were an accident of selection, the same workloads might fare better when measured again.
+
+Every one of the ten rejected programs slowed the same workload by more than 5\% on retest, strongly rejecting selection noise as the sole explanation (even comparing the fastest submission process median against the slowest winning baseline median leaves all ten $>6.29\%$ slower; Appendix~\ref{app:retest}).
+The losses ranged from 6.6\% to 25.4\%, yet nine programs still beat their baselines on geometric mean speedup.
+The repeatability extended well beyond these cases.
+Across 452 workload comparisons timed on device both times, the median absolute relative change in speedup was 0.149\% (0.168\% across all 482 matched comparisons including 30 host-to-device switches, where 21/30 shifted by $>5\%$, median 10.4\%; Appendix~\ref{app:retest}).
+Only two device-both comparisons changed by more than 5\% (\texttt{moe\_layer\_gptoss} trial~435, $+9.28\%$; \texttt{ragged\_paged\_attention} trial~542, $-5.21\%$).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/decisions.pdf}
+\caption{\textbf{What the floor gives up on the ten decisions it changes.}
+Each row compares the two selections on fresh measurements. The right panel shows the largest latency increase across workloads.
+Keeping the baseline gives zero latency change and unit speedup.
+The floor keeps the baseline seven times and substitutes a different program three times.
+Rows 5--7 stagger markers vertically near $1\times$ to avoid overlap. (Short labels correspond to Table~\ref{tab:routes}: QKV, Gather, RMSNorm, Rotary, SiLU and Llama layer.)}
+\label{fig:choices}
+\end{figure}
+
+Of 250 evaluable decisions, ten slowed a workload by more than 5\% under the mean rule and none under the floor (difference 4.0 percentage points, descriptive family-clustered 95\% range 1.9--6.3 points; Appendix~\ref{app:retest}).
+The rules agreed on 240 decisions.
+Figure~\ref{fig:choices} shows how the floor avoided the ten losses.
+In seven cases it retained the baseline, giving up every faster path in the winning submission.
+In three it selected another submission from the same configuration.
+Two substitutes improved a workload without a regression. The third (trial~642, pi/Kimi round~1, max process spread 1.007; Appendix~\ref{app:retest}) slowed decode by 2.12\% ($+0.134\,\mu$s), just beyond its 2\% timing tolerance (whereas CC/Opus round~3 substitute trial~632 earned R3 with $-10.26\%$ decode speedup and spread 1.031).
+
+Across the 250 evaluable decisions, adding the floor lowered geometric mean speedup from $1.850\times$ to $1.837\times$ ($1.8502\times$ to $1.8373\times$, $-0.701\%$ unrounded; descriptive family-clustered ratio 0.993, 0.986--0.998).
+Across only the 185 mean-replaced decisions, the implied cost is $-0.946\%$ (active-replaced drops: $0.00\%$ Codex/Astra, $-0.35\%$ CC/Fable, $-1.76\%$ CC/Opus, $-1.95\%$ pi/Kimi, $-1.50\%$ pi/DeepSeek; all-50 drops: $0.00\%$, $-0.31\%$, $-1.48\%$, $-1.10\%$, $-0.60\%$; Table~\ref{tab:agentpol}); among just the ten disagreements, the comparison is $1.230\times$ against $1.032\times$, a loss of 16.1\% (0.839, 0.770--0.924).
+
+\subsection{Would a stricter mean do as well?}
+
+A floor also accepts fewer programs. Could that alone explain its effect?
+In a post hoc check we matched the number of replacements.
+Keeping only the 188 highest means still leaves eight large slowdowns on retest.
+Even raising the cutoff to $1.05\times$, which retains only 181 programs, leaves seven.
+A high mean can coexist with a slow path whenever another workload is fast enough to compensate.
+
+The difference comes from six tasks (five from CC/Opus, none from Codex/Astra; Table~\ref{tab:agentpol}).
+Both rules also chose identical programs in ten unevaluable cases (Appendix~\ref{app:retest}).
+On the four placeholder-shape tasks tested with realistic amended shapes (Appendix~\ref{app:stress}), three of 18 selections fail---including a compile-time vector-memory OOM from Codex/Astra and worst-case regressions of $+27.7\%$ and $+17.3\%$ (95\% Clopper--Pearson CI 3.6--41.4\%).
+
+The absolute cost of a slowdown helps explain why discarding a whole program can be expensive.
+On Reservation~2, four of the ten rejected cases added less than $1\,\mu$s ($0.375$--$0.599\,\mu$s), while the other six added $3.88$--$109.49\,\mu$s (Appendix~\ref{app:retest}, Table~\ref{tab:routes}).
+For the activation in Figure~\ref{fig:boundary}, the floor rejected the program after a 10.18\% slowdown on Qwen decode.
+On retest the loss was 10.73\%, or just $0.375\,\mu$s ($0.353\,\mu$s on Reservation~3), while the program still accelerated prefill on both Qwen and Llama.
+\paragraph{Takeaway.}
+A per-workload floor eliminates real, reproducible regressions that stricter mean cutoffs miss, at a 0.7\% overall (0.95\% active) cost on original shapes; yet discarding an entire program throws away fast paths over slowdowns that are sometimes under $1\,\mu$s, and amended shapes expose failures hidden on placeholders.
+Could the library keep those fast paths instead?

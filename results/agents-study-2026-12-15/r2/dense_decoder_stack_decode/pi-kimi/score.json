@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "llama1b_b1_ctx2048": "baseline",
+  "llama1b_b8_ctx2048": "baseline",
+  "llama1b_b1_ctx8192": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "llama1b_b1_ctx2048": 1.1182925,
+  "llama1b_b8_ctx2048": 1.60758175,
+  "llama1b_b1_ctx8192": 1.29437025
+ },
+ "error": "llama1b_b1_ctx2048: JaxRuntimeError: RESOURCE_EXHAUSTED: Allocation (size=134217728) would exceed memory (size=67108864) :: #allocation15 [shape = 'u8[134217728]{0}', space=vmem, size = 0x8000000, scoped, tag = 'input window allocation for operator input 7. The window shape is bf16[16,2048,2048], while the full shape is bf16[16,2048,2048]. The u8 shape/size shown above represents the raw byte size of this window in VMEM. This allocation is single buffered.'] :: run.1",
+ "rung": 0
+}

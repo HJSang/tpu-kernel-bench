@@ -1,0 +1,35 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "kimi896_decode_t1": "shipped",
+  "kimi896_decode_t16": "shipped",
+  "kimi896_decode_t64": "shipped"
+ },
+ "fastest_baseline_ms": {
+  "kimi896_decode_t1": 0.0033935,
+  "kimi896_decode_t16": 0.00681825,
+  "kimi896_decode_t64": 0.007736750000000001
+ },
+ "error": null,
+ "rung": 1,
+ "solution_ms": {
+  "kimi896_decode_t1": 0.0034235000000000003,
+  "kimi896_decode_t16": 0.010169,
+  "kimi896_decode_t64": 0.007817
+ },
+ "noise_threshold": {
+  "kimi896_decode_t1": 1.02,
+  "kimi896_decode_t16": 1.02,
+  "kimi896_decode_t64": 1.02
+ },
+ "faster_threshold": {
+  "kimi896_decode_t1": 1.02,
+  "kimi896_decode_t16": 1.02,
+  "kimi896_decode_t64": 1.0264408987300553
+ },
+ "speedup": {
+  "kimi896_decode_t1": 0.9912370381188841,
+  "kimi896_decode_t16": 0.670493657193431,
+  "kimi896_decode_t64": 0.9897339132659589
+ }
+}

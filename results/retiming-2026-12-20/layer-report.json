@@ -1,0 +1,355 @@
+{
+  "expected_jax": "0.12.1",
+  "median_order": [
+    "baseline1",
+    "solution1",
+    "solution2",
+    "baseline2"
+  ],
+  "samples_per_process": 30,
+  "unexpected_directories": 0,
+  "variants": {
+    "plain": {
+      "clock": "device",
+      "phases": {
+        "decode": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              1627.5079999843456,
+              1623.5994999647119,
+              1612.181499979215,
+              1581.5735000046516
+            ],
+            "device": [
+              1346.417,
+              1345.0315,
+              1343.7595,
+              1343.914
+            ]
+          },
+          "baseline_us": 1345.1655,
+          "tau": 1.02,
+          "selected_us": 1344.3955,
+          "speedup": 1.000572748123599,
+          "latency_change_pct": -0.05724202709629367,
+          "gamma": 1.02,
+          "outcome": "within"
+        },
+        "prefill": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              9710.891499992158,
+              9702.422500026842,
+              9572.340500028531,
+              9546.364500010895
+            ],
+            "device": [
+              9255.2755,
+              9254.1065,
+              9254.1975,
+              9255.0275
+            ]
+          },
+          "baseline_us": 9255.1515,
+          "tau": 1.02,
+          "selected_us": 9254.152000000002,
+          "speedup": 1.0001080055741465,
+          "latency_change_pct": -0.010799391020221982,
+          "gamma": 1.02,
+          "outcome": "within"
+        }
+      },
+      "logical_devices": 2,
+      "tied_mtimes": false,
+      "status": "verified",
+      "grade": 2
+    },
+    "r2-claude-opus": {
+      "clock": "device",
+      "phases": {
+        "decode": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              1646.6819999720883,
+              1594.975499983775,
+              1604.9065000061091,
+              1648.1019999901036
+            ],
+            "device": [
+              1346.0934999999997,
+              1345.4475000000002,
+              1343.9495,
+              1345.8719999999998
+            ]
+          },
+          "baseline_us": 1345.98275,
+          "tau": 1.02,
+          "selected_us": 1344.6985,
+          "speedup": 1.0009550468004538,
+          "latency_change_pct": -0.09541355563433829,
+          "gamma": 1.02,
+          "outcome": "within"
+        },
+        "prefill": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              9715.341499997976,
+              8715.46500002296,
+              8716.331500011165,
+              9590.49750002805
+            ],
+            "device": [
+              9249.246,
+              8413.627,
+              8413.6875,
+              9250.343
+            ]
+          },
+          "baseline_us": 9249.7945,
+          "tau": 1.02,
+          "selected_us": 8413.65725,
+          "speedup": 1.0993785728554608,
+          "latency_change_pct": -9.039522445606762,
+          "gamma": 1.02,
+          "outcome": "gain"
+        }
+      },
+      "logical_devices": 2,
+      "tied_mtimes": false,
+      "status": "verified",
+      "grade": 3
+    },
+    "r3-codex-astra": {
+      "clock": "device",
+      "phases": {
+        "decode": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              1652.9385000012553,
+              1632.2640000225874,
+              1683.9020000247729,
+              1629.4840000341537
+            ],
+            "device": [
+              1345.278,
+              1346.2075,
+              1345.062,
+              1345.896
+            ]
+          },
+          "baseline_us": 1345.587,
+          "tau": 1.02,
+          "selected_us": 1345.63475,
+          "speedup": 0.9999645148878625,
+          "latency_change_pct": 0.003548637137540389,
+          "gamma": 1.02,
+          "outcome": "within"
+        },
+        "prefill": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              9698.99950001718,
+              9195.38949995058,
+              9146.33699994738,
+              9666.907999985597
+            ],
+            "device": [
+              9265.579,
+              8799.973999999998,
+              8800.228000000001,
+              9266.412500000002
+            ]
+          },
+          "baseline_us": 9265.99575,
+          "tau": 1.02,
+          "selected_us": 8800.101,
+          "speedup": 1.052941977597757,
+          "latency_change_pct": -5.028005220054199,
+          "gamma": 1.02,
+          "outcome": "gain"
+        }
+      },
+      "logical_devices": 2,
+      "tied_mtimes": false,
+      "status": "verified",
+      "grade": 3
+    },
+    "r1-claude-fable": {
+      "clock": "device",
+      "phases": {
+        "decode": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              1666.0459999684463,
+              1630.2609999456763,
+              1623.8909999515272,
+              1597.4694999840722
+            ],
+            "device": [
+              1345.475,
+              1344.82,
+              1344.3675,
+              1345.259
+            ]
+          },
+          "baseline_us": 1345.367,
+          "tau": 1.02,
+          "selected_us": 1344.59375,
+          "speedup": 1.0005750807632416,
+          "latency_change_pct": -0.05747502354376266,
+          "gamma": 1.02,
+          "outcome": "within"
+        },
+        "prefill": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              9742.60499998536,
+              8735.189999981685,
+              8707.037000078799,
+              9692.197499987287
+            ],
+            "device": [
+              9224.7055,
+              8393.648,
+              8395.561000000002,
+              9224.2235
+            ]
+          },
+          "baseline_us": 9224.4645,
+          "tau": 1.02,
+          "selected_us": 8394.6045,
+          "speedup": 1.09885635469783,
+          "latency_change_pct": -8.996294581652952,
+          "gamma": 1.02,
+          "outcome": "gain"
+        }
+      },
+      "logical_devices": 2,
+      "tied_mtimes": false,
+      "status": "verified",
+      "grade": 3
+    },
+    "r1-pi-kimi": {
+      "clock": "device",
+      "phases": {
+        "decode": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              1620.627999983526,
+              1587.5720000053661,
+              1617.1574999930272,
+              1622.6875000029395
+            ],
+            "device": [
+              1348.4505,
+              1347.2655,
+              1347.017,
+              1348.7705
+            ]
+          },
+          "baseline_us": 1348.6105,
+          "tau": 1.02,
+          "selected_us": 1347.14125,
+          "speedup": 1.0010906428705972,
+          "latency_change_pct": -0.10894546646343928,
+          "gamma": 1.02,
+          "outcome": "within"
+        },
+        "prefill": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              9648.780499986742,
+              8892.01900002945,
+              8875.978999981271,
+              9676.386500018452
+            ],
+            "device": [
+              9254.553000000002,
+              8612.373000000001,
+              8611.974499999998,
+              9255.832
+            ]
+          },
+          "baseline_us": 9255.1925,
+          "tau": 1.02,
+          "selected_us": 8612.17375,
+          "speedup": 1.0746639313913051,
+          "latency_change_pct": -6.947653979104162,
+          "gamma": 1.02,
+          "outcome": "gain"
+        }
+      },
+      "logical_devices": 2,
+      "tied_mtimes": false,
+      "status": "verified",
+      "grade": 3
+    },
+    "r2-codex-astra": {
+      "clock": "device",
+      "phases": {
+        "decode": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              1648.4935000278256,
+              1635.3925000203162,
+              1636.1870000309864,
+              1597.61200001185
+            ],
+            "device": [
+              1345.771,
+              1344.0720000000001,
+              1345.2055,
+              1345.2395
+            ]
+          },
+          "baseline_us": 1345.50525,
+          "tau": 1.02,
+          "selected_us": 1344.63875,
+          "speedup": 1.0006444109988648,
+          "latency_change_pct": -0.06439960007587064,
+          "gamma": 1.02,
+          "outcome": "within"
+        },
+        "prefill": {
+          "failed": [],
+          "medians_us": {
+            "host": [
+              9631.391499993924,
+              9101.658000076895,
+              9126.325500005805,
+              9559.979500011195
+            ],
+            "device": [
+              9226.458499999999,
+              8790.852499999999,
+              8791.353000000001,
+              9226.554
+            ]
+          },
+          "baseline_us": 9226.50625,
+          "tau": 1.02,
+          "selected_us": 8791.10275,
+          "speedup": 1.049527745537953,
+          "latency_change_pct": -4.719050615719245,
+          "gamma": 1.02,
+          "outcome": "gain"
+        }
+      },
+      "logical_devices": 2,
+      "tied_mtimes": false,
+      "status": "verified",
+      "grade": 3
+    }
+  }
+}

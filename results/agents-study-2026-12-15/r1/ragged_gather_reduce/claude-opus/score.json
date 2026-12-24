@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "public_two_route_8192": "shipped",
+  "public_generic_7168": "shipped",
+  "qwen3_5_397b_tp8_prefill_8192": "shipped"
+ },
+ "fastest_baseline_ms": {
+  "public_two_route_8192": 0.288728,
+  "public_generic_7168": 0.34922475,
+  "qwen3_5_397b_tp8_prefill_8192": 2.03815975
+ },
+ "error": "duplicates_invalid_padding: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 2 is divisible by the tile dimension 16. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %327 = \"xir.memref_slice\"(%arg8, %17, %17, %arg17, %17) <{operandSegmentSizes = array<i32: 1, 4, 0>}> : (memref<2x4x80x256xbf16, #xir.tiled<(16,128)(2,1),[40,10,2,1]>, #xir.memory_space<vmem, tc>>, i32, i32, i32, i32) -> memref<1x1x1x256xbf16, #xir.tiled<(16,128)(2,1),[40,10,2,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 2\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

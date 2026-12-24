@@ -1,0 +1,11 @@
+{
+ "task": "mxfp4_linear_gptoss",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797380275.0484798,
+ "exit_code": 0,
+ "end": 1797380755.016978,
+ "minutes": 8.0
+}

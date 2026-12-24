@@ -1,0 +1,5 @@
+Approach: the large shapes use one Pallas flash-attention kernel in the native `[B,T,H*D]` layout, avoiding materialized transposes. Each GQA group is flattened into adjacent MXU rows, so one K/V tile serves all its query heads. A program keeps Q resident and loops only over causal 128-token K/V slices; diagonal tiles alone are masked. Softmax state is float32, probabilities and outputs are bf16, and the first tile has a cheaper initialization path. The 37-token case uses the baseline JAX path. Maximum full K/V buffering at length 8192 is well below the 32 MiB VMEM budget.
+
+Checked: the solution scanner; prescribed small-workload harness check; TPU v7x lowering for all four workloads; direct reference comparisons at lengths 128/256 with GQA group sizes 2, 4, and 8 (all within tolerance).
+
+Expected speedup (not measured on TPU here): about 2–3x on llama31_8b_prefill_2048, 2.5–4x on llama31_8b_prefill_8192, and 3–5x on qwen3_30b_a3b_prefill_b4_2048. Fusion removes separate score/softmax/output traffic, causal tiling halves asymptotic matmul work, and GQA sharing is especially beneficial for Qwen’s eight-query-head groups.

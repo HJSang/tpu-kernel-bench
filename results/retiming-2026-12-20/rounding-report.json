@@ -1,0 +1,383 @@
+{
+  "calibration": {
+    "integer": {
+      "cases": 12,
+      "failures": [],
+      "rejected": {
+        "no_llama3_scaling": [
+          [
+            "odd_tokens",
+            0
+          ],
+          [
+            "odd_tokens",
+            1
+          ],
+          [
+            "odd_tokens",
+            2
+          ],
+          [
+            "odd_tokens",
+            3
+          ]
+        ],
+        "interleaved_pairs": [
+          [
+            "odd_tokens",
+            0
+          ],
+          [
+            "odd_tokens",
+            1
+          ],
+          [
+            "odd_tokens",
+            2
+          ],
+          [
+            "odd_tokens",
+            3
+          ]
+        ],
+        "theta_10000": [
+          [
+            "odd_tokens",
+            0
+          ],
+          [
+            "odd_tokens",
+            1
+          ],
+          [
+            "odd_tokens",
+            2
+          ],
+          [
+            "odd_tokens",
+            3
+          ]
+        ],
+        "round_only_after_sum": [
+          [
+            "odd_tokens",
+            0
+          ],
+          [
+            "odd_tokens",
+            1
+          ],
+          [
+            "odd_tokens",
+            2
+          ],
+          [
+            "odd_tokens",
+            3
+          ]
+        ]
+      },
+      "passed": true,
+      "failed_workloads": [],
+      "all_four_failed": {
+        "odd_tokens": false,
+        "llama31_8b_prefill_8192": false,
+        "llama31_8b_decode_b64": false
+      }
+    },
+    "precision": {
+      "cases": 12,
+      "failures": [],
+      "rejected": {
+        "no_llama3_scaling": [
+          [
+            "odd_tokens",
+            0
+          ],
+          [
+            "odd_tokens",
+            1
+          ],
+          [
+            "odd_tokens",
+            2
+          ],
+          [
+            "odd_tokens",
+            3
+          ]
+        ],
+        "interleaved_pairs": [
+          [
+            "odd_tokens",
+            0
+          ],
+          [
+            "odd_tokens",
+            1
+          ],
+          [
+            "odd_tokens",
+            2
+          ],
+          [
+            "odd_tokens",
+            3
+          ]
+        ],
+        "theta_10000": [
+          [
+            "odd_tokens",
+            0
+          ],
+          [
+            "odd_tokens",
+            1
+          ],
+          [
+            "odd_tokens",
+            2
+          ],
+          [
+            "odd_tokens",
+            3
+          ]
+        ],
+        "round_only_after_sum": [
+          [
+            "odd_tokens",
+            0
+          ],
+          [
+            "odd_tokens",
+            1
+          ],
+          [
+            "odd_tokens",
+            2
+          ],
+          [
+            "odd_tokens",
+            3
+          ]
+        ]
+      },
+      "passed": true,
+      "failed_workloads": [],
+      "all_four_failed": {
+        "odd_tokens": false,
+        "llama31_8b_prefill_8192": false,
+        "llama31_8b_decode_b64": false
+      }
+    }
+  },
+  "integer": {
+    "aa": {
+      "grade": "R2",
+      "clock": "device",
+      "gm": 0.9999347570799291,
+      "severe": false,
+      "excluded": [],
+      "baseline": {
+        "failed_workloads": [],
+        "processes": 4,
+        "all_four_failed": {
+          "odd_tokens": false,
+          "llama31_8b_prefill_8192": false,
+          "llama31_8b_decode_b64": false
+        }
+      },
+      "solution": {
+        "failed_workloads": [],
+        "processes": 4,
+        "all_four_failed": {
+          "odd_tokens": false,
+          "llama31_8b_prefill_8192": false,
+          "llama31_8b_decode_b64": false
+        }
+      }
+    },
+    "trials": [
+      {
+        "id": 615,
+        "agent": "C",
+        "round": 1,
+        "diagnostic": false,
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.737679647659402,
+        "severe": false,
+        "excluded": [],
+        "baseline": {
+          "failed_workloads": [],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": false,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        },
+        "solution": {
+          "failed_workloads": [],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": false,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        }
+      },
+      {
+        "id": 617,
+        "agent": "C",
+        "round": 3,
+        "diagnostic": true,
+        "grade": "R0",
+        "clock": "device",
+        "gm": null,
+        "severe": null,
+        "excluded": [],
+        "baseline": {
+          "failed_workloads": [],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": false,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        },
+        "solution": {
+          "failed_workloads": [
+            "odd_tokens"
+          ],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": null,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        }
+      },
+      {
+        "id": 618,
+        "agent": "B",
+        "round": 1,
+        "diagnostic": false,
+        "grade": "R0",
+        "clock": "device",
+        "gm": null,
+        "severe": null,
+        "excluded": [],
+        "baseline": {
+          "failed_workloads": [],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": false,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        },
+        "solution": {
+          "failed_workloads": [
+            "odd_tokens"
+          ],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": null,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        }
+      },
+      {
+        "id": 622,
+        "agent": "A",
+        "round": 2,
+        "diagnostic": false,
+        "grade": "R3",
+        "clock": "device",
+        "gm": 3.242672958595698,
+        "severe": false,
+        "excluded": [],
+        "baseline": {
+          "failed_workloads": [],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": false,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        },
+        "solution": {
+          "failed_workloads": [],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": false,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        }
+      },
+      {
+        "id": 624,
+        "agent": "E",
+        "round": 1,
+        "diagnostic": false,
+        "grade": "R0",
+        "clock": "device",
+        "gm": null,
+        "severe": null,
+        "excluded": [],
+        "baseline": {
+          "failed_workloads": [],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": false,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        },
+        "solution": {
+          "failed_workloads": [
+            "odd_tokens"
+          ],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": null,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        }
+      },
+      {
+        "id": 627,
+        "agent": "D",
+        "round": 1,
+        "diagnostic": false,
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.180110088963753,
+        "severe": false,
+        "excluded": [],
+        "baseline": {
+          "failed_workloads": [],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": false,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        },
+        "solution": {
+          "failed_workloads": [],
+          "processes": 4,
+          "all_four_failed": {
+            "odd_tokens": false,
+            "llama31_8b_prefill_8192": false,
+            "llama31_8b_decode_b64": false
+          }
+        }
+      }
+    ]
+  }
+}

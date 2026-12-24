@@ -1,0 +1,5 @@
+I adapted the Tokamax 0.0.18 CSA gather and sparse MLA kernels. One TensorCore pass maps logical positions to physical rows using the cumulative query lengths and page table. For top-k 512, all 32 SparseCore subcores gather equal strips of 64-row blocks. The attention kernel processes six queries per step, unpacking FP8 and RoPE in VMEM and using BF16 matrix products with FP32 accumulation. It masks individual slots and merges the SWA state and sink. Top-k 128 uses direct JAX gathers.
+
+The scanner passed. The CPU harness passed all four input sets on each small workload. All five shapes lowered for TPU7x. A separate NumPy simulation verified exact row placement and RoPE bits for both gather partitions. The largest double-buffered TensorCore blocks total about 6 MiB.
+
+I estimate **1.2× for decode** because the busiest subcore gathers 192 rows instead of 512. I estimate **1.05× for mixed** because that count falls from 1,024 to 960 and fused addressing removes intermediate work. Both estimates are unmeasured. TPU compilation and timing remain unverified.

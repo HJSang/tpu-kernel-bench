@@ -1,0 +1,5 @@
+I kept the plain-JAX implementation for batch 8, which is already close to the aggregate HBM roofline. For batch 64, I replaced only the recurrent GDN step with a Pallas TPU kernel. Its grid tiles eight value heads per program; each program loads a `(8,128,128)` float32 state tile once, performs decay, prediction, delta/state update, and output projection in VMEM, then writes the updated state once. This avoids the large intermediate state reads/writes that separate XLA recurrence operations can require. Dense projections and both residual/MLP paths remain unchanged.
+
+Checks completed: the solution scanner passes; the CPU odd-batch correctness workload passes; TPU v7x lowering reports no errors for odd batch, batch 8, and batch 64. The recurrent tile uses about 0.5 MiB before buffering/temporaries, comfortably below VMEM limits.
+
+Expected timing: batch 8 should match the baseline (same path). Batch 64 should improve substantially, plausibly from 0.753 ms toward 0.45–0.60 ms (roughly 1.25–1.65x), by reducing recurrent-state HBM traffic while retaining the baseline’s bandwidth-efficient dense matmuls. No TPU was available to measure this directly.

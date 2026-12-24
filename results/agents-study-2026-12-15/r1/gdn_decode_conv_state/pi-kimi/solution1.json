@@ -1,0 +1,26 @@
+{
+ "task": "gdn_decode_conv_state",
+ "impl": "<study>/gdn_decode_conv_state/pi-kimi__r1/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "continuing_mixed_tiny": {
+   "error": null
+  },
+  "fresh_short_boundaries": {
+   "error": null
+  },
+  "decode_8_h2_v8": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `gdn_decode_fused` HLO name `gdn_decode_fused.1`: Slice sizes along tiled dimensions must be aligned to tiles. Failed to verify that the size at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %93 = \"xir.memref_slice\"(%arg17, %22, %22) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<8x1536xbf16, #xir.tiled<(8,128)(2,1),[12,1]>, #xir.memory_space<vmem, tc>>, i32, i32) -> memref<1x1536xbf16, #xir.tiled<(8,128)(2,1),[12,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 0\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "decode_64_h8_v24": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `gdn_decode_fused` HLO name `gdn_decode_fused.1`: Slice sizes along tiled dimensions must be aligned to tiles. Failed to verify that the size at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %77 = \"xir.memref_slice\"(%arg17, %21, %21) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<5x5120xbf16, #xir.tiled<(8,128)(2,1),[40,1]>, #xir.memory_space<vmem, tc>>, i32, i32) -> memref<1x5120xbf16, #xir.tiled<(8,128)(2,1),[40,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 0\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "mixed_8_decode_3_prefill": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `gdn_decode_fused` HLO name `gdn_decode_fused.1`: Slice sizes along tiled dimensions must be aligned to tiles. Failed to verify that the size at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %93 = \"xir.memref_slice\"(%arg17, %22, %22) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<8x1536xbf16, #xir.tiled<(8,128)(2,1),[12,1]>, #xir.memory_space<vmem, tc>>, i32, i32) -> memref<1x1536xbf16, #xir.tiled<(8,128)(2,1),[12,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 0\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

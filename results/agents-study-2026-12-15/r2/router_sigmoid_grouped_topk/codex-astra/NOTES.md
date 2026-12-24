@@ -1,0 +1,5 @@
+The Pallas kernel processes 128 tokens per tile. It transposes float32 scores on chip so each lane routes one token. It finds each group’s top two by masked reductions and ranks the eight groups with 28 pairwise comparisons. Each expert selection reduces the biased score, then the negative index among exact matches for stable ties. The same selection mask extracts the unbiased weight. Double-buffered blocks need at most 288 KiB before compiler temporaries.
+
+The source scan, four-set CPU interpret check on 37 rows, and TPU v7x lowering at all three shapes passed. Additional small CPU tests covered ties, negative choices, group exclusion, eight winners from one group, and near-zero weights.
+
+I estimate 2–4× speedup for decode because one fused tile avoids scatter and gather, though half its lanes are padding. For prefill I estimate 5–15× because all lanes are active across 64 tiles and intermediate scores stay on chip. These estimates are unmeasured. No TPU was available for final compilation or timing.

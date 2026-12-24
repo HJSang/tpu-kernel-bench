@@ -1,0 +1,26 @@
+{
+ "task": "ragged_gather_reduce",
+ "impl": "<study>/ragged_gather_reduce/claude-opus__r1/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "duplicates_invalid_padding": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 2 is divisible by the tile dimension 16. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %327 = \"xir.memref_slice\"(%arg8, %17, %17, %arg17, %17) <{operandSegmentSizes = array<i32: 1, 4, 0>}> : (memref<2x4x80x256xbf16, #xir.tiled<(16,128)(2,1),[40,10,2,1]>, #xir.memory_space<vmem, tc>>, i32, i32, i32, i32) -> memref<1x1x1x256xbf16, #xir.tiled<(16,128)(2,1),[40,10,2,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 2\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "two_route_block": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 2 is divisible by the tile dimension 16. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %184 = \"xir.memref_slice\"(%arg8, %12, %12, %arg15, %12) <{operandSegmentSizes = array<i32: 1, 4, 0>}> : (memref<2x2x64x512xbf16, #xir.tiled<(16,128)(2,1),[32,16,4,1]>, #xir.memory_space<vmem, tc>>, i32, i32, i32, i32) -> memref<1x1x1x512xbf16, #xir.tiled<(16,128)(2,1),[32,16,4,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 2\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "public_two_route_8192": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 2 is divisible by the tile dimension 16. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %217 = \"xir.memref_slice\"(%arg8, %15, %15, %arg15, %15) <{operandSegmentSizes = array<i32: 1, 4, 0>}> : (memref<2x2x256x2048xbf16, #xir.tiled<(16,128)(2,1),[512,256,16,1]>, #xir.memory_space<vmem, tc>>, i32, i32, i32, i32) -> memref<1x1x1x2048xbf16, #xir.tiled<(16,128)(2,1),[512,256,16,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 2\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "public_generic_7168": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 2 is divisible by the tile dimension 16. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %2082 = \"xir.memref_slice\"(%arg8, %28, %28, %arg21, %28) <{operandSegmentSizes = array<i32: 1, 4, 0>}> : (memref<2x8x32x7168xbf16, #xir.tiled<(16,128)(2,1),[896,112,56,1]>, #xir.memory_space<vmem, tc>>, i32, i32, i32, i32) -> memref<1x1x1x7168xbf16, #xir.tiled<(16,128)(2,1),[896,112,56,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 2\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "qwen3_5_397b_tp8_prefill_8192": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 2 is divisible by the tile dimension 16. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %2044 = \"xir.memref_slice\"(%arg8, %30, %30, %arg23, %30) <{operandSegmentSizes = array<i32: 1, 4, 0>}> : (memref<2x10x64x4096xbf16, #xir.tiled<(16,128)(2,1),[1280,128,32,1]>, #xir.memory_space<vmem, tc>>, i32, i32, i32, i32) -> memref<1x1x1x4096xbf16, #xir.tiled<(16,128)(2,1),[1280,128,32,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 2\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "task": "moe_experts_qwen3moe",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "odd_tokens": {
+   "error": "ValueError: Using PartitionSpec when you are not under a mesh context is not allowed. Please pass a NamedSharding instance or enter into a mesh context via `jax.set_mesh`. Got P()"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "task": "rope_yarn_interleaved_deepseek",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "odd_tokens_long_positions": {
+   "error": null
+  }
+ }
+}

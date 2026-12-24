@@ -1,0 +1,5 @@
+Implemented a single fused Pallas TPU kernel for YaRN RoPE. Q and K are viewed with a 128-wide trailing dimension to satisfy TPU tiling, while the kernel computes each position’s float32 phase/cosine/sine once and shares the bf16 coefficients across all 72 heads. It performs both split-half rotations and writes both outputs, avoiding separate baseline kernels and intermediate traffic. Prefill uses 128-token blocks; decode and the odd correctness case use one whole-array block. Estimated scoped VMEM is only a few MiB, including pipelining.
+
+Checked with the prescribed CPU harness on every workload (including prefill and decode): all errors are null. `tkb.lower_check` reports null errors for every TPU7x shape, and the solution scanner passes.
+
+Expected speedup is roughly 1.2–1.5x on prefill: fusion removes intermediate memory traffic and launches, with the ideal streaming floor near 54 us versus the 98 us baseline, though trigonometry remains. Decode should be modestly faster (about 1.0–1.3x) primarily from replacing the baseline’s multi-op program with one kernel; its very short runtime makes the gain less certain.

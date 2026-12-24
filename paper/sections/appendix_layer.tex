@@ -1,0 +1,291 @@
+\section{Does a projection speedup carry over to a decoder layer?}
+\label{app:layer}
+
+\paragraph{Selection.}
+We chose the Qwen3-4B example in Figure~\ref{fig:example} after inspecting the isolated timings.
+The four projections selected on those timings come from CC/Opus (round~2), Codex/Astra (round~3), CC/Fable (round~1) and pi/Kimi (round~1).
+We add Codex/Astra round~2 to complete the pair in the figure.
+We fix the five source files by digest before measuring the layer and use each unchanged for both phases.
+
+\paragraph{Substitution.}
+Each submission replaces only the plain-JAX function that projects queries, keys and values, normalizes queries and keys per head and applies rotary embeddings.
+Its input now comes from the layer's first RMSNorm.
+We compile the entire layer for each shape, including grouped-query attention, output projection, both residual additions and the gated feed-forward block.
+Prefill uses dense causal attention over one 8,192-token sequence (Qwen3-4B dimensions: hidden $2{,}560$, intermediate $9{,}728$, $32$ query heads, $8$ KV heads, head dim $128$, making the bf16 $[1,32,8192,8192]$ score matrix $4.000$\,GiB, or $88.85\%$ of the static temporary allocation estimate below).
+Decode reuses the Qwen3-4B development task with 64 requests and 4,096 cache slots each.
+The projection shapes match the isolated task, but decode positions follow the individual history lengths.
+Attention appends the current token to padded history and masks unused slots.
+
+\paragraph{Numerical checks.}
+All variants share four fresh synthetic input sets per phase, including weights.
+The independent NumPy reference uses float64 accumulation and explicit bfloat16 rounding.
+Decode uses the existing layer oracle.
+For prefill we combine the Qwen projection oracle with causal attention evaluated one head and up to 256 query rows at a time, then apply the output projection, residuals and feed-forward block.
+We apply the decode tolerance to both phases, checking the hidden state, new keys and new values separately.
+All entries must be finite.
+At least $99.9\%$ of each output must satisfy $|y-r|\leq 0.03(1+|r|)$ and no error may exceed ten times this bound.
+
+\paragraph{Measurement.}
+Each candidate gets one ABBA block of fresh processes on one TPU chip, with the plain projection first and last.
+A separate A/A block uses the plain projection throughout.
+After compilation each process times 30 blocking calls and profiles 30 more per phase.
+We check all timed outputs and use host times for the entire block if a required device trace is incomplete.
+We recompute the medians, thresholds and grades of Appendix~\ref{app:grades} from whole-layer times.
+A failed baseline leaves the comparison ungraded.
+A latency increase above $5\%$ means $100(C_w/B_w-1)>5$, or $s_w<1/1.05\approx0.9524$.
+The selection floor of $0.95$ allows a $5.26\%$ increase.
+Compiling the whole layer can change fusion and memory traffic, so its speedup cannot be inferred from the isolated projection alone.
+The layer returns new cache entries but excludes their insertion into a serving cache, request scheduling and full-model inference.
+
+\paragraph{Additional measurements.}
+After seeing the first layer results we ran a second block per variant on the opposite host with four new input sets.
+We also retimed Codex/Astra round two in isolation on the original retest inputs to complete Table~\ref{tab:layer}.
+That isolated comparison is outside the 206 policy selections.
+The layer and operator input distributions differ.
+The layer uses normalized activations and positions determined by the histories.
+Its output checks test the projected query indirectly through attention.
+For the CC/Opus decode substitution the smallest and largest differences across the four pairings of two candidate and two baseline process medians are $-2.14$ and $-0.42\,\mu$s on one host and $+1.39$ and $+1.91\,\mu$s on the other.
+Across the five submissions, whole-layer prefill savings in microseconds (host~1 / host~2) are $836.1/839.5$ for CC/Opus round~2, $829.9/841.0$ for CC/Fable round~1, $643.0/653.6$ for pi/Kimi round~1, $465.9/461.5$ for Codex/Astra round~3 and $435.4/441.6$ for Codex/Astra round~2.
+Isolated prefill retest savings in the main retest are $526.1\,\mu$s ($930.0\to403.9\,\mu$s, CC/Opus r2), $493.7\,\mu$s ($930.2\to436.5\,\mu$s, CC/Fable r1), $316.5\,\mu$s ($930.9\to614.4\,\mu$s, pi/Kimi r1), $485.3\,\mu$s ($931.3\to446.0\,\mu$s, Codex/Astra r3) and $438.7\,\mu$s ($931.2\to492.5\,\mu$s, Codex/Astra r2, trial~487 outside the 206 selections).
+All 24 layer blocks across QKV (\texttt{layer-report.json}, \texttt{layer-repeat.json}), SiLU (\texttt{packing-report.json}) and extension/Gemma (\texttt{extension-report.json}) are verified device-timed (\texttt{clock=device}, 30 calls/process, \texttt{JAX 0.12.1}; \texttt{chip} is not logged on 12/24 packing/extension blocks, and \texttt{tied\_mtimes=True} appears on 6/12 QKV blocks).
+Table~\ref{tab:layer_prov} prints the raw plain-JAX prefill and decode baselines across every QKV and SiLU block; QKV prefill baselines span $9{,}223.8$--$9{,}266.6\,\mu$s (sitting $\sim$100--198\,$\mu$s above the SiLU/self-comparison blocks at $9{,}068.2$--$9{,}123.5\,\mu$s, including a $41.5\,\mu$s span across separate QKV blocks inside Host~1 whose root cause is not logged).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Raw device-timed plain-JAX baselines and deltas across all Qwen3-4B layer blocks ($\mu$s).}
+Every row is verified \texttt{clock=device} (30 calls/process, \texttt{JAX 0.12.1}). Host~1 / Host~2 values come from \texttt{layer-report.json} / \texttt{layer-repeat.json} (QKV) and \texttt{extension-report.json} / \texttt{packing-report.json} (SiLU).}
+\label{tab:layer_prov}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Variant & H1 PF base & H1 $\Delta$P & H2 PF base & H2 $\Delta$P & H1 DC base & H2 DC base \\
+\midrule
+QKV plain self-cmp & 9,255.2 & $-1.0$ & 9,223.8 & $-0.6$ & 1,345.2 & 1,344.3 \\
+QKV CC/Opus r2 & 9,249.8 & $-836.1$ & 9,256.4 & $-839.5$ & 1,346.0 & 1,347.5 \\
+QKV Codex/Astra r3 & 9,266.0 & $-465.9$ & 9,226.2 & $-461.5$ & 1,345.6 & 1,345.1 \\
+QKV CC/Fable r1 & 9,224.5 & $-829.9$ & 9,254.2 & $-841.0$ & 1,345.4 & 1,345.4 \\
+QKV pi/Kimi r1 & 9,255.2 & $-643.0$ & 9,249.4 & $-653.6$ & 1,348.6 & 1,344.9 \\
+QKV Codex/Astra r2 & 9,226.5 & $-435.4$ & 9,266.6 & $-441.6$ & 1,345.5 & 1,345.1 \\
+\midrule
+SiLU plain self-cmp (H2) & -- & -- & 9,068.2 & $+0.5$ & -- & 1,344.7 \\
+SiLU packed vs.\ plain & 9,123.5 & $+346.4$ & 9,083.9 & $+346.2$ & 1,344.8 & 1,344.2 \\
+SiLU split vs.\ plain & 9,080.8 & $+107.9$ & 9,115.3 & $+104.4$ & 1,344.3 & 1,347.7 \\
+SiLU split vs.\ packed & 9,449.8 & $-238.1$ & 9,412.3 & $-238.1$ & 1,346.7 & 1,346.4 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The 2\% grade boundary corresponds to $26.9\,\mu$s, six times the isolated cost.
+The sign changes between runs. With only two blocks, treating calls as independent replicas to estimate statistical power would overstate the precision.
+These measurements cannot distinguish dilution of a small effect from its elimination by compilation.
+
+\paragraph{Which rejections could we test?}
+The largest absolute slowdown, $109.5\,\mu$s, already comes from a whole Llama-3.1-8B layer at prefill length 2,048.
+We lacked a matching surrounding layer for the ragged gather and partial rotary tasks.
+After observing the projection tests, we ran the other three compatible substitutions in the available layers.
+They cover the remaining Qwen3-4B activation and two Gemma 3 normalization files.
+These post hoc experiments cannot establish performance for the other five rejected files.
+Coverage across all ten floor rejections: \emph{already a full layer} (1): Llama layer ID~347; \emph{substituted in a layer} (5): QKV IDs~481/492, RMSNorm IDs~585/597 (prefill only in the original study; decode added in Table~\ref{tab:gemma_iso}), SiLU ID~722; \emph{untested, no matching layer} (4): Gather IDs~528/536, Rotary IDs~630/643. Follow-up runs also place compiled static shape wrappers for QKV ID~481 and SiLU ID~722 directly inside the Qwen3-4B decoder layer (detailed below).
+
+\paragraph{Activation.}
+Holding the projection stage fixed to plain JAX, we concatenate the gate and up products before calling either the published task baseline or the submitted SiLU function.
+Each arm therefore has the same input contract as the standalone task.
+Both full-layer measurements use the same four-input sets as the corresponding projection experiment.
+The first plain and submitted layer prefill times are 9.123 and 9.470 ms.
+On the other host they are 9.084 and 9.430 ms.
+A separate self-comparison stays within 0.02\% in both phases.
+
+\paragraph{Separating the inputs.}
+The original Pallas call receives the same packed tensor twice and indexes its left and right halves.
+We keep the submitted kernel body, tile choices, grid and compiler parameters.
+We pass the gate and up tensors separately, indexing both from column zero.
+This changes both aliasing and addressing.
+We compare this variant with the packed program and with the plain implementation in separate ABBA blocks on both hosts.
+Compared with the packed program, the two-input version saves $238\,\mu$s in each prefill comparison and adds less than 0.09\% to decode time.
+Relative to plain JAX, the two-input layer adds 0.177\% and 0.266\% on decode ($+2.37$ and $+3.59\,\mu$s), and 1.188\% and 1.146\% on prefill.
+In the packed-versus-plain layer comparison, the packed Pallas kernel adds 0.142\% and 0.173\% on decode ($+1.91$ and $+2.33\,\mu$s).
+The new variant does not replace the original submission in the policy analysis.
+
+\paragraph{Locating the extra operation.}
+We traced three versions on each of three chips per host, rotating their assignments over three rounds.
+For each version and chip we check four warm-up calls and all 30 profiled calls, then take the median duration of each event on the XLA Ops timeline.
+In the original Pallas version the compiler lowers concatenation to two pads and a maximum inside one fusion.
+Its $8192\times19456$ bfloat16 result supplies both operands of the custom call.
+The fusion takes 236.7--237.6\,$\mu$s across the six process medians.
+It is absent with separate inputs.
+The custom call itself takes 157.2--157.9\,$\mu$s with packed inputs and 156.0--156.4\,$\mu$s with separate inputs.
+The static XLA temporary allocation estimate for prefill is 4,833,968,128 bytes for Pallas arms and 4,834,017,280 bytes for plain JAX ($48$\,KiB higher; decode is 1,074,593,792 bytes).
+The original plain copy benchmark sustained $2.83$\,TB/s (source script \texttt{validation/hbm\_bandwidth.py} is absent from \texttt{TKB-Replication.zip}), which fell below the $3.01$--$3.07$\,TB/s implied by transferring $478.2$\,MB in $156.0$--$159.0\,\mu$s.
+A follow-up TPU v7x bandwidth sweep (Chip~3, \texttt{JAX 0.12.1}, \texttt{libtpu} not logged, 30 device-timed calls per op; Table~\ref{tab:hbm_bw}) resolves this gap: elementwise \texttt{bf16} read+write kernels sustain $3.22$--$3.23$\,TB/s from 318.8\,MB to 2.55\,GB ($87.4\%$ of XLA's $3{,}686.0$\,GB/s modeled peak), so isolated Pallas \texttt{silu\_and\_mul} ($158.70\,\mu$s, $3{,}012.86$\,GB/s) runs at 93.5\% of sustained HBM bandwidth while plain \texttt{silu\_and\_mul} ($171.94\,\mu$s, $2{,}780.95$\,GB/s) trails by $13.24\,\mu$s (exact decimal $13.235$; IEEE float64 $13.234999999999985$ rounds to $13.23$).
+Standalone \texttt{jnp.concatenate} on two $8192\times9728$ \texttt{bf16} tensors (637.5\,MB R+W) takes $237.31\,\mu$s ($2{,}686.45$\,GB/s), $+39.46\,\mu$s above a plain \texttt{bf16} read+write copy of the same byte count ($197.85\,\mu$s).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Follow-up TPU v7x HBM read+write bandwidth sweep (Chip~3, 30 device-timed calls).}
+Each \texttt{\_rw} / \texttt{\_neg} kernel performs a full out-of-place HBM read+write (\texttt{a*1.001+0.001} or \texttt{-a}) with zero temporary bytes.
+Percent of sustained compares against \texttt{copy\_319MB\_bf16\_rw} ($3{,}222.25$\,GB/s; $87.4\%$ of XLA's $3{,}686.0$\,GB/s modeled peak).}
+\label{tab:hbm_bw}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Benchmark & Median ($\mu$s) & Min--Max ($\mu$s) & R+W (MB) & GB/s & \% of 3,222\,GB/s \\
+\midrule
+\texttt{copy\_159MB\_bf16\_rw} & 98.97 & 98.56--99.71 & 318.77 & 3,220.88 & 100.0 \\
+\texttt{copy\_159MB\_bf16\_neg} & 99.15 & 98.36--100.28 & 318.77 & 3,215.10 & 99.8 \\
+\texttt{copy\_319MB\_bf16\_rw} & 197.85 & 197.35--198.56 & 637.53 & 3,222.25 & 100.0 \\
+\texttt{copy\_319MB\_bf16\_neg} & 198.19 & 197.49--198.73 & 637.53 & 3,216.75 & 99.8 \\
+\texttt{copy\_638MB\_bf16\_rw} & 394.58 & 393.99--395.36 & 1,275.07 & 3,231.44 & 100.3 \\
+\texttt{copy\_638MB\_bf16\_neg} & 395.16 & 394.60--395.61 & 1,275.07 & 3,226.68 & 100.1 \\
+\texttt{copy\_1275MB\_bf16\_rw} & 792.65 & 789.93--795.56 & 2,550.14 & 3,217.23 & 99.8 \\
+\texttt{copy\_1275MB\_bf16\_neg} & 793.10 & 790.33--796.86 & 2,550.14 & 3,215.41 & 99.8 \\
+\texttt{copy\_319MB\_f32\_rw} & 204.42 & 202.96--206.00 & 637.53 & 3,118.73 & 96.8 \\
+\texttt{copy\_319MB\_f32\_neg} & 203.61 & 202.31--205.17 & 637.53 & 3,131.14 & 97.2 \\
+\texttt{copy\_638MB\_f32\_rw} & 417.54 & 415.89--419.19 & 1,275.07 & 3,053.74 & 94.8 \\
+\texttt{copy\_638MB\_f32\_neg} & 413.94 & 412.51--415.82 & 1,275.07 & 3,080.34 & 95.6 \\
+\midrule
+\texttt{add\_478MB\_bf16} & 156.20 & 154.12--157.76 & 478.15 & 3,061.14 & 95.0 \\
+\texttt{silu\_plain\_iso} & 171.94 & 170.62--173.70 & 478.15 & 2,780.95 & 86.3 \\
+\texttt{silu\_pallas722\_iso} & 158.70 & 157.46--162.26 & 478.15 & 3,012.86 & 93.5 \\
+\texttt{concat\_bf16\_319x2} & 237.31 & 235.28--241.13 & 637.53 & 2,686.45 & 83.4 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+In the HLO excerpts (\texttt{review/hlo-excerpts.json}), the packed \texttt{pad\_maximum\_fusion} pads both bf16 operands to $[8192,19456]$ with $-\infty$, converts both to \texttt{f32}, takes elementwise \texttt{maximum} and converts back to \texttt{bf16}.
+Furthermore, plain JAX feeds the $16\times128$-tiled gate and up projections directly into the fused down projection without materializing the activation output, whereas both Pallas arms tile gate and up at $8\times128$ and materialize the activation output before down projection.
+A search for a literal concatenate instruction misses the fusion in the packed program.
+
+In plain JAX the SiLU operation is nested within the down-projection fusion. There is no separate activation call.
+Table~\ref{tab:trace_paired} reports the six paired per-chip deltas from \texttt{operator-report.json} (showing down-projection drops of $5.3$--$11.3\,\mu$s packed and $6.4$--$12.9\,\mu$s two-input, alongside unattributed layer residuals of $-13.8$ to $-71.4\,\mu$s, mean $-41.5\,\mu$s two-input).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Paired per-chip XLA trace deltas for Qwen3-4B \texttt{silu\_and\_mul} prefill ($\mu$s).}
+Derived directly from \texttt{operator-report.json}; $\Delta$Resid subtracts listed event deltas from $\Delta$Layer. Here \texttt{H0}/\texttt{H1} index the two hosts (corresponding to \texttt{H1}/\texttt{H2} in Tables~\ref{tab:layer_prov} and~\ref{tab:gemma}).}
+\label{tab:trace_paired}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+Host/Chip & $\Delta$Down (pk) & Pack & Act (pk) & $\Delta$Layer (pk) & $\Delta$Resid (pk) & $\Delta$Down (sp) & Act (sp) & $\Delta$Layer (sp) & $\Delta$Resid (sp) \\
+\midrule
+H0 / C0 & $-8.60$ & 236.65 & 157.25 & $+340.65$ & $-44.64$ & $-7.16$ & 156.32 & $+118.19$ & $-30.97$ \\
+H0 / C1 & $-6.62$ & 237.55 & 157.80 & $+365.51$ & $-23.22$ & $-7.38$ & 156.37 & $+113.15$ & $-35.84$ \\
+H0 / C2 & $-7.52$ & 236.91 & 157.76 & $+334.99$ & $-52.17$ & $-8.10$ & 156.38 & $+89.78$ & $-58.50$ \\
+H1 / C0 & $-9.15$ & 237.12 & 157.50 & $+344.57$ & $-40.90$ & $-6.88$ & 156.32 & $+135.67$ & $-13.76$ \\
+H1 / C1 & $-5.33$ & 237.28 & 157.82 & $+377.90$ & $-11.87$ & $-6.43$ & 156.32 & $+111.17$ & $-38.72$ \\
+H1 / C2 & $-11.28$ & 237.16 & 157.94 & $+312.47$ & $-71.35$ & $-12.86$ & 156.05 & $+71.74$ & $-71.45$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+The measured packing time closely matches the reduction in the separate whole-layer comparisons.
+Overlaps and other scheduling changes preclude decomposing the full latency difference by summing event times.
+The supplement provides the event durations and excerpts from the compiler's high-level optimizer (HLO) output.
+
+\paragraph{Follow-up XLA traces: QKV super-additivity, baseline gap and decode SiLU.}
+Three follow-up XLA profiling runs (30 device-timed calls each, \texttt{JAX 0.12.1}; \texttt{libtpu} not logged; zero \texttt{.xplane.pb} archives retained; \texttt{hlo.txt} saved only for 3/11 Exp~1--2 dirs) explain the remaining Qwen3-4B layer behaviors.
+First, for QKV prefill (8,192 tokens, dense attention, $4{,}834.0$\,MB temporary bytes), plain JAX's $P@V$ contraction (\texttt{\%fusion.18}, \texttt{kgts,skd->tkgd/dot\_general}) takes $2{,}273.15\,\mu$s on Chip~0 (layer $9{,}253.54\,\mu$s) and $2{,}267.22\,\mu$s on Chip~1 (layer $9{,}244.75\,\mu$s).
+Both Codex/Astra submissions (Chip~1) leave $P@V$ unchanged (\texttt{\%fusion.11}: $2{,}267.03\,\mu$s r2, $-0.19\,\mu$s, layer $8{,}805.65\,\mu$s; $2{,}267.42\,\mu$s r3, $+0.20\,\mu$s, layer $8{,}782.33\,\mu$s), with QKV projections spanning Q, K and V fusions ($202.71+50.20+57.70\,\mu$s r2; $247.80+58.85+57.77\,\mu$s r3, where V is \texttt{\%convolution\_convert\_fusion.3}) plus custom calls ($166.72$ / $95.35\,\mu$s).
+In contrast, CC/Opus r2 (Chip~0, $8{,}415.65\,\mu$s, \texttt{\%run.1} $319.07\,\mu$s), CC/Fable r1 (Chip~0, $8{,}411.07\,\mu$s, custom calls $373.16\,\mu$s) and pi/Kimi r1 (Chip~1, $8{,}590.67\,\mu$s, custom calls $570.54\,\mu$s) cut $P@V$ to $1{,}829.94$ ($-443.21$), $1{,}828.78$ ($-444.37$) and $1{,}825.86\,\mu$s ($-441.36\,\mu$s chip-matched), partially offset by a $\sim$98.7--$100.9\,\mu$s reshape and lower \texttt{copy\_or\_layout} traffic ($14.4$--$25.3$ vs.\ $144.8\,\mu$s plain).
+In addition, $QK^T$ drops by $72.39\,\mu$s (Fable), $70.26\,\mu$s (Kimi) and $69.04$/$69.90\,\mu$s (Astra r2/r3) vs.\ $10.16\,\mu$s (Opus), and temporary bytes drop $215.7$--$295.2$\,MB across variants; together these explain both pi/Kimi overtaking Astra r3 and Fable edging Opus under dense attention.
+
+Second, tracing the two plain-JAX baselines back-to-back on Chip~1 pinpoints the $\sim$144\,$\mu$s gap in Table~\ref{tab:layer_prov}: \texttt{qkv\_plain\_check} takes $9{,}244.75\,\mu$s and \texttt{silu\_plain} takes $9{,}100.64\,\mu$s ($\Delta = 144.11\,\mu$s).
+Every non-MLP category agrees within $0.32\,\mu$s (\texttt{attn\_o\_proj}: $247.22$ vs.\ $247.24$; \texttt{attn\_scores\_or\_av}: $1{,}798.68$ vs.\ $1{,}798.86$; \texttt{copy\_or\_layout}: $145.34$ vs.\ $145.24$; \texttt{mlp\_gate}: $508.59$ vs.\ $508.49$; \texttt{mlp\_up}: $508.64$ vs.\ $508.84$; \texttt{other}: $5{,}317.46$ vs.\ $5{,}317.78\,\mu$s), while \texttt{mlp\_down} drops by $143.98\,\mu$s ($717.51\to573.53\,\mu$s).
+In \texttt{exp1\_plain/hlo.txt} (lines~734--746), SiLU executes in \texttt{bf16[8192,9728]} with zero \texttt{concatenate} ops, whereas \texttt{silu\_and\_mul/baseline.py} computes SiLU in \texttt{f32} then rounds to \texttt{bf16} before multiplying; without a $2\times2$ (\texttt{bf16}/\texttt{f32} $\times$ direct/\texttt{concatenate}) control (and saved HLOs for \texttt{exp1\_silu\_plain}/\texttt{exp1\_qkv\_plain\_check}), precision and source phrasing remain confounded.
+
+Third, tracing Qwen3-4B decode on Chip~2 (\texttt{b=64, ctx=4096}, $1{,}074.59$\,MB temporary bytes) reveals fused vs.\ split MLP lowering.
+In plain JAX ($1{,}346.07\,\mu$s), XLA fuses \texttt{w\_gate}+SiLU into VMEM (\texttt{\%multiply\_convert\_fusion}, $21.02\,\mu$s) and \texttt{w\_up}+mul+\texttt{w\_down} into one \texttt{kOutput} fusion (\texttt{\%fusion.29}, $34.82\,\mu$s; total $55.84\,\mu$s).
+Both Pallas variants break that fusion: packed ($1{,}345.79\,\mu$s, $-0.28\,\mu$s \emph{below} plain on Chip~2) runs \texttt{w\_up} ($18.22$), \texttt{w\_gate} ($18.19$), \texttt{pad\_maximum\_fusion} ($0.16$), \texttt{\%run.1} ($0.85$) and \texttt{w\_down} ($19.27\,\mu$s; total $56.69\,\mu$s); split ($1{,}347.03\,\mu$s, $+0.96\,\mu$s) runs \texttt{w\_up} ($18.19$), \texttt{w\_gate} ($19.87$), \texttt{\%activate.1} ($0.65$) and \texttt{w\_down} ($19.00\,\mu$s; total $57.71\,\mu$s).
+Because attention fusions shift by $-1.55$/$-0.48\,\mu$s and \texttt{copy-done}/\texttt{copy-done.3} ($5.30$/$6.18$/$6.51\,\mu$s) reflects \texttt{\%wq.1} (\texttt{bf16[2560,4096]}) prefetch DMA unrelated to MLP activations, summed MLP op deltas ($+0.85$/$+1.87\,\mu$s) cover under half of the ABBA decode shift ($+1.91$--$3.59\,\mu$s).
+
+\paragraph{Pre-fused \texttt{gate\_up}, SplashAttention, wrapped layers and Llama-3.1-8B SiLU.}
+Table~\ref{tab:splash_fused} summarizes follow-up Qwen3-4B prefill controls (8,192 tokens, 30 device-timed calls each; \texttt{libtpu}/\texttt{device}/\texttt{hlo.txt} not saved) varying attention (dense vs.\ causal SplashAttention, untuned \texttt{BlockSizes(512\textsuperscript{3})}) and MLP producer layout.
+Crucially, in the dense and Splash SiLU blocks, \texttt{plain\_split\_gu} calls \texttt{bf16} \texttt{jax.nn.silu(mm)*mm} whereas \texttt{plain\_fused\_gu} and \texttt{pallas\_fused\_gu} both call \texttt{f32} \texttt{silu\_base} / Pallas; comparing \texttt{pallas\_fused\_gu} directly against \texttt{plain\_fused\_gu} is therefore precision-matched ($+107.73\,\mu$s dense, $+150.29\,\mu$s SplashAttention), whereas $-178.63\,\mu$s mixes precision (and \texttt{dense\_pallas\_split\_act} appears $-36.66\,\mu$s faster than \texttt{bf16} \texttt{plain\_split\_gu} yet is $+107.54\,\mu$s slower than Exp~6's \texttt{f32} plain layer at $9{,}108.33\,\mu$s).
+SplashAttention raises temporary memory from $517.0$\,MB (plain) to $684.7$\,MB (pre-fused/split Pallas) and $844.1$\,MB (\texttt{pallas\_unfused\_packed}, which sets \texttt{fuse\_gu=False, pack\_for\_act=True}).
+Replacing dense attention ($4{,}834.0$\,MB, $9{,}243.62\,\mu$s) with SplashAttention ($517.0$\,MB, $7{,}421.30\,\mu$s; \texttt{max\_abs}=0.0312, \texttt{p99.9}=0.0156 vs.\ dense) turns QKV gains sub-additive (losing 40.0\% Opus, 44.8\% Fable, 74.6\% Kimi and 35.6\% Astra r3 of isolated Res-2 savings): CC/Opus r2 ($-315.61\,\mu$s) and Codex/Astra r3 ($-312.60\,\mu$s) effectively tie, while pi/Kimi r1 falls to $-80.47\,\mu$s.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Qwen3-4B prefill controls (8,192 tokens, 30 device-timed calls): pre-fused \texttt{gate\_up} and SplashAttention.}
+Each block reports $\Delta$ relative to its \emph{ref.}\ row; in blocks 1 and 3, \texttt{plain\_split\_gu} uses \texttt{bf16} \texttt{silu(mm)*mm} whereas \texttt{plain\_fused\_gu} and \texttt{pallas\_fused\_gu} both use \texttt{f32} (\texttt{pallas\_fused\_gu} vs.\ \texttt{plain\_fused\_gu}: $+107.73\,\mu$s [$+1.19\%$] dense, $+150.29\,\mu$s [$+2.08\%$] Splash).
+Row \texttt{pallas\_unfused\_packed} runs \texttt{fuse\_gu=False, pack\_for\_act=True} (saved tag \texttt{pallas\_packed\_gu}; $+381.87$ / $+423.84\,\mu$s vs.\ \texttt{plain\_fused\_gu}).
+Only \texttt{splash\_plain} (marked *) logs \texttt{max\_abs}=0.0312 and \texttt{p99.9}=0.0156 \emph{vs.\ dense plain}; the other eight Splash rows log \texttt{max\_abs\_vs\_splash\_plain}=0.0312 on output \texttt{h} only.}
+\label{tab:splash_fused}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Variant & Median ($\mu$s) & $\Delta$ vs.\ ref.\ ($\mu$s) & $\Delta$ (\%) & Temp (MB) & \texttt{pad\_max} & \texttt{max\_abs} \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Dense attention + \texttt{gate\_up} producer layout (Chip~0)}} \\
+\texttt{plain\_split\_gu} (\emph{ref., bf16}) & 9,252.53 & 0.00 & 0.00 & 4,834.0 & No & -- \\
+\texttt{plain\_fused\_gu} (\emph{f32}) & 9,073.90 & $-178.63$ & $-1.93$ & 4,834.0 & No & 0.0312 \\
+\texttt{pallas\_fused\_gu} & 9,181.63 & $-70.90$ & $-0.77$ & 4,834.0 & No & 0.0312 \\
+\texttt{pallas\_unfused\_packed} & 9,455.77 & $+203.24$ & $+2.20$ & 4,834.0 & Yes & 0.0312 \\
+\texttt{pallas\_split\_act} & 9,215.87 & $-36.66$ & $-0.40$ & 4,834.0 & No & 0.0312 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{SplashAttention + QKV projections (Chip~1)}} \\
+\texttt{dense\_plain} & 9,243.62 & -- & -- & 4,834.0 & No & -- \\
+\texttt{splash\_plain} (\emph{ref.}) & 7,421.30 & 0.00 & 0.00 & 517.0 & No & 0.0312* \\
+\texttt{splash\_r2-claude-opus} & 7,105.69 & $-315.61$ & $-4.25$ & 550.4 & No & 0.0312 \\
+\texttt{splash\_r1-claude-fable} & 7,148.84 & $-272.46$ & $-3.67$ & 554.7 & Yes & 0.0312 \\
+\texttt{splash\_r1-pi-kimi} & 7,340.83 & $-80.47$ & $-1.08$ & 554.6 & Yes & 0.0312 \\
+\texttt{splash\_r3-codex-astra} & 7,108.70 & $-312.60$ & $-4.21$ & 487.6 & No & 0.0312 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{SplashAttention + SiLU activation (Chip~2)}} \\
+\texttt{splash\_plain\_split\_gu} (\emph{ref., bf16}) & 7,421.73 & 0.00 & 0.00 & 517.0 & No & -- \\
+\texttt{splash\_plain\_fused\_gu} (\emph{f32}) & 7,239.70 & $-182.03$ & $-2.45$ & 517.0 & No & 0.0312 \\
+\texttt{splash\_pallas\_unfused\_packed} & 7,663.54 & $+241.81$ & $+3.26$ & 844.1 & Yes & 0.0312 \\
+\texttt{splash\_pallas\_split\_act} & 7,427.70 & $+5.97$ & $+0.08$ & 684.7 & No & 0.0312 \\
+\texttt{splash\_pallas\_fused\_gu} & 7,389.99 & $-31.74$ & $-0.43$ & 684.7 & No & 0.0312 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+On Chip~0 (\texttt{libtpu}/\texttt{device}/\texttt{n}/\texttt{hlo.txt} not saved) we also tested handwritten static shape wrappers inside the Qwen3-4B decoder layer and reproduced the \texttt{silu\_and\_mul} packing penalty in \texttt{llama31\_8b\_layer\_prefill} at 4,096 tokens (single input draw, \texttt{harness.check} not invoked; the string probe \texttt{"custom-call(" in hlo} also matches XLA's built-in \texttt{ConcatBitcast}, so it cannot independently verify decode dispatch).
+Wrapped QKV ID~481 matches the unwrapped layer: decode $1{,}344.58\to1{,}345.13\,\mu$s ($+0.55\,\mu$s, $+0.041\%$, \texttt{max\_abs}=0.0) and prefill $9{,}251.96\to8{,}413.77\,\mu$s ($-838.19\,\mu$s, $-9.060\%$, \texttt{pad\_max}=False, \texttt{max\_abs}=0.0312).
+Wrapped SiLU ID~722 routes decode to plain JAX ($1{,}344.83\to1{,}343.82\,\mu$s, $-1.01\,\mu$s, $-0.075\%$, \texttt{max\_abs}=0.0) and reproduces the prefill reversal ($9{,}108.33\to9{,}454.94\,\mu$s, $+346.61\,\mu$s, $+3.805\%$, \texttt{pad\_max}=True, \texttt{max\_abs}=0.0312).
+In \texttt{llama31\_8b\_layer\_prefill} (4,096 tokens, \texttt{bf16} plain SiLU $4{,}221.83\,\mu$s, no saved HLO), packed SiLU ID~722 (\texttt{f32}-tanh Pallas) takes $4{,}374.80\,\mu$s ($+152.97\,\mu$s, $+3.623\%$, \texttt{pad\_max}=False, \texttt{max\_abs}=0.0312), whereas separate inputs take $4{,}224.80\,\mu$s ($+2.97\,\mu$s, $+0.070\%$, \texttt{pad\_max}=False, \texttt{max\_abs}=0.0312).
+
+\paragraph{Gemma 3.}
+We replace all four normalizations of the 5,376-wide residual stream.
+We flatten the batch and token axes before the call and restore them afterward.
+Query and key normalization and the 1,100-token correctness case retain the plain implementation.
+We reuse the Gemma layer task's four input sets per shape and its float64 reference.
+The per-output tolerance allows 1\% of elements outside $0.03(1+|r|)$, subject to the tenfold cap.
+Both hosts use the same inputs for this test.
+CC/Opus adds 2.031\% and 2.028\% at length 4,096 ($+127.60$ and $+127.16\,\mu$s; baseline/candidate process spreads 0.02--0.03\% / 0.01--0.02\%, well below the $+2.03\%$ shift, though just above the 2\% threshold) and 0.063\% and 0.060\% at 8,192 ($+10.44$ and $+9.98\,\mu$s; spreads $\leq$0.01\%).
+pi/Kimi adds 2.627\% and 2.662\% at 4,096 ($+165.03$ and $+167.31\,\mu$s; spreads 0.02--0.04\% / 0.00--0.02\%) and 0.549\% and 0.442\% at 8,192 ($+91.15$ and $+73.38\,\mu$s; spreads $\leq$0.012\%).
+The plain self-comparison stays within 0.02\%.
+
+A follow-up TPU v7x run (Chip~0, \texttt{JAX 0.12.1}; \texttt{libtpu}/\texttt{device}/\texttt{n}/\texttt{hlo.txt} not saved) adds isolated RMSNorm timings at all three shapes (zero elements outside tolerance on all six cases) and a Gemma~3~27B decode layer (\texttt{b=64, ctx=1024}; Table~\ref{tab:gemma_iso}).
+At 4,096 tokens, CC/Opus ID~585 is $11.770\%$ \emph{faster} in isolation ($-20.85\,\mu$s across four norms) yet reverses to $+127.4\,\mu$s ($+2.03\%$) inside the layer; at 8,192 tokens ($-12.747\%$, $-43.73\,\mu$s across four norms) it still turns $+10.2\,\mu$s ($+0.06\%$) slower.
+pi/Kimi ID~597 is $+9.225\%$ slower isolated at 4,096 ($+16.34\,\mu$s across four norms), amplified roughly tenfold to $+166\,\mu$s in the layer.
+Inside the decode layer, ID~585 adds $+0.83\,\mu$s ($+0.102\%$, half the $+1.65\,\mu$s four-norm isolated delta) and ID~597 shifts by $-0.016\,\mu$s ($-0.002\%$).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Follow-up Gemma~3~27B isolated RMSNorm and decode-layer timings (Chip~0, TPU v7x).}
+All six isolated checks have \texttt{outside\_frac}=0.0.
+Column $4\times\Delta$ scales the single-norm delta to the four residual-stream norms replaced in the decoder layer.
+Decode-layer \texttt{max\_abs} is $0.0625$ (ID~585) and $0.0$ (ID~597); note this single-chip, single-draw decode test omits \texttt{rope()}, drops \texttt{k}/\texttt{v}, skips ABBA/\texttt{harness.check}, and has plain \texttt{base\_range}=808.119--812.975\,$\mu$s ($4.856\,\mu$s, $5.85\times$ the $+0.830\,\mu$s shift).}
+\label{tab:gemma_iso}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Workload & Impl. & Base ($\mu$s) & Cand.\ ($\mu$s) & $\Delta$ ($\mu$s) & $\Delta$ (\%) & $4\times\Delta$ ($\mu$s) & Range (cand., $\mu$s) \\
+\midrule
+Isolated \texttt{decode\_64} & CC/Opus 585 & 3.452 & 3.865 & $+0.413$ & $+11.964$ & $+1.65$ & 3.763--4.396 \\
+Isolated \texttt{decode\_64} & pi/Kimi 597 & 3.452 & 3.417 & $-0.035$ & $-1.014$ & $-0.14$ & 3.286--3.708 \\
+Isolated \texttt{prefill\_4096} & CC/Opus 585 & 44.291 & 39.078 & $-5.213$ & $-11.770$ & $-20.85$ & 38.524--40.246 \\
+Isolated \texttt{prefill\_4096} & pi/Kimi 597 & 44.291 & 48.377 & $+4.086$ & $+9.225$ & $+16.34$ & 46.709--50.043 \\
+Isolated \texttt{prefill\_8192} & CC/Opus 585 & 85.769 & 74.836 & $-10.933$ & $-12.747$ & $-43.73$ & 74.067--76.694 \\
+Isolated \texttt{prefill\_8192} & pi/Kimi 597 & 85.769 & 93.138 & $+7.369$ & $+8.592$ & $+29.48$ & 91.743--95.871 \\
+\midrule
+Decode layer (\texttt{b64, ctx1024}) & CC/Opus 585 & 810.310 & 811.140 & $+0.830$ & $+0.102$ & -- & 808.439--812.752 \\
+Decode layer (\texttt{b64, ctx1024}) & pi/Kimi 597 & 810.310 & 810.294 & $-0.016$ & $-0.002$ & -- & 807.599--813.354 \\
+\bottomrule
+\end{tabular*}
+\end{table}

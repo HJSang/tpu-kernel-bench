@@ -1,0 +1,32 @@
+{
+  "name": "rmsnorm_one_plus_w_qwen35",
+  "level": 1,
+  "op": "zero_centered_rmsnorm",
+  "phase": "prefill+decode",
+  "models": ["qwen35_27b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["memory_bound", "vector_reduction"],
+  "inputs": {
+    "x": {"shape": ["rows", 5120], "dtype": "bfloat16"},
+    "weight": {"shape": [5120], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["rows", 5120], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/rmsnorm_one_plus_w_qwen35/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.27x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_rows", "timed": false, "axes": {"rows": 37},
+     "provenance": "correctness-only: 37 rows at Qwen3.5-27B's full 5120-wide hidden size"},
+    {"id": "qwen35_27b_decode_b64", "timed": true, "axes": {"rows": 64},
+     "provenance": "Qwen3.5-27B decoder input/post-attention RMSNorm at decode batch 64"},
+    {"id": "qwen35_27b_prefill_8192", "timed": true, "axes": {"rows": 8192},
+     "provenance": "Qwen3.5-27B decoder input/post-attention RMSNorm over an 8192-token prefill"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+    "https://huggingface.co/Qwen/Qwen3.5-27B/blob/main/config.json"
+  ]
+}

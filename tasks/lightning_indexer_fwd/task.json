@@ -1,0 +1,56 @@
+{
+  "name": "lightning_indexer_fwd",
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["paged_memory", "fp8_dequantization", "topk_selection", "static_shape_buckets"],
+  "inputs": {
+    "q": {"shape": ["num_tokens", "num_q_heads", "head_dim"], "dtype": "bfloat16"},
+    "indexer_weights": {"shape": ["num_tokens", "num_q_heads"], "dtype": "float32"},
+    "cache_kv": {"shape": ["num_pages", "page_groups", 4, "record_width"], "dtype": "uint8"},
+    "seq_lens": {"shape": ["num_seqs"], "dtype": "int32"},
+    "page_indices": {"shape": ["num_page_indices"], "dtype": "int32"},
+    "cu_q_lens": {"shape": ["num_seqs_plus_one"], "dtype": "int32"},
+    "distribution": {"shape": [3], "dtype": "int32"}
+  },
+  "outputs": {
+    "indices": {"shape": ["num_tokens", 16], "dtype": "int32"}
+  },
+  "tolerance": {"rtol": 0.0, "atol": 0.0, "calibrated": true},
+  "workloads": [
+    {"id": "mixed_tiny", "timed": false,
+     "axes": {"q_lens": [1, 1, 4], "seq_lens": [128, 256, 384],
+       "num_tokens": 6, "num_seqs": 3, "num_seqs_plus_one": 4,
+       "num_q_heads": 4, "head_dim": 128, "page_size": 128,
+       "pages_per_seq": 4, "num_pages": 12, "num_page_indices": 12,
+       "page_groups": 32, "record_width": 256},
+     "provenance": "Tokamax public mixed decode/prefill test pattern"},
+    {"id": "partial_last_page", "timed": false,
+     "axes": {"q_lens": [1, 8], "seq_lens": [130, 258],
+       "num_tokens": 9, "num_seqs": 2, "num_seqs_plus_one": 3,
+       "num_q_heads": 8, "head_dim": 128, "page_size": 128,
+       "pages_per_seq": 3, "num_pages": 6, "num_page_indices": 6,
+       "page_groups": 32, "record_width": 256},
+     "provenance": "correctness-only partial-page boundary case"},
+    {"id": "decode_h64", "timed": true,
+     "axes": {"q_lens": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+       "seq_lens": [4096, 4032, 3980, 3900, 4090, 3840, 4000, 4096, 3888, 3950, 4020, 4096],
+       "num_tokens": 12, "num_seqs": 12, "num_seqs_plus_one": 13,
+       "num_q_heads": 64, "head_dim": 128, "page_size": 128,
+       "pages_per_seq": 32, "num_pages": 384, "num_page_indices": 384,
+       "page_groups": 32, "record_width": 256},
+     "provenance": "extended public test pattern, not a production profile"},
+    {"id": "mixed_h64", "timed": true,
+     "axes": {"q_lens": [1, 1, 1, 1, 1, 1, 4, 8, 12, 4, 8, 6],
+       "seq_lens": [2048, 2100, 1984, 3072, 2500, 4096, 2200, 1800, 2600, 3000, 3500, 4000],
+       "num_tokens": 48, "num_seqs": 12, "num_seqs_plus_one": 13,
+       "num_q_heads": 64, "head_dim": 128, "page_size": 128,
+       "pages_per_seq": 32, "num_pages": 384, "num_page_indices": 384,
+       "page_groups": 32, "record_width": 256},
+     "provenance": "extended public test pattern, not a production profile"}
+  ],
+  "sources": [
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/lightning_indexer/reference.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/lightning_indexer/pallas_mosaic_tpu.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/lightning_indexer/test_base.py"
+  ]
+}

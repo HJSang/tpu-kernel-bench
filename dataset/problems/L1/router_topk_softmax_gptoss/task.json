@@ -1,0 +1,35 @@
+{
+  "name": "router_topk_softmax_gptoss",
+  "level": 1,
+  "op": "router_topk_softmax",
+  "phase": "prefill+decode",
+  "models": ["gpt_oss_20b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["routing", "topk_selection", "mxu_alignment"],
+  "inputs": {
+    "x": {"shape": ["tokens", 2880], "dtype": "bfloat16"},
+    "w": {"shape": [2880, 32], "dtype": "bfloat16"},
+    "b": {"shape": [32], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "ids": {"shape": ["tokens", 4], "dtype": "int32",
+      "tolerance": {"rtol": 0.0, "atol": 0.0, "fraction": 1.0}},
+    "weights": {"shape": ["tokens", 4], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/router_topk_softmax_gptoss/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: ids worst 0x, 24336 tie-marked elements not compared; weights worst 0.3x, 24336 tie-marked elements not compared. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false, "axes": {"tokens": 7},
+     "provenance": "correctness-only: seven tokens through the 32-expert top-4 router"},
+    {"id": "gpt_oss_20b_decode_b64", "timed": true, "axes": {"tokens": 64},
+     "provenance": "gpt-oss-20B GptOssTopKRouter at decode batch 64"},
+    {"id": "gpt_oss_20b_prefill_8192", "timed": true, "axes": {"tokens": 8192},
+     "provenance": "gpt-oss-20B GptOssTopKRouter over an 8192-token prefill"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gpt_oss/modeling_gpt_oss.py",
+    "https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json"
+  ]
+}

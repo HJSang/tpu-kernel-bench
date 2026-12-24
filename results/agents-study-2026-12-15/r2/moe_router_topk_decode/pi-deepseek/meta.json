@@ -1,0 +1,11 @@
+{
+ "task": "moe_router_topk_decode",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797380175.984891,
+ "exit_code": 0,
+ "end": 1797380293.3113651,
+ "minutes": 2.0
+}

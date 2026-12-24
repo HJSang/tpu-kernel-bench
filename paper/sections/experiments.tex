@@ -1,0 +1,73 @@
+\subsection{Keeping the fast paths via shape dispatch}
+\label{sec:experiments}
+
+The library already has the information it needs to make a finer choice.
+For each input shape in the original profile, it can call the mean winner if that program beat the baseline there and use the baseline otherwise.
+JAX can make this choice at trace time, before it generates the executable for that shape.
+This particular use of profiling requires neither a runtime search nor a prediction for an unfamiliar input.
+It applies only to exact profiled shape tuples and cannot separate inputs with identical dimensions but different routing distributions (Appendix~\ref{app:retest}).
+
+We developed this rule after inspecting the retest.
+All branch choices use only the original timings.
+We can therefore ask two separate questions of the subsequent measurements.
+Did we select the right paths?
+If we did, how accurately do their individual times predict the performance of the compiled function?
+
+\subsubsection{A decision near parity is easy to reverse}
+
+On 38 of the 250 evaluable decisions, the rule mixes submitted code and baseline code.
+The ten disagreements in Figure~\ref{fig:choices} all belong to this group.
+They have 25 timed cases in total.
+The original profile assigns 15 to the submission and ten to a baseline.
+Every one of these choices still favors the faster path when we repeat the measurements.
+
+The other 28 decisions look quite different.
+Under the zero-deadband rule $s_{iw}>1$, five of the 47 paths selected for a speedup fall below parity on retest (10.6\%) and 16 of the 29 passed over in favor of the baseline now beat it (55.2\%; Fisher exact $p=4.4\times10^{-5}$).
+Those 21/76 (27.6\%) reversals account for 52.5\% of all 40 unity crossings across the 482-workload study (versus 0/25 in the ten post hoc compiled decisions; Fisher exact $p=1.5\times10^{-3}$).
+A small deadband eliminates all false-gain flips here: requiring $s_{iw}>1.01$ cuts picked branches from 47 to 32 with 0/32 falling below parity (26/76 total crossings, geometric mean $1.2657\times$ vs.\ $1.2658\times$), and $s_{iw}>1.02$ (or $>\gamma_w$) yields 31 picked, 0/31 below parity, $1.2652\times$ (Appendix~\ref{app:retest}).
+These reversals have little consequence in aggregate.
+Replaying the zero-deadband choices with the independent timings changes each program's geometric mean by less than 1\% relative to keeping the whole submission.
+Thirteen get faster and fifteen slower.
+We subsequently compiled and timed static wrappers for all 28 remaining mixed decisions in a single-process follow-up TPU v7x session (Table~\ref{tab:dispatch28}; timed workloads only, unbracketed, 16/12 order split, zero A/A controls, 39/39 untimed skipped incl.\ IDs~724/726 shape collision, \texttt{scores/seed} unarchived): all 28 produce zero $>5\%$ slowdowns, and 27/28 exceed $1\times$ (aggregate GM $1.2651\times$ wrapper vs.\ $1.2661\times$ original and $1.2663\times$ replay; median $|{\mathrm{Combined}}/{\mathrm{Replay}}-1| = 0.046\%$, median worst change $+0.031\%$; \texttt{silu\_and\_mul} ID~724 is $0.9992\times$; \texttt{rope\_yarn\_gptoss} ID~648 is R2 at $1.0196\times$ max). Two outliers exceeded $0.35\%$: \texttt{moe\_router\_topk\_decode} ID~457 dropped from $+3.91\%$ / $1.48\%$ to $+0.23\%$ / $0.001\%$ on repeat, while \texttt{rmsnorm\_one\_plus\_w\_qwen35} ID~606 persisted at $+0.80\%$ / $0.625\%$ (vs.\ $+1.16\%$ / $0.785\%$ initially, with its $82.3\,\mu$s prefill speedup falling by $0.43\%$/$0.46\%$; Appendix~\ref{app:retest}).
+
+\subsubsection{Compiling the ten disputed programs}
+
+For the ten disagreements we compiled a wrapper for each submission and tested it against the original on a third TPU reservation.
+Within each pair the programs ran on the same chip with the same fresh inputs, with the wrapper first in five pairs and the original first in five.
+We compared each arm against its own bracketed baseline, running numerical checks on all four fresh input sets for each timed shape through the wrapper.
+The wrappers use the comparator on all 13 untimed correctness cases.
+The original programs passed those cases separately, so the extra checks do not exercise the submitted branches inside the wrappers.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Choosing by shape preserves gains that a whole-program floor discards.}
+The same ten decisions appear in both pairs of rows.
+Compare rows within each pair. The second experiment remeasures the original programs on the same chips as their wrappers.
+A safe gain improves at least one workload without a regression on any other, applying the timing tolerance to both tests.}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Measurement & Implementation & Geom. mean & Safe gains & $>5\%$ slower\\
+\midrule
+Retest & Mean winner & $1.230\times$ & 0 & 10 \\
+& Floor choice & $1.032\times$ & 2 & 0 \\
+\addlinespace
+Compiled pairs & Original winner & $1.232\times$ & 0 & 10 \\
+& By shape & $1.297\times$ & 10 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+All ten original programs again slowed a workload by more than 5\%.
+Each wrapper retained a gain on at least one workload, and the largest latency increase was 0.78\% (ID~536, Table~\ref{tab:routes}).
+For every wrapper, $|{\mathrm{Combined}}/{\mathrm{Replay}}-1|$ was at most 0.344\% (ID~536: $|1.427711/1.432637-1|=0.3438\%$; 0.345\% reversed; 3-dp table entries give 0.349\%/0.350\%; Appendix~\ref{app:retest}).
+This agreement holds because each compiled shape runs one of the two previously measured functions; this isolated harness does not compile the wrapper inside an enclosing caller (Section~\ref{sec:layer} tests 2/38 wrappers inside Qwen3-4B; the other 36 remain untested in callers).
+
+The prefill path of our opening example illustrates both the value and the limit of that prediction.
+It ran $1.081\times$ as fast as plain JAX on retest and $1.079\times$ as fast inside the wrapper.
+Both measurements start with the activation's input already in memory.
+Neither charges the kernel for creating it.
+
+\paragraph{Takeaway.}
+Exact-shape dispatch produces zero $>5\%$ slowdowns across all 38 mixed decisions (10/10 ABBA disputed programs retain R3 gains; 27/28 single-process remaining exceed $1\times$, with ID~724 at $0.9992\times$ and ID~606 keeping a $0.6$--$0.8\%$ replay gap), outperforming both the mean and floor rules on the ten disputed programs, while zero-deadband selection exhibits high churn near parity.
+What isolated dispatch cannot see is whether those timings still hold once XLA compiles the kernel inside a surrounding caller.

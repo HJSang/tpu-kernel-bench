@@ -1,0 +1,116 @@
+\section{What can one infer from the original timings?}
+
+\subsection{Scoring a submission}
+\label{app:grades}
+
+An upstream kernel is not always the strongest baseline.
+In an early host-timed comparison, a supplied attention kernel ran at $0.27$ to $0.67$ times the speed of XLA, while a sparse attention kernel reached $2.49\times$.
+We therefore choose the fastest supplied correct implementation for each workload from plain JAX, alternative XLA formulations and any supplied upstream kernel \citep{openxla2026tokamax,jax2026pallasops,sglang2026torchtpu,google2026tunix}.
+An implementation that fails its own correctness check is ineligible.
+
+As in Section~\ref{sec:selection}, divide the fastest eligible baseline time $B_w$ by the submission time $C_w$ to obtain speedup $s_w$.
+We take the median latency within each process and then the median across processes.
+Let $b_w$ and $c_w$ be the ratios of the slowest to fastest process medians for the winning baseline and the submission, respectively.
+We define two thresholds,
+\[
+s_w=B_w/C_w,\qquad \tau_w=\max(1.02,b_w),\qquad \gamma_w=\max(\tau_w,c_w).
+\]
+The baseline spread sets the tolerated slowdown, with a 2\% floor.
+A gain must also exceed the submission's own spread.
+This prevents an unstable submission from widening its allowance for regressions.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Each attempt receives the highest grade it earns.} R3 requires R2, which requires R1. A missing submission counts as R0.}
+\label{tab:grades}
+\small
+\begin{tabular}{@{}llp{0.60\linewidth}@{}}
+\toprule
+Grade & Meaning & Test \\
+\midrule
+R0 & Failed & No file, a compilation or runtime failure, or an incorrect output. \\
+R1 & Correct & All workloads pass the numerical checks. \\
+R2 & No regression & $s_w\geq 1/\tau_w$ for every timed workload. \\
+R3 & Optimized & $s_w>\gamma_w$ for at least one timed workload. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Figure~\ref{fig:example}, both workloads have $\tau_w=\gamma_w=1.02$.
+The CC/Opus submission uses a fused Pallas kernel for both shapes.
+Its $2.31\times$ prefill speedup cannot compensate for a decode speedup of $0.83\times$, so it earns R1.
+The Codex/Astra submission uses Pallas for prefill and plain JAX for decode.
+It earns R3 with $1.89\times$ on prefill and $1.00\times$ on decode.
+We call an R3 win \emph{selective} when at least one workload stays in the band $[1/\tau_w,\gamma_w]$.
+The other R3 wins improve every timed workload.
+
+\paragraph{Timing.}
+After warm-up each process times 30 blocking calls and profiles 30 more.
+We use device times when event and call counts match throughout, otherwise host times.
+On six development tasks, host timing misgraded two baseline self-comparisons. The shortest calls took $150$--$230\,\mu$s on the host and $3$--$6\,\mu$s on device.
+Device timing tied all six.
+After a false win on a $3.2\,\mu$s self-comparison, we fixed a repeat rule before scoring submissions.
+We repeat the block if any device sample in the first plain-JAX process falls below $10\,\mu$s.
+The next session tied all 58 self-comparisons (Appendix~\ref{sec:validation}).
+The thresholds have no nominal confidence level.
+
+\subsection{Selection rules and original scores}
+\paragraph{Rules.}
+We compare six ways to choose a candidate from three attempts.
+Five rank the numerically correct candidates by geometric mean speedup $G$ and require $G>1$.
+The mean policy requires nothing else.
+We also raise its cutoff to $1.05$, add the $0.95$ floor alone, or require an R3 win with fixed or measured thresholds.
+The fixed version sets $\tau_w=\gamma_w=1.02$ throughout.
+The measured version uses the thresholds in Appendix~\ref{app:grades}.
+The sixth policy maximizes $\sum_w B_w / \sum_w C_w$, subject to that ratio exceeding $1.05$ and every $s_w\geq 0.95$.
+It adapts AscendArena's success criterion \citep[Appendix~B]{huang2026ascendarena} to our medians and three attempts.
+All policies can decline every candidate.
+The six rules select 206 distinct submissions with 206 distinct source digests.
+
+\paragraph{One attempt at a time.}
+In a post hoc check, give each of the 780 attempts its own opportunity to replace the baseline.
+Mean accepts 458, including 39 R1s, of which 31 increase latency by more than 5\%.
+Floor accepts 427, including eight R1s and no losses above 5\%.
+Both accept all 411 R3s (plus eight R2 ties with $G>1$: four on \texttt{linear\_bf16}, three on \texttt{rope\_yarn\_gptoss}, one on \texttt{silu\_and\_mul}).
+Including fallbacks, geometric mean speedup is $1.629\times$ for mean and $1.614\times$ for floor.
+These are in-sample results. Only ten of the 31 rejected attempts enter the frozen retest.
+All ten again cross 5\%. We have no independent estimate for the other 21.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Decisions on the original measurements.}
+Row order matches Table~\ref{tab:retest}.
+Each entry counts selections, followed by the number with a latency increase above 5\% on at least one workload and the number earning R3.
+The remaining decisions keep the baseline.
+In the last two columns the first named block determines the choice and the second evaluates it.}
+\label{tab:choicehist}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & Same data (260) & First to second (60) & Second to first (60) \\
+\midrule
+Mean & 195 / 10 / 181 & 41 / 6 / 31 & 38 / 5 / 33 \\
+Mean with floor & 188 / 0 / 184 & 37 / 0 / 32 & 35 / 0 / 35 \\
+Mean above 1.05 & 181 / 7 / 174 & 31 / 3 / 28 & 31 / 3 / 28 \\
+Fixed R3 & 185 / 0 / 184 & 35 / 0 / 32 & 32 / 0 / 32 \\
+Measured R3 & 184 / 0 / 184 & 35 / 0 / 32 & 32 / 0 / 32 \\
+Total time with floor & 171 / 0 / 170 & 26 / 0 / 24 & 26 / 0 / 25 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Two blocks.}
+We restrict this exploratory check to tasks with two device-timed blocks for every correct submission and no additional comparators.
+The 12 tasks have 165 correct submissions in 180 attempts.
+We recompute medians, timing tolerances and grades within each block and select using only one block (Table~\ref{tab:choicehist}).
+One floor selection regresses beyond the measured tolerance when evaluated in the second block, with a 2.8\% slowdown.
+This counts as R1 but stays below the 5\% criterion.
+Reversing the blocks reuses the same observations.
+Both blocks use the same inputs on the same reservation, and the $<10\,\mu$s repeat trigger heavily selects short calls (on Reservation~2, the 13 tasks receiving two blocks---adding \texttt{moe\_router\_topk\_decode} to the 12 single-comparator tasks above---have median minimum-workload latency $4.49\,\mu$s, range $3.17$--$9.64\,\mu$s, versus $323.34\,\mu$s for the other 37 evaluable tasks).
+
+\paragraph{How often does measuring the spread affect selection?}
+On all 260 groups, fixed and measured R3 differ once.
+For pi/DeepSeek on GPT-OSS rotary embeddings (\texttt{rope\_yarn\_gptoss}, trial~656), a $1.033\times$ speedup falls short of the $1.040\times$ gain threshold.
+The fixed rule's additional choice earns R3 on retest.
+On the 60 groups available for the two-block check both rules select identically in either direction.
+This comparison gives little evidence that measured thresholds improve selection over a fixed rule.

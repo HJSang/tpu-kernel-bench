@@ -1,0 +1,2602 @@
+[
+ {
+  "task": "add_rmsnorm",
+  "agent": "claude-opus",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "add_rmsnorm",
+  "agent": "claude-fable",
+  "best": 5,
+  "gm5": 5,
+  "simple": 5,
+  "fixed": 5,
+  "r3": 5,
+  "agg": 3
+ },
+ {
+  "task": "add_rmsnorm",
+  "agent": "codex-astra",
+  "best": 6,
+  "gm5": 6,
+  "simple": 6,
+  "fixed": 6,
+  "r3": 6,
+  "agg": 6
+ },
+ {
+  "task": "add_rmsnorm",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "add_rmsnorm",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "attention_prefill_gqa",
+  "agent": "claude-opus",
+  "best": 15,
+  "gm5": 15,
+  "simple": 15,
+  "fixed": 15,
+  "r3": 15,
+  "agg": 15
+ },
+ {
+  "task": "attention_prefill_gqa",
+  "agent": "claude-fable",
+  "best": 20,
+  "gm5": 20,
+  "simple": 20,
+  "fixed": 20,
+  "r3": 20,
+  "agg": 20
+ },
+ {
+  "task": "attention_prefill_gqa",
+  "agent": "codex-astra",
+  "best": 23,
+  "gm5": 23,
+  "simple": 23,
+  "fixed": 23,
+  "r3": 23,
+  "agg": 21
+ },
+ {
+  "task": "attention_prefill_gqa",
+  "agent": "pi-deepseek",
+  "best": 25,
+  "gm5": 25,
+  "simple": 25,
+  "fixed": 25,
+  "r3": 25,
+  "agg": 25
+ },
+ {
+  "task": "attention_prefill_gqa",
+  "agent": "pi-kimi",
+  "best": 27,
+  "gm5": 27,
+  "simple": 27,
+  "fixed": 27,
+  "r3": 27,
+  "agg": 27
+ },
+ {
+  "task": "attention_prefill_sliding_gemma3",
+  "agent": "claude-opus",
+  "best": 31,
+  "gm5": 31,
+  "simple": 31,
+  "fixed": 31,
+  "r3": 31,
+  "agg": 31
+ },
+ {
+  "task": "attention_prefill_sliding_gemma3",
+  "agent": "claude-fable",
+  "best": 33,
+  "gm5": 33,
+  "simple": 33,
+  "fixed": 33,
+  "r3": 33,
+  "agg": 33
+ },
+ {
+  "task": "attention_prefill_sliding_gemma3",
+  "agent": "codex-astra",
+  "best": 38,
+  "gm5": 38,
+  "simple": 38,
+  "fixed": 38,
+  "r3": 38,
+  "agg": 38
+ },
+ {
+  "task": "attention_prefill_sliding_gemma3",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "attention_prefill_sliding_gemma3",
+  "agent": "pi-kimi",
+  "best": 43,
+  "gm5": 43,
+  "simple": 43,
+  "fixed": 43,
+  "r3": 43,
+  "agg": 43
+ },
+ {
+  "task": "attention_sinks_sliding_gptoss",
+  "agent": "claude-opus",
+  "best": 46,
+  "gm5": 46,
+  "simple": 46,
+  "fixed": 46,
+  "r3": 46,
+  "agg": 46
+ },
+ {
+  "task": "attention_sinks_sliding_gptoss",
+  "agent": "claude-fable",
+  "best": 50,
+  "gm5": 50,
+  "simple": 50,
+  "fixed": 50,
+  "r3": 50,
+  "agg": 50
+ },
+ {
+  "task": "attention_sinks_sliding_gptoss",
+  "agent": "codex-astra",
+  "best": 51,
+  "gm5": 51,
+  "simple": 51,
+  "fixed": 51,
+  "r3": 51,
+  "agg": 51
+ },
+ {
+  "task": "attention_sinks_sliding_gptoss",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "attention_sinks_sliding_gptoss",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "causal_conv1d_silu_prefill",
+  "agent": "claude-opus",
+  "best": 60,
+  "gm5": 60,
+  "simple": 60,
+  "fixed": 60,
+  "r3": 60,
+  "agg": 60
+ },
+ {
+  "task": "causal_conv1d_silu_prefill",
+  "agent": "claude-fable",
+  "best": 64,
+  "gm5": 64,
+  "simple": 64,
+  "fixed": 64,
+  "r3": 64,
+  "agg": 64
+ },
+ {
+  "task": "causal_conv1d_silu_prefill",
+  "agent": "codex-astra",
+  "best": 66,
+  "gm5": 66,
+  "simple": 66,
+  "fixed": 66,
+  "r3": 66,
+  "agg": 66
+ },
+ {
+  "task": "causal_conv1d_silu_prefill",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "causal_conv1d_silu_prefill",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "clamped_swiglu_gptoss",
+  "agent": "claude-opus",
+  "best": 76,
+  "gm5": 76,
+  "simple": 76,
+  "fixed": 76,
+  "r3": 76,
+  "agg": 76
+ },
+ {
+  "task": "clamped_swiglu_gptoss",
+  "agent": "claude-fable",
+  "best": 80,
+  "gm5": 80,
+  "simple": 80,
+  "fixed": 80,
+  "r3": 80,
+  "agg": 80
+ },
+ {
+  "task": "clamped_swiglu_gptoss",
+  "agent": "codex-astra",
+  "best": 81,
+  "gm5": 81,
+  "simple": 81,
+  "fixed": 81,
+  "r3": 81,
+  "agg": 81
+ },
+ {
+  "task": "clamped_swiglu_gptoss",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "clamped_swiglu_gptoss",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "deepseek_v3_dense_layer_decode",
+  "agent": "claude-opus",
+  "best": 91,
+  "gm5": 91,
+  "simple": 91,
+  "fixed": 91,
+  "r3": 91,
+  "agg": 91
+ },
+ {
+  "task": "deepseek_v3_dense_layer_decode",
+  "agent": "claude-fable",
+  "best": 95,
+  "gm5": 95,
+  "simple": 95,
+  "fixed": 95,
+  "r3": 95,
+  "agg": 95
+ },
+ {
+  "task": "deepseek_v3_dense_layer_decode",
+  "agent": "codex-astra",
+  "best": 98,
+  "gm5": 98,
+  "simple": 98,
+  "fixed": 98,
+  "r3": 98,
+  "agg": 98
+ },
+ {
+  "task": "deepseek_v3_dense_layer_decode",
+  "agent": "pi-deepseek",
+  "best": 101,
+  "gm5": 101,
+  "simple": 101,
+  "fixed": 101,
+  "r3": 101,
+  "agg": 101
+ },
+ {
+  "task": "deepseek_v3_dense_layer_decode",
+  "agent": "pi-kimi",
+  "best": 104,
+  "gm5": 104,
+  "simple": 104,
+  "fixed": 104,
+  "r3": 104,
+  "agg": 104
+ },
+ {
+  "task": "dense_decoder_stack_verify",
+  "agent": "claude-opus",
+  "best": 105,
+  "gm5": 105,
+  "simple": 105,
+  "fixed": 105,
+  "r3": 105,
+  "agg": 105
+ },
+ {
+  "task": "dense_decoder_stack_verify",
+  "agent": "claude-fable",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "dense_decoder_stack_verify",
+  "agent": "codex-astra",
+  "best": 111,
+  "gm5": 111,
+  "simple": 111,
+  "fixed": 111,
+  "r3": 111,
+  "agg": 111
+ },
+ {
+  "task": "dense_decoder_stack_verify",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "dense_decoder_stack_verify",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "flash_attention_bwd",
+  "agent": "claude-opus",
+  "best": 120,
+  "gm5": 120,
+  "simple": 120,
+  "fixed": 120,
+  "r3": 120,
+  "agg": 120
+ },
+ {
+  "task": "flash_attention_bwd",
+  "agent": "claude-fable",
+  "best": 125,
+  "gm5": 125,
+  "simple": 125,
+  "fixed": 125,
+  "r3": 125,
+  "agg": 125
+ },
+ {
+  "task": "flash_attention_bwd",
+  "agent": "codex-astra",
+  "best": 128,
+  "gm5": 128,
+  "simple": 128,
+  "fixed": 128,
+  "r3": 128,
+  "agg": 128
+ },
+ {
+  "task": "flash_attention_bwd",
+  "agent": "pi-deepseek",
+  "best": 130,
+  "gm5": 130,
+  "simple": 130,
+  "fixed": 130,
+  "r3": 130,
+  "agg": 130
+ },
+ {
+  "task": "flash_attention_bwd",
+  "agent": "pi-kimi",
+  "best": 134,
+  "gm5": 134,
+  "simple": 134,
+  "fixed": 134,
+  "r3": 134,
+  "agg": 134
+ },
+ {
+  "task": "flash_attention_fwd",
+  "agent": "claude-opus",
+  "best": 136,
+  "gm5": 136,
+  "simple": 136,
+  "fixed": 136,
+  "r3": 136,
+  "agg": 136
+ },
+ {
+  "task": "flash_attention_fwd",
+  "agent": "claude-fable",
+  "best": 140,
+  "gm5": 140,
+  "simple": 140,
+  "fixed": 140,
+  "r3": 140,
+  "agg": 140
+ },
+ {
+  "task": "flash_attention_fwd",
+  "agent": "codex-astra",
+  "best": 141,
+  "gm5": 141,
+  "simple": 141,
+  "fixed": 141,
+  "r3": 141,
+  "agg": 141
+ },
+ {
+  "task": "flash_attention_fwd",
+  "agent": "pi-deepseek",
+  "best": 145,
+  "gm5": 145,
+  "simple": 145,
+  "fixed": 145,
+  "r3": 145,
+  "agg": 145
+ },
+ {
+  "task": "flash_attention_fwd",
+  "agent": "pi-kimi",
+  "best": 148,
+  "gm5": 148,
+  "simple": 148,
+  "fixed": 148,
+  "r3": 148,
+  "agg": 148
+ },
+ {
+  "task": "gdn_decode_conv_state",
+  "agent": "claude-opus",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "gdn_decode_conv_state",
+  "agent": "claude-fable",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "gdn_decode_conv_state",
+  "agent": "codex-astra",
+  "best": 158,
+  "gm5": 158,
+  "simple": 158,
+  "fixed": 158,
+  "r3": 158,
+  "agg": 158
+ },
+ {
+  "task": "gdn_decode_conv_state",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "gdn_decode_conv_state",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "gdn_prefill",
+  "agent": "claude-opus",
+  "best": 167,
+  "gm5": 167,
+  "simple": 167,
+  "fixed": 167,
+  "r3": 167,
+  "agg": 167
+ },
+ {
+  "task": "gdn_prefill",
+  "agent": "claude-fable",
+  "best": 170,
+  "gm5": 170,
+  "simple": 170,
+  "fixed": 170,
+  "r3": 170,
+  "agg": 170
+ },
+ {
+  "task": "gdn_prefill",
+  "agent": "codex-astra",
+  "best": 172,
+  "gm5": 172,
+  "simple": 172,
+  "fixed": 172,
+  "r3": 172,
+  "agg": 172
+ },
+ {
+  "task": "gdn_prefill",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "gdn_prefill",
+  "agent": "pi-kimi",
+  "best": 178,
+  "gm5": 178,
+  "simple": 178,
+  "fixed": 178,
+  "r3": 178,
+  "agg": 178
+ },
+ {
+  "task": "gelu_tanh_and_mul",
+  "agent": "claude-opus",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "gelu_tanh_and_mul",
+  "agent": "claude-fable",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "gelu_tanh_and_mul",
+  "agent": "codex-astra",
+  "best": 187,
+  "gm5": 187,
+  "simple": 187,
+  "fixed": 187,
+  "r3": 187,
+  "agg": null
+ },
+ {
+  "task": "gelu_tanh_and_mul",
+  "agent": "pi-deepseek",
+  "best": 189,
+  "gm5": null,
+  "simple": 189,
+  "fixed": 189,
+  "r3": 189,
+  "agg": null
+ },
+ {
+  "task": "gelu_tanh_and_mul",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "gemma3_27b_layer_prefill_sliding",
+  "agent": "claude-opus",
+  "best": 196,
+  "gm5": 196,
+  "simple": 196,
+  "fixed": 196,
+  "r3": 196,
+  "agg": 196
+ },
+ {
+  "task": "gemma3_27b_layer_prefill_sliding",
+  "agent": "claude-fable",
+  "best": 199,
+  "gm5": 199,
+  "simple": 199,
+  "fixed": 199,
+  "r3": 199,
+  "agg": 199
+ },
+ {
+  "task": "gemma3_27b_layer_prefill_sliding",
+  "agent": "codex-astra",
+  "best": 202,
+  "gm5": 202,
+  "simple": 202,
+  "fixed": 202,
+  "r3": 202,
+  "agg": 202
+ },
+ {
+  "task": "gemma3_27b_layer_prefill_sliding",
+  "agent": "pi-deepseek",
+  "best": 205,
+  "gm5": 205,
+  "simple": 205,
+  "fixed": 205,
+  "r3": 205,
+  "agg": 205
+ },
+ {
+  "task": "gemma3_27b_layer_prefill_sliding",
+  "agent": "pi-kimi",
+  "best": 208,
+  "gm5": 208,
+  "simple": 208,
+  "fixed": 208,
+  "r3": 208,
+  "agg": 208
+ },
+ {
+  "task": "gemma3_sandwich_norm",
+  "agent": "claude-opus",
+  "best": 210,
+  "gm5": 210,
+  "simple": 210,
+  "fixed": 210,
+  "r3": 210,
+  "agg": 210
+ },
+ {
+  "task": "gemma3_sandwich_norm",
+  "agent": "claude-fable",
+  "best": 213,
+  "gm5": 213,
+  "simple": 213,
+  "fixed": 213,
+  "r3": 213,
+  "agg": 213
+ },
+ {
+  "task": "gemma3_sandwich_norm",
+  "agent": "codex-astra",
+  "best": 216,
+  "gm5": 216,
+  "simple": 216,
+  "fixed": 216,
+  "r3": 216,
+  "agg": 216
+ },
+ {
+  "task": "gemma3_sandwich_norm",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "gemma3_sandwich_norm",
+  "agent": "pi-kimi",
+  "best": 224,
+  "gm5": 224,
+  "simple": 224,
+  "fixed": 224,
+  "r3": 224,
+  "agg": null
+ },
+ {
+  "task": "gpt_oss_20b_layer_decode",
+  "agent": "claude-opus",
+  "best": 226,
+  "gm5": 226,
+  "simple": 226,
+  "fixed": 226,
+  "r3": 226,
+  "agg": 226
+ },
+ {
+  "task": "gpt_oss_20b_layer_decode",
+  "agent": "claude-fable",
+  "best": 228,
+  "gm5": 228,
+  "simple": 228,
+  "fixed": 228,
+  "r3": 228,
+  "agg": 228
+ },
+ {
+  "task": "gpt_oss_20b_layer_decode",
+  "agent": "codex-astra",
+  "best": 232,
+  "gm5": 232,
+  "simple": 232,
+  "fixed": 232,
+  "r3": 232,
+  "agg": 232
+ },
+ {
+  "task": "gpt_oss_20b_layer_decode",
+  "agent": "pi-deepseek",
+  "best": 235,
+  "gm5": 235,
+  "simple": 235,
+  "fixed": 235,
+  "r3": 235,
+  "agg": 235
+ },
+ {
+  "task": "gpt_oss_20b_layer_decode",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "grouped_matmul_fwd",
+  "agent": "claude-opus",
+  "best": 241,
+  "gm5": 241,
+  "simple": 241,
+  "fixed": 241,
+  "r3": 241,
+  "agg": 241
+ },
+ {
+  "task": "grouped_matmul_fwd",
+  "agent": "claude-fable",
+  "best": 243,
+  "gm5": 243,
+  "simple": 243,
+  "fixed": 243,
+  "r3": 243,
+  "agg": 243
+ },
+ {
+  "task": "grouped_matmul_fwd",
+  "agent": "codex-astra",
+  "best": 247,
+  "gm5": 247,
+  "simple": 247,
+  "fixed": 247,
+  "r3": 247,
+  "agg": 247
+ },
+ {
+  "task": "grouped_matmul_fwd",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "grouped_matmul_fwd",
+  "agent": "pi-kimi",
+  "best": 254,
+  "gm5": 254,
+  "simple": 254,
+  "fixed": 254,
+  "r3": 254,
+  "agg": 254
+ },
+ {
+  "task": "hybrid_gdn_stack_decode",
+  "agent": "claude-opus",
+  "best": 256,
+  "gm5": 256,
+  "simple": 256,
+  "fixed": 256,
+  "r3": 256,
+  "agg": 256
+ },
+ {
+  "task": "hybrid_gdn_stack_decode",
+  "agent": "claude-fable",
+  "best": 258,
+  "gm5": 258,
+  "simple": 258,
+  "fixed": 258,
+  "r3": 258,
+  "agg": 258
+ },
+ {
+  "task": "hybrid_gdn_stack_decode",
+  "agent": "codex-astra",
+  "best": 263,
+  "gm5": 263,
+  "simple": 263,
+  "fixed": 263,
+  "r3": 263,
+  "agg": 263
+ },
+ {
+  "task": "hybrid_gdn_stack_decode",
+  "agent": "pi-deepseek",
+  "best": 264,
+  "gm5": 264,
+  "simple": 264,
+  "fixed": 264,
+  "r3": 264,
+  "agg": 264
+ },
+ {
+  "task": "hybrid_gdn_stack_decode",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "kda_fwd_bwd",
+  "agent": "claude-opus",
+  "best": 271,
+  "gm5": 271,
+  "simple": 271,
+  "fixed": 271,
+  "r3": 271,
+  "agg": 271
+ },
+ {
+  "task": "kda_fwd_bwd",
+  "agent": "claude-fable",
+  "best": 274,
+  "gm5": 274,
+  "simple": 274,
+  "fixed": 274,
+  "r3": 274,
+  "agg": 274
+ },
+ {
+  "task": "kda_fwd_bwd",
+  "agent": "codex-astra",
+  "best": 277,
+  "gm5": 277,
+  "simple": 277,
+  "fixed": 277,
+  "r3": 277,
+  "agg": 277
+ },
+ {
+  "task": "kda_fwd_bwd",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "kda_fwd_bwd",
+  "agent": "pi-kimi",
+  "best": 284,
+  "gm5": 284,
+  "simple": 284,
+  "fixed": 284,
+  "r3": 284,
+  "agg": 284
+ },
+ {
+  "task": "lightning_indexer_fwd",
+  "agent": "claude-opus",
+  "best": 286,
+  "gm5": 286,
+  "simple": 286,
+  "fixed": 286,
+  "r3": 286,
+  "agg": 286
+ },
+ {
+  "task": "lightning_indexer_fwd",
+  "agent": "claude-fable",
+  "best": 289,
+  "gm5": 289,
+  "simple": 289,
+  "fixed": 289,
+  "r3": 289,
+  "agg": 289
+ },
+ {
+  "task": "lightning_indexer_fwd",
+  "agent": "codex-astra",
+  "best": 293,
+  "gm5": 293,
+  "simple": 293,
+  "fixed": 293,
+  "r3": 293,
+  "agg": 293
+ },
+ {
+  "task": "lightning_indexer_fwd",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "lightning_indexer_fwd",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "linear_bf16",
+  "agent": "claude-opus",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "linear_bf16",
+  "agent": "claude-fable",
+  "best": 303,
+  "gm5": null,
+  "simple": 303,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "linear_bf16",
+  "agent": "codex-astra",
+  "best": 307,
+  "gm5": null,
+  "simple": 307,
+  "fixed": 307,
+  "r3": 307,
+  "agg": null
+ },
+ {
+  "task": "linear_bf16",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "linear_bf16",
+  "agent": "pi-kimi",
+  "best": 313,
+  "gm5": null,
+  "simple": 313,
+  "fixed": 313,
+  "r3": 313,
+  "agg": null
+ },
+ {
+  "task": "linear_softmax_cross_entropy_fwd_bwd",
+  "agent": "claude-opus",
+  "best": 317,
+  "gm5": 317,
+  "simple": 317,
+  "fixed": 317,
+  "r3": 317,
+  "agg": 317
+ },
+ {
+  "task": "linear_softmax_cross_entropy_fwd_bwd",
+  "agent": "claude-fable",
+  "best": 318,
+  "gm5": 318,
+  "simple": 318,
+  "fixed": 318,
+  "r3": 318,
+  "agg": 318
+ },
+ {
+  "task": "linear_softmax_cross_entropy_fwd_bwd",
+  "agent": "codex-astra",
+  "best": 322,
+  "gm5": 322,
+  "simple": 322,
+  "fixed": 322,
+  "r3": 322,
+  "agg": 322
+ },
+ {
+  "task": "linear_softmax_cross_entropy_fwd_bwd",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "linear_softmax_cross_entropy_fwd_bwd",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "llama31_8b_layer_decode",
+  "agent": "claude-opus",
+  "best": 331,
+  "gm5": 331,
+  "simple": 331,
+  "fixed": 331,
+  "r3": 331,
+  "agg": 331
+ },
+ {
+  "task": "llama31_8b_layer_decode",
+  "agent": "claude-fable",
+  "best": 335,
+  "gm5": 335,
+  "simple": 335,
+  "fixed": 335,
+  "r3": 335,
+  "agg": 333
+ },
+ {
+  "task": "llama31_8b_layer_decode",
+  "agent": "codex-astra",
+  "best": 337,
+  "gm5": 337,
+  "simple": 337,
+  "fixed": 337,
+  "r3": 337,
+  "agg": 337
+ },
+ {
+  "task": "llama31_8b_layer_decode",
+  "agent": "pi-deepseek",
+  "best": 341,
+  "gm5": 341,
+  "simple": 341,
+  "fixed": 341,
+  "r3": 341,
+  "agg": 341
+ },
+ {
+  "task": "llama31_8b_layer_decode",
+  "agent": "pi-kimi",
+  "best": 344,
+  "gm5": 344,
+  "simple": 344,
+  "fixed": 344,
+  "r3": 344,
+  "agg": 344
+ },
+ {
+  "task": "llama31_8b_layer_prefill",
+  "agent": "claude-opus",
+  "best": 347,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "llama31_8b_layer_prefill",
+  "agent": "claude-fable",
+  "best": 348,
+  "gm5": 348,
+  "simple": 348,
+  "fixed": 348,
+  "r3": 348,
+  "agg": 348
+ },
+ {
+  "task": "llama31_8b_layer_prefill",
+  "agent": "codex-astra",
+  "best": 353,
+  "gm5": 353,
+  "simple": 353,
+  "fixed": 353,
+  "r3": 353,
+  "agg": 353
+ },
+ {
+  "task": "llama31_8b_layer_prefill",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "llama31_8b_layer_prefill",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "lm_head_argmax",
+  "agent": "claude-opus",
+  "best": 361,
+  "gm5": 361,
+  "simple": 361,
+  "fixed": 361,
+  "r3": 361,
+  "agg": 361
+ },
+ {
+  "task": "lm_head_argmax",
+  "agent": "claude-fable",
+  "best": 364,
+  "gm5": 364,
+  "simple": 364,
+  "fixed": 364,
+  "r3": 364,
+  "agg": 364
+ },
+ {
+  "task": "lm_head_argmax",
+  "agent": "codex-astra",
+  "best": 367,
+  "gm5": 367,
+  "simple": 367,
+  "fixed": 367,
+  "r3": 367,
+  "agg": null
+ },
+ {
+  "task": "lm_head_argmax",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "lm_head_argmax",
+  "agent": "pi-kimi",
+  "best": 374,
+  "gm5": null,
+  "simple": 374,
+  "fixed": 374,
+  "r3": 374,
+  "agg": null
+ },
+ {
+  "task": "mla_decode_absorbed",
+  "agent": "claude-opus",
+  "best": 376,
+  "gm5": 376,
+  "simple": 376,
+  "fixed": 376,
+  "r3": 376,
+  "agg": 375
+ },
+ {
+  "task": "mla_decode_absorbed",
+  "agent": "claude-fable",
+  "best": 379,
+  "gm5": 379,
+  "simple": 379,
+  "fixed": 379,
+  "r3": 379,
+  "agg": 379
+ },
+ {
+  "task": "mla_decode_absorbed",
+  "agent": "codex-astra",
+  "best": 382,
+  "gm5": 382,
+  "simple": 382,
+  "fixed": 382,
+  "r3": 382,
+  "agg": 381
+ },
+ {
+  "task": "mla_decode_absorbed",
+  "agent": "pi-deepseek",
+  "best": 385,
+  "gm5": 385,
+  "simple": 385,
+  "fixed": 385,
+  "r3": 385,
+  "agg": 386
+ },
+ {
+  "task": "mla_decode_absorbed",
+  "agent": "pi-kimi",
+  "best": 387,
+  "gm5": 387,
+  "simple": 387,
+  "fixed": 387,
+  "r3": 387,
+  "agg": 387
+ },
+ {
+  "task": "moe_decoder_stack_decode",
+  "agent": "claude-opus",
+  "best": 391,
+  "gm5": 391,
+  "simple": 391,
+  "fixed": 391,
+  "r3": 391,
+  "agg": 391
+ },
+ {
+  "task": "moe_decoder_stack_decode",
+  "agent": "claude-fable",
+  "best": 394,
+  "gm5": 394,
+  "simple": 394,
+  "fixed": 394,
+  "r3": 394,
+  "agg": 394
+ },
+ {
+  "task": "moe_decoder_stack_decode",
+  "agent": "codex-astra",
+  "best": 397,
+  "gm5": 397,
+  "simple": 397,
+  "fixed": 397,
+  "r3": 397,
+  "agg": 397
+ },
+ {
+  "task": "moe_decoder_stack_decode",
+  "agent": "pi-deepseek",
+  "best": 399,
+  "gm5": 399,
+  "simple": 399,
+  "fixed": 399,
+  "r3": 399,
+  "agg": 399
+ },
+ {
+  "task": "moe_decoder_stack_decode",
+  "agent": "pi-kimi",
+  "best": 402,
+  "gm5": 402,
+  "simple": 402,
+  "fixed": 402,
+  "r3": 402,
+  "agg": 402
+ },
+ {
+  "task": "moe_experts_deepseek_ep_shard",
+  "agent": "claude-opus",
+  "best": 405,
+  "gm5": 405,
+  "simple": 405,
+  "fixed": 405,
+  "r3": 405,
+  "agg": 405
+ },
+ {
+  "task": "moe_experts_deepseek_ep_shard",
+  "agent": "claude-fable",
+  "best": 408,
+  "gm5": 408,
+  "simple": 408,
+  "fixed": 408,
+  "r3": 408,
+  "agg": 408
+ },
+ {
+  "task": "moe_experts_deepseek_ep_shard",
+  "agent": "codex-astra",
+  "best": 413,
+  "gm5": 413,
+  "simple": 413,
+  "fixed": 413,
+  "r3": 413,
+  "agg": 413
+ },
+ {
+  "task": "moe_experts_deepseek_ep_shard",
+  "agent": "pi-deepseek",
+  "best": 414,
+  "gm5": 414,
+  "simple": 414,
+  "fixed": 414,
+  "r3": 414,
+  "agg": 414
+ },
+ {
+  "task": "moe_experts_deepseek_ep_shard",
+  "agent": "pi-kimi",
+  "best": 417,
+  "gm5": 417,
+  "simple": 417,
+  "fixed": 417,
+  "r3": 417,
+  "agg": 417
+ },
+ {
+  "task": "moe_experts_qwen3moe",
+  "agent": "claude-opus",
+  "best": 420,
+  "gm5": 420,
+  "simple": 420,
+  "fixed": 420,
+  "r3": 420,
+  "agg": 420
+ },
+ {
+  "task": "moe_experts_qwen3moe",
+  "agent": "claude-fable",
+  "best": 424,
+  "gm5": 424,
+  "simple": 424,
+  "fixed": 424,
+  "r3": 424,
+  "agg": 424
+ },
+ {
+  "task": "moe_experts_qwen3moe",
+  "agent": "codex-astra",
+  "best": 428,
+  "gm5": 428,
+  "simple": 428,
+  "fixed": 428,
+  "r3": 428,
+  "agg": 428
+ },
+ {
+  "task": "moe_experts_qwen3moe",
+  "agent": "pi-deepseek",
+  "best": 429,
+  "gm5": 429,
+  "simple": 429,
+  "fixed": 429,
+  "r3": 429,
+  "agg": 429
+ },
+ {
+  "task": "moe_experts_qwen3moe",
+  "agent": "pi-kimi",
+  "best": 433,
+  "gm5": 433,
+  "simple": 433,
+  "fixed": 433,
+  "r3": 433,
+  "agg": 433
+ },
+ {
+  "task": "moe_layer_gptoss",
+  "agent": "claude-opus",
+  "best": 435,
+  "gm5": 435,
+  "simple": 435,
+  "fixed": 435,
+  "r3": 435,
+  "agg": 435
+ },
+ {
+  "task": "moe_layer_gptoss",
+  "agent": "claude-fable",
+  "best": 439,
+  "gm5": 439,
+  "simple": 439,
+  "fixed": 439,
+  "r3": 439,
+  "agg": 439
+ },
+ {
+  "task": "moe_layer_gptoss",
+  "agent": "codex-astra",
+  "best": 443,
+  "gm5": 443,
+  "simple": 443,
+  "fixed": 443,
+  "r3": 443,
+  "agg": 443
+ },
+ {
+  "task": "moe_layer_gptoss",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "moe_layer_gptoss",
+  "agent": "pi-kimi",
+  "best": 447,
+  "gm5": 447,
+  "simple": 447,
+  "fixed": 447,
+  "r3": 447,
+  "agg": 447
+ },
+ {
+  "task": "moe_router_topk_decode",
+  "agent": "claude-opus",
+  "best": 452,
+  "gm5": 452,
+  "simple": 452,
+  "fixed": 452,
+  "r3": 452,
+  "agg": 452
+ },
+ {
+  "task": "moe_router_topk_decode",
+  "agent": "claude-fable",
+  "best": 453,
+  "gm5": 453,
+  "simple": 453,
+  "fixed": 453,
+  "r3": 453,
+  "agg": 453
+ },
+ {
+  "task": "moe_router_topk_decode",
+  "agent": "codex-astra",
+  "best": 457,
+  "gm5": 457,
+  "simple": 457,
+  "fixed": 457,
+  "r3": 457,
+  "agg": 457
+ },
+ {
+  "task": "moe_router_topk_decode",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "moe_router_topk_decode",
+  "agent": "pi-kimi",
+  "best": 463,
+  "gm5": 463,
+  "simple": 463,
+  "fixed": 463,
+  "r3": 463,
+  "agg": 463
+ },
+ {
+  "task": "mxfp4_linear_gptoss",
+  "agent": "claude-opus",
+  "best": 466,
+  "gm5": 466,
+  "simple": 466,
+  "fixed": 466,
+  "r3": 466,
+  "agg": 466
+ },
+ {
+  "task": "mxfp4_linear_gptoss",
+  "agent": "claude-fable",
+  "best": 469,
+  "gm5": 469,
+  "simple": 469,
+  "fixed": 469,
+  "r3": 469,
+  "agg": 469
+ },
+ {
+  "task": "mxfp4_linear_gptoss",
+  "agent": "codex-astra",
+  "best": 472,
+  "gm5": 472,
+  "simple": 472,
+  "fixed": 472,
+  "r3": 472,
+  "agg": 472
+ },
+ {
+  "task": "mxfp4_linear_gptoss",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "mxfp4_linear_gptoss",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "qkv_proj_qknorm_rope",
+  "agent": "claude-opus",
+  "best": 481,
+  "gm5": 481,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "qkv_proj_qknorm_rope",
+  "agent": "claude-fable",
+  "best": 483,
+  "gm5": 483,
+  "simple": 483,
+  "fixed": 483,
+  "r3": 483,
+  "agg": 483
+ },
+ {
+  "task": "qkv_proj_qknorm_rope",
+  "agent": "codex-astra",
+  "best": 488,
+  "gm5": 488,
+  "simple": 488,
+  "fixed": 488,
+  "r3": 488,
+  "agg": 488
+ },
+ {
+  "task": "qkv_proj_qknorm_rope",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "qkv_proj_qknorm_rope",
+  "agent": "pi-kimi",
+  "best": 492,
+  "gm5": 492,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "qwen35_27b_gdn_layer_decode",
+  "agent": "claude-opus",
+  "best": 496,
+  "gm5": 496,
+  "simple": 496,
+  "fixed": 496,
+  "r3": 496,
+  "agg": 496
+ },
+ {
+  "task": "qwen35_27b_gdn_layer_decode",
+  "agent": "claude-fable",
+  "best": 498,
+  "gm5": 498,
+  "simple": 498,
+  "fixed": 498,
+  "r3": 498,
+  "agg": 498
+ },
+ {
+  "task": "qwen35_27b_gdn_layer_decode",
+  "agent": "codex-astra",
+  "best": 502,
+  "gm5": 502,
+  "simple": 502,
+  "fixed": 502,
+  "r3": 502,
+  "agg": 502
+ },
+ {
+  "task": "qwen35_27b_gdn_layer_decode",
+  "agent": "pi-deepseek",
+  "best": 505,
+  "gm5": 505,
+  "simple": 505,
+  "fixed": 505,
+  "r3": 505,
+  "agg": 505
+ },
+ {
+  "task": "qwen35_27b_gdn_layer_decode",
+  "agent": "pi-kimi",
+  "best": 508,
+  "gm5": 508,
+  "simple": 508,
+  "fixed": 508,
+  "r3": 508,
+  "agg": 508
+ },
+ {
+  "task": "qwen3_30b_a3b_layer_decode",
+  "agent": "claude-opus",
+  "best": 511,
+  "gm5": 511,
+  "simple": 511,
+  "fixed": 511,
+  "r3": 511,
+  "agg": 511
+ },
+ {
+  "task": "qwen3_30b_a3b_layer_decode",
+  "agent": "claude-fable",
+  "best": 515,
+  "gm5": 515,
+  "simple": 515,
+  "fixed": 515,
+  "r3": 515,
+  "agg": 515
+ },
+ {
+  "task": "qwen3_30b_a3b_layer_decode",
+  "agent": "codex-astra",
+  "best": 517,
+  "gm5": 517,
+  "simple": 517,
+  "fixed": 517,
+  "r3": 517,
+  "agg": 517
+ },
+ {
+  "task": "qwen3_30b_a3b_layer_decode",
+  "agent": "pi-deepseek",
+  "best": 519,
+  "gm5": 519,
+  "simple": 519,
+  "fixed": 519,
+  "r3": 519,
+  "agg": 519
+ },
+ {
+  "task": "qwen3_30b_a3b_layer_decode",
+  "agent": "pi-kimi",
+  "best": 524,
+  "gm5": 524,
+  "simple": 524,
+  "fixed": 524,
+  "r3": 524,
+  "agg": 524
+ },
+ {
+  "task": "ragged_gather_reduce",
+  "agent": "claude-opus",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "ragged_gather_reduce",
+  "agent": "claude-fable",
+  "best": 528,
+  "gm5": 528,
+  "simple": 530,
+  "fixed": 530,
+  "r3": 530,
+  "agg": null
+ },
+ {
+  "task": "ragged_gather_reduce",
+  "agent": "codex-astra",
+  "best": 533,
+  "gm5": 533,
+  "simple": 533,
+  "fixed": 533,
+  "r3": 533,
+  "agg": 533
+ },
+ {
+  "task": "ragged_gather_reduce",
+  "agent": "pi-deepseek",
+  "best": 536,
+  "gm5": 536,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "ragged_gather_reduce",
+  "agent": "pi-kimi",
+  "best": 538,
+  "gm5": 538,
+  "simple": 538,
+  "fixed": 538,
+  "r3": 538,
+  "agg": 538
+ },
+ {
+  "task": "ragged_paged_attention",
+  "agent": "claude-opus",
+  "best": 542,
+  "gm5": 542,
+  "simple": 542,
+  "fixed": 542,
+  "r3": 542,
+  "agg": 542
+ },
+ {
+  "task": "ragged_paged_attention",
+  "agent": "claude-fable",
+  "best": 544,
+  "gm5": 544,
+  "simple": 544,
+  "fixed": 544,
+  "r3": 544,
+  "agg": 544
+ },
+ {
+  "task": "ragged_paged_attention",
+  "agent": "codex-astra",
+  "best": 546,
+  "gm5": 546,
+  "simple": 546,
+  "fixed": 546,
+  "r3": 546,
+  "agg": 546
+ },
+ {
+  "task": "ragged_paged_attention",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "ragged_paged_attention",
+  "agent": "pi-kimi",
+  "best": 552,
+  "gm5": 552,
+  "simple": 552,
+  "fixed": 552,
+  "r3": 552,
+  "agg": 552
+ },
+ {
+  "task": "rmsnorm_eps1e-5",
+  "agent": "claude-opus",
+  "best": 557,
+  "gm5": 557,
+  "simple": 557,
+  "fixed": 557,
+  "r3": 557,
+  "agg": 557
+ },
+ {
+  "task": "rmsnorm_eps1e-5",
+  "agent": "claude-fable",
+  "best": 558,
+  "gm5": 558,
+  "simple": 558,
+  "fixed": 558,
+  "r3": 558,
+  "agg": 558
+ },
+ {
+  "task": "rmsnorm_eps1e-5",
+  "agent": "codex-astra",
+  "best": 563,
+  "gm5": 563,
+  "simple": 563,
+  "fixed": 563,
+  "r3": 563,
+  "agg": 563
+ },
+ {
+  "task": "rmsnorm_eps1e-5",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rmsnorm_eps1e-5",
+  "agent": "pi-kimi",
+  "best": 569,
+  "gm5": 569,
+  "simple": 569,
+  "fixed": 569,
+  "r3": 569,
+  "agg": 569
+ },
+ {
+  "task": "rmsnorm_fwd_bwd",
+  "agent": "claude-opus",
+  "best": 570,
+  "gm5": 570,
+  "simple": 570,
+  "fixed": 570,
+  "r3": 570,
+  "agg": 570
+ },
+ {
+  "task": "rmsnorm_fwd_bwd",
+  "agent": "claude-fable",
+  "best": 575,
+  "gm5": 575,
+  "simple": 575,
+  "fixed": 575,
+  "r3": 575,
+  "agg": 575
+ },
+ {
+  "task": "rmsnorm_fwd_bwd",
+  "agent": "codex-astra",
+  "best": 578,
+  "gm5": 578,
+  "simple": 578,
+  "fixed": 578,
+  "r3": 578,
+  "agg": 578
+ },
+ {
+  "task": "rmsnorm_fwd_bwd",
+  "agent": "pi-deepseek",
+  "best": 580,
+  "gm5": 580,
+  "simple": 580,
+  "fixed": 580,
+  "r3": 580,
+  "agg": 580
+ },
+ {
+  "task": "rmsnorm_fwd_bwd",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rmsnorm_one_plus_w_gemma3",
+  "agent": "claude-opus",
+  "best": 585,
+  "gm5": 585,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rmsnorm_one_plus_w_gemma3",
+  "agent": "claude-fable",
+  "best": 590,
+  "gm5": 590,
+  "simple": 590,
+  "fixed": 590,
+  "r3": 590,
+  "agg": 590
+ },
+ {
+  "task": "rmsnorm_one_plus_w_gemma3",
+  "agent": "codex-astra",
+  "best": 593,
+  "gm5": 593,
+  "simple": 593,
+  "fixed": 593,
+  "r3": 593,
+  "agg": 593
+ },
+ {
+  "task": "rmsnorm_one_plus_w_gemma3",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rmsnorm_one_plus_w_gemma3",
+  "agent": "pi-kimi",
+  "best": 597,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rmsnorm_one_plus_w_qwen35",
+  "agent": "claude-opus",
+  "best": 602,
+  "gm5": 602,
+  "simple": 602,
+  "fixed": 602,
+  "r3": 602,
+  "agg": 602
+ },
+ {
+  "task": "rmsnorm_one_plus_w_qwen35",
+  "agent": "claude-fable",
+  "best": 605,
+  "gm5": 605,
+  "simple": 605,
+  "fixed": 605,
+  "r3": 605,
+  "agg": 605
+ },
+ {
+  "task": "rmsnorm_one_plus_w_qwen35",
+  "agent": "codex-astra",
+  "best": 606,
+  "gm5": 606,
+  "simple": 606,
+  "fixed": 606,
+  "r3": 606,
+  "agg": 606
+ },
+ {
+  "task": "rmsnorm_one_plus_w_qwen35",
+  "agent": "pi-deepseek",
+  "best": 610,
+  "gm5": 610,
+  "simple": 610,
+  "fixed": 610,
+  "r3": 610,
+  "agg": 610
+ },
+ {
+  "task": "rmsnorm_one_plus_w_qwen35",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rope_llama3",
+  "agent": "claude-opus",
+  "best": 615,
+  "gm5": 615,
+  "simple": 615,
+  "fixed": 615,
+  "r3": 615,
+  "agg": 615
+ },
+ {
+  "task": "rope_llama3",
+  "agent": "claude-fable",
+  "best": 618,
+  "gm5": 618,
+  "simple": 618,
+  "fixed": 618,
+  "r3": 618,
+  "agg": 618
+ },
+ {
+  "task": "rope_llama3",
+  "agent": "codex-astra",
+  "best": 622,
+  "gm5": 622,
+  "simple": 622,
+  "fixed": 622,
+  "r3": 622,
+  "agg": 622
+ },
+ {
+  "task": "rope_llama3",
+  "agent": "pi-deepseek",
+  "best": 624,
+  "gm5": 624,
+  "simple": 624,
+  "fixed": 624,
+  "r3": 624,
+  "agg": 624
+ },
+ {
+  "task": "rope_llama3",
+  "agent": "pi-kimi",
+  "best": 627,
+  "gm5": 627,
+  "simple": 627,
+  "fixed": 627,
+  "r3": 627,
+  "agg": 627
+ },
+ {
+  "task": "rope_partial_qwen35",
+  "agent": "claude-opus",
+  "best": 630,
+  "gm5": 630,
+  "simple": 632,
+  "fixed": 632,
+  "r3": 632,
+  "agg": 632
+ },
+ {
+  "task": "rope_partial_qwen35",
+  "agent": "claude-fable",
+  "best": 633,
+  "gm5": 633,
+  "simple": 633,
+  "fixed": 633,
+  "r3": 633,
+  "agg": 633
+ },
+ {
+  "task": "rope_partial_qwen35",
+  "agent": "codex-astra",
+  "best": 637,
+  "gm5": 637,
+  "simple": 637,
+  "fixed": 637,
+  "r3": 637,
+  "agg": 637
+ },
+ {
+  "task": "rope_partial_qwen35",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rope_partial_qwen35",
+  "agent": "pi-kimi",
+  "best": 643,
+  "gm5": 643,
+  "simple": 642,
+  "fixed": 642,
+  "r3": 642,
+  "agg": 642
+ },
+ {
+  "task": "rope_yarn_gptoss",
+  "agent": "claude-opus",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rope_yarn_gptoss",
+  "agent": "claude-fable",
+  "best": 648,
+  "gm5": null,
+  "simple": 648,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rope_yarn_gptoss",
+  "agent": "codex-astra",
+  "best": 651,
+  "gm5": 651,
+  "simple": 651,
+  "fixed": 651,
+  "r3": 651,
+  "agg": 651
+ },
+ {
+  "task": "rope_yarn_gptoss",
+  "agent": "pi-deepseek",
+  "best": 656,
+  "gm5": null,
+  "simple": 656,
+  "fixed": 656,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rope_yarn_gptoss",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rope_yarn_interleaved_deepseek",
+  "agent": "claude-opus",
+  "best": 662,
+  "gm5": 662,
+  "simple": 662,
+  "fixed": 662,
+  "r3": 662,
+  "agg": 662
+ },
+ {
+  "task": "rope_yarn_interleaved_deepseek",
+  "agent": "claude-fable",
+  "best": 664,
+  "gm5": 664,
+  "simple": 664,
+  "fixed": 664,
+  "r3": 664,
+  "agg": 664
+ },
+ {
+  "task": "rope_yarn_interleaved_deepseek",
+  "agent": "codex-astra",
+  "best": 668,
+  "gm5": 668,
+  "simple": 668,
+  "fixed": 668,
+  "r3": 668,
+  "agg": 666
+ },
+ {
+  "task": "rope_yarn_interleaved_deepseek",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "rope_yarn_interleaved_deepseek",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "router_sigmoid_grouped_topk",
+  "agent": "claude-opus",
+  "best": 676,
+  "gm5": 676,
+  "simple": 676,
+  "fixed": 676,
+  "r3": 676,
+  "agg": 676
+ },
+ {
+  "task": "router_sigmoid_grouped_topk",
+  "agent": "claude-fable",
+  "best": 679,
+  "gm5": 679,
+  "simple": 679,
+  "fixed": 679,
+  "r3": 679,
+  "agg": 679
+ },
+ {
+  "task": "router_sigmoid_grouped_topk",
+  "agent": "codex-astra",
+  "best": 682,
+  "gm5": 682,
+  "simple": 682,
+  "fixed": 682,
+  "r3": 682,
+  "agg": 682
+ },
+ {
+  "task": "router_sigmoid_grouped_topk",
+  "agent": "pi-deepseek",
+  "best": 684,
+  "gm5": 684,
+  "simple": 684,
+  "fixed": 684,
+  "r3": 684,
+  "agg": 684
+ },
+ {
+  "task": "router_sigmoid_grouped_topk",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "router_topk_softmax_gptoss",
+  "agent": "claude-opus",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "router_topk_softmax_gptoss",
+  "agent": "claude-fable",
+  "best": 695,
+  "gm5": null,
+  "simple": 695,
+  "fixed": 695,
+  "r3": 695,
+  "agg": null
+ },
+ {
+  "task": "router_topk_softmax_gptoss",
+  "agent": "codex-astra",
+  "best": 698,
+  "gm5": 698,
+  "simple": 698,
+  "fixed": 698,
+  "r3": 698,
+  "agg": 698
+ },
+ {
+  "task": "router_topk_softmax_gptoss",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "router_topk_softmax_gptoss",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "scaled_embedding_gemma3",
+  "agent": "claude-opus",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "scaled_embedding_gemma3",
+  "agent": "claude-fable",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "scaled_embedding_gemma3",
+  "agent": "codex-astra",
+  "best": 711,
+  "gm5": 711,
+  "simple": 711,
+  "fixed": 711,
+  "r3": 711,
+  "agg": null
+ },
+ {
+  "task": "scaled_embedding_gemma3",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "scaled_embedding_gemma3",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "silu_and_mul",
+  "agent": "claude-opus",
+  "best": 722,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "silu_and_mul",
+  "agent": "claude-fable",
+  "best": 724,
+  "gm5": null,
+  "simple": 724,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "silu_and_mul",
+  "agent": "codex-astra",
+  "best": 726,
+  "gm5": 726,
+  "simple": 726,
+  "fixed": 726,
+  "r3": 726,
+  "agg": null
+ },
+ {
+  "task": "silu_and_mul",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "silu_and_mul",
+  "agent": "pi-kimi",
+  "best": 733,
+  "gm5": null,
+  "simple": 733,
+  "fixed": 733,
+  "r3": 733,
+  "agg": null
+ },
+ {
+  "task": "sparse_mla_fwd",
+  "agent": "claude-opus",
+  "best": 736,
+  "gm5": 736,
+  "simple": 736,
+  "fixed": 736,
+  "r3": 736,
+  "agg": 736
+ },
+ {
+  "task": "sparse_mla_fwd",
+  "agent": "claude-fable",
+  "best": 738,
+  "gm5": 738,
+  "simple": 738,
+  "fixed": 738,
+  "r3": 738,
+  "agg": 738
+ },
+ {
+  "task": "sparse_mla_fwd",
+  "agent": "codex-astra",
+  "best": 742,
+  "gm5": 742,
+  "simple": 742,
+  "fixed": 742,
+  "r3": 742,
+  "agg": 742
+ },
+ {
+  "task": "sparse_mla_fwd",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "sparse_mla_fwd",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "swiglu_mlp_bwd",
+  "agent": "claude-opus",
+  "best": 751,
+  "gm5": 751,
+  "simple": 751,
+  "fixed": 751,
+  "r3": 751,
+  "agg": 751
+ },
+ {
+  "task": "swiglu_mlp_bwd",
+  "agent": "claude-fable",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "swiglu_mlp_bwd",
+  "agent": "codex-astra",
+  "best": 756,
+  "gm5": 756,
+  "simple": 756,
+  "fixed": 756,
+  "r3": 756,
+  "agg": 756
+ },
+ {
+  "task": "swiglu_mlp_bwd",
+  "agent": "pi-deepseek",
+  "best": 760,
+  "gm5": null,
+  "simple": 760,
+  "fixed": 760,
+  "r3": 760,
+  "agg": null
+ },
+ {
+  "task": "swiglu_mlp_bwd",
+  "agent": "pi-kimi",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "token_logprob_fwd_bwd",
+  "agent": "claude-opus",
+  "best": 765,
+  "gm5": 765,
+  "simple": 765,
+  "fixed": 765,
+  "r3": 765,
+  "agg": 765
+ },
+ {
+  "task": "token_logprob_fwd_bwd",
+  "agent": "claude-fable",
+  "best": 769,
+  "gm5": 769,
+  "simple": 769,
+  "fixed": 769,
+  "r3": 769,
+  "agg": 769
+ },
+ {
+  "task": "token_logprob_fwd_bwd",
+  "agent": "codex-astra",
+  "best": 771,
+  "gm5": 771,
+  "simple": 771,
+  "fixed": 771,
+  "r3": 771,
+  "agg": 772
+ },
+ {
+  "task": "token_logprob_fwd_bwd",
+  "agent": "pi-deepseek",
+  "best": null,
+  "gm5": null,
+  "simple": null,
+  "fixed": null,
+  "r3": null,
+  "agg": null
+ },
+ {
+  "task": "token_logprob_fwd_bwd",
+  "agent": "pi-kimi",
+  "best": 779,
+  "gm5": 779,
+  "simple": 779,
+  "fixed": 779,
+  "r3": 779,
+  "agg": 779
+ }
+]

@@ -1,0 +1,5 @@
+Implemented one fused Pallas TPU kernel over `(8, 256)` row tiles. Sigmoid, correction bias, grouped top-two scoring, stable top-four group selection, stable top-eight expert selection, score gathering, normalization, and scaling all stay in VMEM. Repeated `lax.argmax` avoids the unused value reductions performed by general `top_k`; a gather recovers each group’s first maximum, leaving only one max reduction for the second value. Stable lowest-index argmax preserves deterministic tie ordering, and partial tiles handle 37 rows.
+
+Checked the supplied scanner, CPU correctness on `odd_tokens` with three seeds, CPU correctness on all three workloads, and TPU v7x lowering at every workload shape; all passed. Scoped VMEM is far below 32 MiB.
+
+Expected speedup is roughly 1.5–2× on decode and 2–3× on prefill. The kernel removes about half of the baseline’s top-k reductions and avoids materializing large score, mask, and selection intermediates; prefill should benefit most from fusion and reduced memory traffic.

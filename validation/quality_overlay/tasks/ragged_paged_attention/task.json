@@ -1,0 +1,56 @@
+{
+  "name": "ragged_paged_attention",
+  "family": "attention",
+  "direction": "forward",
+  "mechanisms": ["vmem_tiling", "in_place_state", "int32_indexing"],
+  "sources": [
+    "https://huggingface.co/Qwen/Qwen3-4B/blob/3101254bbe4169895668a0e7653c3fd1f313576e/config.json",
+    "https://github.com/jax-ml/jax/blob/main/jax/experimental/pallas/ops/tpu/ragged_paged_attention/kernel.py",
+    "https://github.com/jax-ml/jax/blob/main/jax/experimental/pallas/ops/tpu/ragged_paged_attention/tuned_block_sizes.py"
+  ],
+  "inputs": {
+    "q": {"shape": ["max_num_batched_tokens", "num_q_heads", "head_dim"], "dtype": "bfloat16"},
+    "kv_pages": {"shape": ["total_num_pages", "page_size", "num_combined_kv_heads", "head_dim"], "dtype": "bfloat16"},
+    "kv_lens": {"shape": ["max_num_seqs"], "dtype": "int32"},
+    "page_indices": {"shape": ["max_num_seqs", "pages_per_seq"], "dtype": "int32"},
+    "cu_q_lens": {"shape": ["max_num_seqs_plus_one"], "dtype": "int32"},
+    "num_seqs": {"shape": [1], "dtype": "int32"}
+  },
+  "outputs": {
+    "o": {"shape": ["max_num_batched_tokens", "num_q_heads", "head_dim"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.01, "atol": 0.01, "calibrated": false,
+    "coverage": "Model-derived shapes with synthetic batches. Check all four input sets on the target TPU before admission."},
+  "workloads": [
+    {
+      "id": "tiny_decode",
+      "axes": {"max_num_batched_tokens": 2, "max_num_seqs": 2, "max_num_seqs_plus_one": 3, "num_q_heads": 4, "num_combined_kv_heads": 2, "head_dim": 128, "total_num_pages": 4, "page_size": 16, "pages_per_seq": 2},
+      "timed": false,
+      "provenance": "boundary cases: no history, a page crossing, and grouped-query attention"
+    },
+    {
+      "id": "tiny_mixed_ragged",
+      "axes": {"max_num_batched_tokens": 5, "max_num_seqs": 3, "max_num_seqs_plus_one": 4, "num_q_heads": 4, "num_combined_kv_heads": 4, "head_dim": 128, "total_num_pages": 6, "page_size": 16, "pages_per_seq": 2},
+      "timed": false,
+      "provenance": "boundary cases: mixed query lengths, two KV heads, and right-aligned causal masks"
+    },
+    {
+      "id": "qwen3_4b_tp4_decode_s64_t64_kv4096",
+      "axes": {"max_num_batched_tokens": 64, "max_num_seqs": 64, "max_num_seqs_plus_one": 65, "num_q_heads": 8, "num_combined_kv_heads": 4, "head_dim": 128, "total_num_pages": 4096, "page_size": 64, "pages_per_seq": 64},
+      "timed": true,
+      "provenance": "Qwen3-4B TP4, 32/4 query and 8/4 KV heads with head width 128. Synthetic decode batch of 64 sequences with 4096-token capacity each and 64 tokens per page."
+    },
+    {
+      "id": "qwen3_4b_tp4_decode_s32_t32_kv8192",
+      "axes": {"max_num_batched_tokens": 32, "max_num_seqs": 32, "max_num_seqs_plus_one": 33, "num_q_heads": 8, "num_combined_kv_heads": 4, "head_dim": 128, "total_num_pages": 4096, "page_size": 64, "pages_per_seq": 128},
+      "timed": true,
+      "provenance": "Qwen3-4B TP4, 32/4 query and 8/4 KV heads with head width 128. Synthetic decode batch of 32 sequences with 8192-token capacity each and 64 tokens per page."
+    },
+    {
+      "id": "qwen3_4b_tp4_mixed_s8_t256_kv4096",
+      "axes": {"max_num_batched_tokens": 256, "max_num_seqs": 8, "max_num_seqs_plus_one": 9, "num_q_heads": 8, "num_combined_kv_heads": 4, "head_dim": 128, "total_num_pages": 512, "page_size": 64, "pages_per_seq": 64},
+      "timed": true,
+      "provenance": "Qwen3-4B TP4, 32/4 query and 8/4 KV heads with head width 128. Synthetic mixed batch of 8 sequences with 4096-token capacity each and 64 tokens per page."
+    }
+  ]
+}

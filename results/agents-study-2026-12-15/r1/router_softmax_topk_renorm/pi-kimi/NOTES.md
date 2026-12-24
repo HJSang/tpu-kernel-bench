@@ -1,0 +1,5 @@
+I use a fused Pallas TPU kernel for the divisible timed shapes (64-row decode blocks, 128-row prefill blocks). Since softmax is monotonic and its row partition cancels during top-k renormalization, the kernel selects logits directly and exponentiates only the eight selected values. A sortable signed-int16 encoding of each bf16-valued logit is packed with the inverted expert id into int32; each integer max therefore yields both the next logit and the required lowest-id tie break. Eight max/mask iterations produce the ids and normalized bf16 weights. The 37-token shape uses the simpler JAX algebraic equivalent.
+
+Checked the official odd-token correctness test, additional 64- and 128-token tests against the float64 reference, exact-id mismatches outside tie-marked rows, the solution scanner, and TPU7x lowering for every workload. VMEM use is far below 32 MiB.
+
+Expected speedup: roughly 1.1–1.5x on decode and 2–4x on prefill, from removing full softmax and generic top-k work and fusing selection with normalization. These are estimates; no TPU is available locally.

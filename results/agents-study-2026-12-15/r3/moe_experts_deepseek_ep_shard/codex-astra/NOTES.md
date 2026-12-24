@@ -1,0 +1,5 @@
+I used JAX batched matmuls across the 32 experts, with float32 dot accumulation and explicit bf16 rounding. Decode masks the 64 inputs per expert. Prefill packs up to 256 tokens per expert in token order. A pass stops at the first token that fills any expert batch, then continues with the remaining tokens. Sorting packed row addresses restores ascending expert order for the bf16 additions. The shared MLP runs once over all tokens.
+
+The scanner and TPU7x lowering passed for all shapes. I ran the four five-token CPU reference checks one at a time to fit RAM. All four passed. Reduced-width tests covered both batch sizes, remote-only routing, eight local routes per token, and skewed loads requiring multiple passes.
+
+I estimate **2–4× for decode** and **50–100× for prefill**, unmeasured. The baseline processes roughly 64 or 4,096 routes individually. Batching should stream about 2.9 GB of weights once in either case, roughly 1 ms at peak bandwidth. Prefill typically fits one pass but adds packing, gathers, and a larger shared projection. Actual TPU throughput and host overhead remain unverified.

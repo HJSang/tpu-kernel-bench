@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "decode_h64_topk512": "shipped",
+  "mixed_h32_topk512": "shipped"
+ },
+ "fastest_baseline_ms": {
+  "decode_h64_topk512": 0.052392499999999995,
+  "mixed_h32_topk512": 0.0978115
+ },
+ "error": "merged_tiny: JaxRuntimeError: INTERNAL: E0200: RuntimeUnexpectedCoreHalt: Core halted unexpectedly: (launch_id=2781520288)Assertion args: 0x00000000 0x00000000 0x00000000 INTERNAL: Fatal error occurred during TPU execution. This indicates an infrastructure failure (hardware/network/power), a compiler bug, or a Pallas/Mosaic kernel bug. Please read https://openxla.org/xla/errors/error_0200 carefully for further details on how to triage and resolve this issue.\n\nDetailed error: Node 0 halted unexpectedly at tag:pc TensorCoreSequencer:1:0xe99 (from TensorCoreSequencer:1:0x1079): Semaphore (scratch argument 7) has a nonzero value upon exit from a Mosaic kernel. Make sure every DMA is awaited, and every semaphore signal is paired with a wait. HLO: SparseMLA-p_128-bz_4-gcz_4.1; HLO computation: main.26; HLO module: jit_run\n=== Source Location Trace: ===\nlearning/45eac/tpu/runtime/hal/internal/tpu_program_termination_validation.cc:186\n\nSee https://openxla.org/xla/errors/error_0200 for more details. [TPU_EXECUTE_ERROR='\\x08\\x01']",
+ "rung": 0
+}

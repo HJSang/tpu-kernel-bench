@@ -1,0 +1,5 @@
+Implemented one fused Pallas TPU kernel for sigmoid, bias addition, grouped top-two scoring, stable top-four group selection, stable top-eight expert selection, gather, and weight normalization. Fixed Python loops replace the three general `jax.lax.top_k` operations; selection masks avoid unsupported scatters. The kernel reads each logit once and writes only the final `[tokens,8]` outputs, using 64-row blocks.
+
+Validated `/work/solution.py` with the solution scanner, the CPU correctness harness on `odd_tokens` (no error), and TPU v7x lowering on every workload (all errors null). The live VMEM working set is far below 32 MiB.
+
+I expect a substantial prefill speedup over 5.089 ms because the baseline’s general top-k/sorting work is replaced by fixed reductions and the whole router avoids intermediate HBM traffic. Decode should also beat 0.04565 ms through fusion and removal of multiple kernel launches, though its expected gain is smaller because fixed kernel overhead is significant at batch 64. No device timing was available in the sandbox.

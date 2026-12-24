@@ -1,0 +1,11 @@
+{
+ "task": "llama31_8b_layer_prefill",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797379676.69152,
+ "exit_code": 0,
+ "end": 1797379835.914042,
+ "minutes": 2.7
+}

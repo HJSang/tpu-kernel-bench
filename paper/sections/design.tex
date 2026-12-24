@@ -1,0 +1,41 @@
+\section{TPU Kernel Bench and evaluation protocol}
+\label{sec:design}
+
+Suppose a benchmark or library ranks kernels by geometric mean speedup.
+Figure~\ref{fig:example} shows two candidates for the input stage of Qwen3-4B attention.
+They project queries, keys and values, normalize queries and keys, and apply rotary embeddings.
+Their mean speedups agree to two decimal places.
+Yet their decode times differ by about a fifth at batch size 64.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/paired_example.pdf}
+\caption{\textbf{The same rounded mean hides a decode regression.}
+Speedup ($B_w/C_w$, device time, Reservation~1) on \texttt{qkv\_proj\_qknorm\_rope} for round-two submissions from CC/Opus (mean-selected) and Codex/Astra (illustrative; round~3 was mean-selected).
+Both geometric means round to $1.38\times$ from unrounded Reservation~1 speedups ($1.383\times$ vs.\ $1.375\times$; displayed factors multiply to $\sqrt{2.308\times0.828}=1.382\times$ vs.\ $\sqrt{1.889\times1.001}=1.375\times$).
+Note the horizontal axis extends below $1\times$ for Decode without an extra tick below $1\times$.}
+\label{fig:example}
+\end{figure}
+
+The first program uses Pallas for both phases. It more than doubles prefill speed but adds four microseconds to a twenty-microsecond decode call.
+The second switches back to plain JAX for decode.
+A single submitted function can do this because the input dimensions are known when JAX traces the computation for XLA \citep{openxla2024architecture}.
+A library author can therefore choose between the submitted code and the baseline separately for each known shape.
+
+\subsection{What would a performance floor change?}
+\label{sec:selection}
+
+Let $B_w$ denote the time of the fastest correct baseline available for workload $w$ and $C_w$ the candidate's time.
+For a program that passes the numerical checks we define its speedup on $w$ and its score over the timed workloads $W$ as
+\[
+s_w = B_w/C_w,\qquad G=\Big(\prod_{w\in W}s_w\Big)^{1/|W|}.
+\]
+Our \emph{mean} rule chooses the program with the highest $G$ above one.
+Our \emph{floor} rule makes the same choice among programs that also satisfy $\min_w s_w\geq 0.95$.
+Both rules break ties by submission order and retain the baseline if no program qualifies.
+We make each choice within a single task and harness--model configuration.
+
+The floor comes from AscendArena \citep{huang2026ascendarena}.
+We hold the aggregate objective fixed to isolate what the floor buys.
+A library that declines every candidate can avoid every slowdown, so the relevant cost is the speedup that the constraint gives up.
+We measure that cost on the decisions the floor changes as well as across the full collection.

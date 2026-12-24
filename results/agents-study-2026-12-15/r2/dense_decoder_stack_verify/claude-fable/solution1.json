@@ -1,0 +1,26 @@
+{
+ "task": "dense_decoder_stack_verify",
+ "impl": "<study>/dense_decoder_stack_verify/claude-fable__r2/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "tiny": {
+   "error": null
+  },
+  "boundary": {
+   "error": null
+  },
+  "llama1b_q4_b1": {
+   "error": "hidden: 188 of 8192 elements outside rtol=0.01 atol=0.01; worst error 0.0257 where the reference is 1.43"
+  },
+  "llama1b_q8_b1": {
+   "error": "hidden: 368 of 16384 elements outside rtol=0.01 atol=0.01; worst error 0.0298 where the reference is -0.908"
+  },
+  "llama1b_q8_b4": {
+   "error": "hidden: 1376 of 65536 elements outside rtol=0.01 atol=0.01; worst error 0.0272 where the reference is 0.582"
+  }
+ }
+}

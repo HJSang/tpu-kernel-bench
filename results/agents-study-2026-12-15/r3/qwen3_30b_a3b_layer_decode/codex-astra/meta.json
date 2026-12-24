@@ -1,0 +1,11 @@
+{
+ "task": "qwen3_30b_a3b_layer_decode",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797380548.5375834,
+ "exit_code": 0,
+ "end": 1797380939.6086876,
+ "minutes": 6.5
+}

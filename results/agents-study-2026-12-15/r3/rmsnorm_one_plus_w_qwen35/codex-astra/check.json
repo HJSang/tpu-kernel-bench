@@ -1,0 +1,13 @@
+{
+ "task": "rmsnorm_one_plus_w_qwen35",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "odd_rows": {
+   "error": null
+  }
+ }
+}

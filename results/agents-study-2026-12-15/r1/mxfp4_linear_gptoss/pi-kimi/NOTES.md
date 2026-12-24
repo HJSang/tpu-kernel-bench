@@ -1,0 +1,5 @@
+Approach: the 64-token decode uses a fused Pallas TPU kernel over `[64, 128]` output tiles. It loads packed weights and scales directly into VMEM, constructs exact bf16 encodings with integer exponent/mantissa operations (including the e2m1 subnormal 0.5 case), interleaves nibbles, performs a float32-accumulating bf16 MXU dot, and applies bias before the final bf16 rounding. This avoids materializing the baseline’s large float lookup/intermediate and dequantized weight arrays. Both 4096-token workloads retain the baseline XLA path, avoiding repeated dequantization or less-tuned matmul tiling.
+
+Checks: the solution scanner passes; the supplied CPU correctness workload passes; all workloads lower successfully for TPU7x. Additional CPU interpret tests of the fused kernel at K=256 and K=2880 matched the float64 reference exactly on every element. Scoped decode VMEM is well below 32 MiB.
+
+Expected speed: gate_up decode approximately 2–4x faster than 0.639 ms, because packed weights are streamed once and dequantization is fused with the matmul. Gate_up and down prefill should remain approximately 1.0x baseline by design. No device timing was available locally.

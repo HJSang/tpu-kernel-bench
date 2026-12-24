@@ -1,0 +1,7 @@
+# moe_experts_qwen3moe
+
+**Approach.** Sort each token's 8 slots by expert id. Then argsort the flattened (token, slot) pairs by expert, gather the rows of x, and run two grouped matmuls with JAX's megablox Pallas `gmm`: gate_up with tiling (tm, 2048, 768), then down with tiling (tm, 768, 2048). Both use f32 accumulation and bf16 output. Between them, a fused XLA step computes bf16(bf16(silu(gate))·up). The results are un-permuted to [T, 8, H], scaled by the router weights with bf16 rounding, and summed in ascending expert order with a bf16 rounding after each add, as in the reference. tm is 128, or 256 when there are at least 32768 rows. Rows are padded to a multiple of tm, and the padding goes to the last group and is thrown away. Each expert's weights stream from HBM once per call, and empty experts are skipped.
+
+**Checked.** CPU interpret mode: odd_tokens passes the harness, and a 64-token skewed case gives a max error of 0.004 with 100% of elements in tolerance. `lower_check` passes for TPU7x on every workload. `scan_solution` passes. VMEM per kernel is about 11 MiB, under the 32 MiB default.
+
+**Expected.** The baseline runs one matvec per (token, slot), so it takes hundreds of ms. Here, decode b64 should be bound by weight streaming at about 0.5–1 ms, against 8.9 ms. Prefill 2048 (uniform and skewed) should take about 1–3 ms, against 200 ms. Prefill 8192 should take about 3–6 ms, against 940 ms. These are estimates: nothing was timed on a TPU.

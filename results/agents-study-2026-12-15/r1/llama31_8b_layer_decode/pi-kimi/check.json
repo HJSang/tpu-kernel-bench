@@ -1,0 +1,13 @@
+{
+ "task": "llama31_8b_layer_decode",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "odd_empty_and_full_cache": {
+   "error": null
+  }
+ }
+}

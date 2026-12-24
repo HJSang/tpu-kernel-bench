@@ -1,0 +1,40 @@
+{
+  "name": "attention_prefill_sliding_gemma3",
+  "level": 2,
+  "op": "causal_sliding_window_gqa_attention",
+  "phase": "prefill",
+  "models": ["gemma3_27b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["attention", "causal_mask", "gqa", "mxu_alignment", "sliding_window", "softmax", "vmem_tiling"],
+  "inputs": {
+    "q": {"shape": ["batch", "tokens", "q_heads", "head_dim"], "dtype": "bfloat16"},
+    "k": {"shape": ["batch", "tokens", "kv_heads", "head_dim"], "dtype": "bfloat16"},
+    "v": {"shape": ["batch", "tokens", "kv_heads", "head_dim"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["batch", "tokens", "q_heads", "head_dim"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/attention_prefill_sliding_gemma3/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.64x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_window_boundary", "timed": false,
+     "axes": {"batch": 1, "tokens": 1100, "q_heads": 2, "kv_heads": 1, "head_dim": 128},
+     "provenance": "correctness-only: 1100 tokens exceeds the 1024 window, with two query heads sharing one KV head"},
+    {"id": "window_edge_uniform", "timed": false,
+     "axes": {"batch": 1, "tokens": 1100, "q_heads": 2, "kv_heads": 1, "head_dim": 128, "uniform_spikes": true},
+     "provenance": "correctness-only: q = 0 (uniform attention) and v zero except spikes at positions 0 and 50, so queries 1024 and 1074 must output 0; a window one key too wide gives about 0.06"},
+    {"id": "gemma3_27b_prefill_4096", "timed": true,
+     "axes": {"batch": 1, "tokens": 4096, "q_heads": 32, "kv_heads": 16, "head_dim": 128},
+     "provenance": "Gemma-3-27B sliding-attention layer over a 4096-token prefill (32 Q / 16 KV heads)"},
+    {"id": "gemma3_27b_prefill_8192", "timed": true,
+     "axes": {"batch": 1, "tokens": 8192, "q_heads": 32, "kv_heads": 16, "head_dim": 128},
+     "provenance": "Gemma-3-27B sliding-attention layer over an 8192-token prefill (32 Q / 16 KV heads)"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gemma3/modeling_gemma3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/masking_utils.py",
+    "https://huggingface.co/google/gemma-3-27b-it/blob/main/config.json"
+  ]
+}

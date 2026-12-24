@@ -1,0 +1,20 @@
+{
+ "task": "kda_fwd_bwd",
+ "impl": "<study>/kda_fwd_bwd/pi-kimi__r2/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "tiny_varlen": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Only 32-bit scalar vector.extracts supported. Cast your input to a 32-bit type first.\n\nThe MLIR operation involved:\n  %317 = \"vector.extract\"(%316) <{static_position = array<i64: 0, 0, 0, 0>}> : (vector<1x1x1x1xbf16>) -> bf16\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "non_tile_varlen": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Only 32-bit scalar vector.extracts supported. Cast your input to a 32-bit type first.\n\nThe MLIR operation involved:\n  %316 = \"vector.extract\"(%315) <{static_position = array<i64: 0, 0, 0, 0>}> : (vector<1x1x1x1xbf16>) -> bf16\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "public_training_smoke": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Only 32-bit scalar vector.extracts supported. Cast your input to a 32-bit type first.\n\nThe MLIR operation involved:\n  %315 = \"vector.extract\"(%314) <{static_position = array<i64: 0, 0, 0, 0>}> : (vector<1x1x1x1xbf16>) -> bf16\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "task": "token_logprob_fwd_bwd",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797382269.5413835,
+ "exit_code": 0,
+ "end": 1797383557.5465567,
+ "minutes": 21.5
+}

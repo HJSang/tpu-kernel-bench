@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen3_m64": "baseline",
+  "qwen3_m256": "baseline",
+  "qwen35_relaxed_m64": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen3_m64": 0.06920975,
+  "qwen3_m256": 0.28207550000000003,
+  "qwen35_relaxed_m64": 0.108973
+ },
+ "error": "odd_vocab_repeated_targets: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `fused_token_logprob_fwd_bwd` HLO name `fused_token_logprob_fwd_bwd.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %175 = \"xir.dynamic_gather\"(%38, %174) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<8x1000xf32>, vector<8x1xi32>) -> vector<8x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

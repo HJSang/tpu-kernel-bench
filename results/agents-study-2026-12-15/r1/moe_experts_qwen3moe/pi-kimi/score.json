@@ -1,0 +1,17 @@
+{
+ "clock": "host",
+ "fastest_baseline": {
+  "qwen3_30b_a3b_prefill_2048_uniform": "baseline",
+  "qwen3_30b_a3b_prefill_8192_uniform": "baseline",
+  "qwen3_30b_a3b_prefill_2048_skewed": "baseline",
+  "qwen3_30b_a3b_decode_b64": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen3_30b_a3b_prefill_2048_uniform": 201.4938317497581,
+  "qwen3_30b_a3b_prefill_8192_uniform": 940.5821534983261,
+  "qwen3_30b_a3b_prefill_2048_skewed": 202.08302325045224,
+  "qwen3_30b_a3b_decode_b64": 8.95642675095587
+ },
+ "error": "odd_tokens: ValueError: Using PartitionSpec when you are not under a mesh context is not allowed. Please pass a NamedSharding instance or enter into a mesh context via `jax.set_mesh`. Got P()",
+ "rung": 0
+}

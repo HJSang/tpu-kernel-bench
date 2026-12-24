@@ -1,0 +1,5 @@
+Approach: a single fused Pallas TPU kernel processes Q and K together in large token tiles. It computes only the 64 unique Llama-3.1 inverse frequencies/angles per token, casts cosine and sine to bf16, and directly forms both split-half rotations. This avoids duplicated trigonometry and materialized full-width rotation tables. Tiles contain 128 tokens for prefill and 64 for decode; the 37-token correctness case uses one exact-size tile.
+
+Checked: the harness reference comparison passes on odd_tokens, llama31_8b_prefill_8192, and llama31_8b_decode_b64. TPU v7x lowering succeeds for every workload, and the solution scanner passes. Largest-tile VMEM use is comfortably below 32 MiB even allowing for buffering and arithmetic temporaries.
+
+Expected speedup: roughly 2–3x on prefill, since the kernel should approach the approximately 60 us HBM traffic floor versus the 238 us baseline, while halving angle/trigonometry work and avoiding extra layout traffic. On decode, expect a modest gain (about 1.2–1.8x) from one fused program and less setup/layout work; fixed device-kernel overhead limits the possible improvement over 5.495 us.

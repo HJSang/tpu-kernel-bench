@@ -1,0 +1,90 @@
+{
+ "task": "hybrid_gdn_stack_decode",
+ "impl": "<study>/hybrid_gdn_stack_decode/pi-kimi__r1/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "tiny": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_lambda_` HLO name `run.1`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %14 = \"xir.vector_load\"(%arg1, %13) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<2xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "boundary": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_lambda_` HLO name `run.2`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %14 = \"xir.vector_load\"(%arg1, %13) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<3xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "qwen35_2b_b1_ctx4096": {
+   "error": null,
+   "samples_ms": [
+    3.336170000693528,
+    2.0363469993753824,
+    1.9711710010597017,
+    1.9480019982438534,
+    1.9337259982421529,
+    1.9209470010537189,
+    1.9276019993412774,
+    1.921473001857521,
+    1.9278369982203003,
+    1.914042000862537,
+    1.931849998072721,
+    1.9067139983235393,
+    1.911717998154927,
+    1.8893629967351444,
+    1.8891110012191348,
+    1.8918230016424786,
+    1.9033850003324915,
+    1.8978010011778679,
+    1.902601001347648,
+    1.9200819988327567,
+    1.90824599849293,
+    1.8906170007539913,
+    1.8806549996952526,
+    1.8951860001834575,
+    1.9015159996342845,
+    1.902033000078518,
+    1.8957499996758997,
+    1.8987939984072,
+    1.8954859988298267,
+    1.9001449982170016
+   ],
+   "device_samples_ms": [
+    1.620595,
+    1.621054,
+    1.618835,
+    1.622364,
+    1.621712,
+    1.621063,
+    1.620872,
+    1.623888,
+    1.62031,
+    1.618085,
+    1.617533,
+    1.620513,
+    1.619012,
+    1.621107,
+    1.621031,
+    1.624365,
+    1.624161,
+    1.618589,
+    1.619696,
+    1.625889,
+    1.621945,
+    1.619931,
+    1.61894,
+    1.619935,
+    1.622265,
+    1.620633,
+    1.616208,
+    1.619387,
+    1.618617,
+    1.623209
+   ]
+  },
+  "qwen35_2b_b8_ctx4096": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_lambda_` HLO name `run.27`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %106 = \"xir.vector_load\"(%arg1, %105) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<8xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "qwen35_2b_b32_ctx1024": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_lambda_` HLO name `run.27`: E2003: CompileTimeMosaicUnprovenMemoryAccessAlignment: cannot statically prove that index in dimension 0 is a multiple of 128\nSee https://openxla.org/xla/errors/error_2003 for more details.\n\nThe MLIR operation involved:\n  %34 = \"xir.vector_load\"(%arg1, %33) <{operandSegmentSizes = array<i32: 1, 1, 0>, strides = array<i32>}> : (memref<32xi32, #xir.tiled<(128),[1]>, #xir.memory_space<vmem, tc>>, index) -> vector<1xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

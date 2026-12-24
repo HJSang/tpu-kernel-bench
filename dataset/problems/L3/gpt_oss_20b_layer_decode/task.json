@@ -1,0 +1,58 @@
+{
+  "name": "gpt_oss_20b_layer_decode",
+  "level": 3,
+  "op": "moe_decoder_layer",
+  "phase": "decode",
+  "models": ["gpt_oss_20b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["kv_cache", "grouped_query_attention", "attention_sinks", "mixture_of_experts", "weight_streaming"],
+  "inputs": {
+    "x": {"shape": ["batch", 2880], "dtype": "bfloat16"},
+    "seq_lens": {"shape": ["batch"], "dtype": "int32"},
+    "k_cache": {"shape": ["batch", "capacity", 8, 64], "dtype": "bfloat16"},
+    "v_cache": {"shape": ["batch", "capacity", 8, 64], "dtype": "bfloat16"},
+    "input_norm": {"shape": [2880], "dtype": "float32"},
+    "post_attention_norm": {"shape": [2880], "dtype": "float32"},
+    "wq": {"shape": [2880, 4096], "dtype": "bfloat16"},
+    "bq": {"shape": [4096], "dtype": "bfloat16"},
+    "wk": {"shape": [2880, 512], "dtype": "bfloat16"},
+    "bk": {"shape": [512], "dtype": "bfloat16"},
+    "wv": {"shape": [2880, 512], "dtype": "bfloat16"},
+    "bv": {"shape": [512], "dtype": "bfloat16"},
+    "sinks": {"shape": [64], "dtype": "bfloat16"},
+    "wo": {"shape": [4096, 2880], "dtype": "bfloat16"},
+    "bo": {"shape": [2880], "dtype": "bfloat16"},
+    "router_weight": {"shape": [2880, 32], "dtype": "bfloat16"},
+    "router_bias": {"shape": [32], "dtype": "bfloat16"},
+    "w_gate_up": {"shape": [32, 2880, 5760], "dtype": "bfloat16"},
+    "b_gate_up": {"shape": [32, 5760], "dtype": "bfloat16"},
+    "w_down": {"shape": [32, 2880, 2880], "dtype": "bfloat16"},
+    "b_down": {"shape": [32, 2880], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "hidden": {"shape": ["batch", 2880], "dtype": "bfloat16"},
+    "new_k": {"shape": ["batch", 8, 64], "dtype": "bfloat16"},
+    "new_v": {"shape": ["batch", 8, 64], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.03, "atol": 0.03, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/gpt_oss_20b_layer_decode/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: hidden worst 0.99x, 34560 tie-marked elements not compared; new_k worst 0.34x; new_v worst 0.17x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_batch_cache", "timed": false,
+     "axes": {"batch": 3, "capacity": 64, "seq_lens": [0, 17, 64]},
+     "provenance": "correctness-only odd gpt-oss full-attention layer: empty, partial, and full caches"},
+    {"id": "decode_b8_ctx8192", "timed": true,
+     "axes": {"batch": 8, "capacity": 8192, "seq_lens": [0, 127, 1024, 2047, 4096, 6143, 8191, 8192]},
+     "provenance": "gpt-oss-20B odd layer decode, batch 8 with uneven long contexts"},
+    {"id": "decode_b64_ctx4096", "timed": true,
+     "axes": {"batch": 64, "capacity": 4096, "seq_lens": [0, 1, 31, 63, 127, 255, 511, 1023, 2047, 4095, 4096, 17, 33, 65, 129, 257, 513, 1025, 2049, 4094, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3500, 3600, 3700, 3800, 3900, 4000, 4050, 4077, 4093, 2]},
+     "provenance": "gpt-oss-20B odd layer decode, batch 64 with uneven contexts up to 4096"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gpt_oss/modeling_gpt_oss.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/modeling_rope_utils.py",
+    "https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json"
+  ]
+}

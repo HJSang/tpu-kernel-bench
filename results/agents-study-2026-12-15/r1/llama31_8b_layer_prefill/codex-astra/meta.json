@@ -1,0 +1,11 @@
+{
+ "task": "llama31_8b_layer_prefill",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797379298.7644527,
+ "exit_code": 0,
+ "end": 1797379538.1026647,
+ "minutes": 4.0
+}

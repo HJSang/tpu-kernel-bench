@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen3_4b_train_4096": "baseline",
+  "qwen3_4b_train_16384": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen3_4b_train_4096": 2.13309,
+  "qwen3_4b_train_16384": 9.10694925
+ },
+ "error": "qwen3_4b_train_4096: JaxRuntimeError: RESOURCE_EXHAUSTED: E1001: CompileTimeScopedVmemOom:\nRan out of memory in memory space vmem while allocating on stack for %run.5 = (bf16[4096,9728]{1,0:T(8,128)(2,1)}, bf16[4096,9728]{1,0:T(8,128)(2,1)}, bf16[4096,9728]{1,0:T(8,128)(2,1)}) custom-call(%copy-done, %wg_ref.3, %wu_ref.3), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[4096,2560]{1,0}, bf16[2560,9728]{1,0}, bf16[2560,9728]{1,0}}, frontend_attributes={kernel_metadata={}}, metadata={op_name=\"jit(run)/pallas_call\" stack_frame_id=8}. Scoped allocation with size 35.50M and limit 32.00M exceeded scoped vmem limit by 3.50M. It should not be possible to run out of scoped vmem - \nSee https://openxla.org/xla/errors/error_1001 for more details.",
+ "rung": 0
+}

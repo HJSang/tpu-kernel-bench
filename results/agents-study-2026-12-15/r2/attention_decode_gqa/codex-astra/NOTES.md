@@ -1,0 +1,5 @@
+For the timed shapes, one Pallas program handles all 32 queries of a request. Double-buffered DMA streams only valid tokens in blocks of 128. Flattening tokens and KV heads gives dense MXU products without transposing the cache. A mask selects the matching KV head and excludes padding. The kernel rounds scores before and after scaling, computes full-prefix softmax in float32, then rounds probabilities to bf16 before accumulating PV in float32. Score scratch peaks at 8 MiB, with 0.5 MiB for the two cache buffers. The small shape uses grouped JAX contractions.
+
+The scanner, CPU untimed harness, and TPU7x lowering for all shapes passed. Pallas interpret tests against the reference covered partial and complete blocks through 513 tokens, NaN padding, and eager DMA with race detection. Maximum absolute error was 0.000977.
+
+I estimate 4–6× speedup for B8/8192 and 4–7× for B64/4096. The kernel streams about 99 MB and 537 MB respectively, sharing each read across queries. Extra cross-head arithmetic and DMA latency limit gains. No TPU was available for compilation or timing.

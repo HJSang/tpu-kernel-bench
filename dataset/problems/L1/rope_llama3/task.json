@@ -1,0 +1,35 @@
+{
+  "name": "rope_llama3",
+  "level": 1,
+  "op": "rope",
+  "phase": "prefill+decode",
+  "models": ["llama31_8b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["memory_bound", "elementwise", "layout"],
+  "inputs": {
+    "q": {"shape": ["tokens", 32, 128], "dtype": "bfloat16"},
+    "k": {"shape": ["tokens", 8, 128], "dtype": "bfloat16"},
+    "positions": {"shape": ["tokens"], "dtype": "int32"}
+  },
+  "outputs": {
+    "q_out": {"shape": ["tokens", 32, 128], "dtype": "bfloat16"},
+    "k_out": {"shape": ["tokens", 8, 128], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/rope_llama3/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: q_out worst 1.3x, 4.2e-05 outside; k_out worst 1.3x, 4.6e-05 outside. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false, "axes": {"tokens": 37},
+     "provenance": "correctness-only: 37 tokens; positions include 0, 8191, 8192, 8193, 65536 and 131000"},
+    {"id": "llama31_8b_prefill_8192", "timed": true, "axes": {"tokens": 8192},
+     "provenance": "Llama-3.1-8B RoPE for 32 query and 8 KV heads over prefill positions 0..8191"},
+    {"id": "llama31_8b_decode_b64", "timed": true, "axes": {"tokens": 64},
+     "provenance": "Llama-3.1-8B RoPE at decode batch 64 with positions 130937..131000"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/llama/modeling_llama.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/modeling_rope_utils.py",
+    "https://huggingface.co/unsloth/Meta-Llama-3.1-8B/blob/main/config.json"
+  ]
+}

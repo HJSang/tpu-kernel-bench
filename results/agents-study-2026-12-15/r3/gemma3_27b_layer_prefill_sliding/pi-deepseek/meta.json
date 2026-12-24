@@ -1,0 +1,11 @@
+{
+ "task": "gemma3_27b_layer_prefill_sliding",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797378827.3447208,
+ "exit_code": 0,
+ "end": 1797378882.9032161,
+ "minutes": 0.9
+}

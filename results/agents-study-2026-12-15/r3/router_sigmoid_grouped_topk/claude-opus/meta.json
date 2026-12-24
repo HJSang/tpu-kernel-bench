@@ -1,0 +1,11 @@
+{
+ "task": "router_sigmoid_grouped_topk",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797381553.6028104,
+ "exit_code": 0,
+ "end": 1797381639.3531706,
+ "minutes": 1.4
+}

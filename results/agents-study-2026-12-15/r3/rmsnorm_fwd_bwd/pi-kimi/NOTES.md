@@ -1,0 +1,5 @@
+Implemented a single fused Pallas TPU kernel over 128-row blocks. It loads `x` and `dy` once, computes float32 RMS statistics, the HF-rounded forward, the full backward, and per-block float32 `dweight` partials. A small final JAX reduction sums those partials. The odd-row tail is explicitly zero-masked before reductions; padded partial lanes are zeroed. The kernel uses a 64 MiB VMEM limit, with roughly 5–20 MiB of expected buffers/temporaries at the chosen block size.
+
+Checks completed: the solution scanner passes; the CPU harness passes `odd_rows` across all four input sets; TPU v7x lowering reports `null` errors for 37, 8192, and 32768 rows.
+
+Expected speedup is about 1.4–1.8x on 8192 rows and 1.4–1.7x on 32768 rows. The implementation approaches the essential HBM traffic (two bf16 inputs and two bf16 outputs), while avoiding the baseline’s extra passes and intermediate materialization. The partial-reduction traffic is only about 2 MiB and 8 MiB respectively, small compared with 168 MiB and 671 MiB of essential traffic. Actual TPU timing was unavailable in this sandbox.

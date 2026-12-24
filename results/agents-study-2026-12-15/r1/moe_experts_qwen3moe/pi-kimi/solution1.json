@@ -1,0 +1,26 @@
+{
+ "task": "moe_experts_qwen3moe",
+ "impl": "<study>/moe_experts_qwen3moe/pi-kimi__r1/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "odd_tokens": {
+   "error": "ValueError: Using PartitionSpec when you are not under a mesh context is not allowed. Please pass a NamedSharding instance or enter into a mesh context via `jax.set_mesh`. Got P()"
+  },
+  "qwen3_30b_a3b_prefill_2048_uniform": {
+   "error": "ValueError: Using PartitionSpec when you are not under a mesh context is not allowed. Please pass a NamedSharding instance or enter into a mesh context via `jax.set_mesh`. Got P()"
+  },
+  "qwen3_30b_a3b_prefill_8192_uniform": {
+   "error": "ValueError: Using PartitionSpec when you are not under a mesh context is not allowed. Please pass a NamedSharding instance or enter into a mesh context via `jax.set_mesh`. Got P()"
+  },
+  "qwen3_30b_a3b_prefill_2048_skewed": {
+   "error": "ValueError: Using PartitionSpec when you are not under a mesh context is not allowed. Please pass a NamedSharding instance or enter into a mesh context via `jax.set_mesh`. Got P()"
+  },
+  "qwen3_30b_a3b_decode_b64": {
+   "error": "ValueError: Using PartitionSpec when you are not under a mesh context is not allowed. Please pass a NamedSharding instance or enter into a mesh context via `jax.set_mesh`. Got P()"
+  }
+ }
+}

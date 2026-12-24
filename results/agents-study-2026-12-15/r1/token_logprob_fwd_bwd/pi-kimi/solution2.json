@@ -1,0 +1,26 @@
+{
+ "task": "token_logprob_fwd_bwd",
+ "impl": "<study>/token_logprob_fwd_bwd/pi-kimi__r1/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "odd_vocab_repeated_targets": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `fused_token_logprob_fwd_bwd` HLO name `fused_token_logprob_fwd_bwd.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %175 = \"xir.dynamic_gather\"(%38, %174) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<8x1000xf32>, vector<8x1xi32>) -> vector<8x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "saturated_multigroup": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `fused_token_logprob_fwd_bwd` HLO name `fused_token_logprob_fwd_bwd.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %931 = \"xir.dynamic_gather\"(%227, %930) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<8x9001xf32>, vector<8x1xi32>) -> vector<8x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "qwen3_m64": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `fused_token_logprob_fwd_bwd` HLO name `fused_token_logprob_fwd_bwd.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %14309 = \"xir.dynamic_gather\"(%3575, %14308) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<8x151936xf32>, vector<8x1xi32>) -> vector<8x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "qwen3_m256": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `fused_token_logprob_fwd_bwd` HLO name `fused_token_logprob_fwd_bwd.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %14309 = \"xir.dynamic_gather\"(%3575, %14308) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<8x151936xf32>, vector<8x1xi32>) -> vector<8x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "qwen35_relaxed_m64": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `fused_token_logprob_fwd_bwd` HLO name `fused_token_logprob_fwd_bwd.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %23345 = \"xir.dynamic_gather\"(%5834, %23344) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<8x248320xf32>, vector<8x1xi32>) -> vector<8x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

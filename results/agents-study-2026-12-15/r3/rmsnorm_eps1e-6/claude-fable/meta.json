@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_eps1e-6",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797380982.778899,
+ "exit_code": 0,
+ "end": 1797381764.7871342,
+ "minutes": 13.0
+}

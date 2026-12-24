@@ -1,0 +1,158 @@
+\section{Agent performance and loss patterns}
+\label{sec:agents}
+
+Before testing selection rules on a fresh reservation, we examine the original 780 attempts (52 primary tasks $\times$ five coding configurations $\times$ three attempts).
+Pass rates alone obscure sharp differences in how harness--model configurations earn gains, fail and trade off regressions across shapes.
+These patterns foreshadow which submissions fail selection and integration in Sections~\ref{sec:results} and~\ref{sec:layer}.
+Table~\ref{tab:agents_sens} confirms the main R3 and hidden-regression gaps persist when excluding flagged, provisional, placeholder or non-plain-JAX tasks.
+
+\subsection{Pass rates saturate while risk-adjusted wins diverge}
+
+Of 780 attempts, 706 returned code and 623 passed the numerical checks (Table~\ref{tab:leaderboard}).
+Among the three frontier configurations, correctness nearly saturates: Codex/Astra (98.1\%), CC/Fable (95.5\%) and CC/Opus (94.2\%) all solve at least 51 of 52 tasks in three attempts.
+For pi/DeepSeek, 74 of 156 attempts returned no file; conditional on the 82 submitted files, 89.0\% pass and 32.9\% earn R3.
+Yet overall risk-adjusted optimization rate (R3, requiring a gain beyond tolerance on at least one workload and no regression beyond tolerance on any other) spreads across 33 percentage points among frontier configurations, from 91.7\% down to 58.3\%.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Correctness saturates while R3 and selective coverage separate configurations.}
+Each row covers 156 attempts on 52 primary tasks.
+Correct and R3 count attempts; @3 counts tasks with at least one success in three attempts.
+Sel.\ (at least one workload within $[1/\tau_w,\gamma_w]$) and Every (all workloads $>\gamma_w$) partition R3 wins.
+Hidden counts attempts with a measurable regression despite geometric mean speedup $G>1$ over denominator $\mathrm{R3}+\mathrm{R1}(G>1)+\mathrm{R2}(G>1)$ (including all eight R2 ties with $G>1$).
+Min and USD report median wall minutes and total API cost (only Claude Code exposes per-run cost).
+Among the 82 pi/DeepSeek files submitted, 89.0\% pass and 32.9\% earn R3; all other configurations submitted 156 files.}
+\label{tab:leaderboard}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+Harness and model & Correct & R3 & Sel. & Every & Correct@3 & R3@3 & Hidden & Min & USD \\
+\midrule
+Codex + GPT-6.3 Astra & 98.1\% & \textbf{91.7\%} & 58 & 85 & 100\% & 100\% & 2/146 & 6.1 & -- \\
+Claude Code + Fable 5.2 & 95.5\% & 68.6\% & 47 & 60 & 98.1\% & 84.6\% & 2/115 & 10.4 & 465 \\
+Claude Code + Opus 5.5 & 94.2\% & 58.3\% & 7 & 84 & 98.1\% & 76.9\% & 24/115 & 3.8 & 104 \\
+pi + Kimi K3.1 & 64.7\% & 27.6\% & 18 & 25 & 84.6\% & 53.8\% & 5/48 & 3.5 & -- \\
+pi + DeepSeek V4.1 Flash & 46.8\% & 17.3\% & 5 & 22 & 69.2\% & 38.5\% & 6/34 & 3.6 & -- \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Of 458 correct submissions with geometric mean speedup above one, 39 hide a measurable regression (Table~\ref{tab:leaderboard}) and eight more are R2 ties lacking a gain beyond tolerance (four on \texttt{linear\_bf16}, three on \texttt{rope\_yarn\_gptoss}, one on \texttt{silu\_and\_mul}); the remaining 411 earn R3, of which 276 improve every timed workload and 135 are \emph{selective} (\texttt{kda\_fwd\_bwd} has a single timed workload and cannot be ``selective'').
+Within Claude Code, on Reservation~1 attempts, CC/Opus incurs twelve times as many hidden regressions as CC/Fable (24/115, 20.9\%, versus 2/115, 1.7\%).
+On Reservation~2 (Table~\ref{tab:agentpol}), averaging over all 50 evaluable decisions including fallbacks yields nearly identical geometric means ($2.0784\times$ for CC/Fable versus $2.0785\times$ for CC/Opus, both rounding to $2.078\times$), while $>5\%$ slowdowns differ fivefold (1 versus 5).
+Because CC/Fable replaces more evaluable decisions than CC/Opus (45 versus 42), the implied replaced-only geometric means actually diverge ($2.254\times$ versus $2.389\times$; replaced-only $>5\%$ rate 2.2\% versus 11.9\%, $5.36\times$).
+Adapting KernelBench's $\mathrm{fast}_p$ metric with a regression check ($\mathrm{TKBFast}_p$: R2 plus existential $\exists w,\, s_w>\max(p,\gamma_w)$), rates at $p=2$ are 40.4\% (Codex/Astra), 34.6\% (CC/Fable), 31.4\% (CC/Opus), 16.7\% (pi/Kimi) and 7.7\% (pi/DeepSeek) (63, 54, 49, 26 and 12 of 156 attempts; Figure~\ref{fig:optimization}c).
+
+\subsection{Partial-workload (selective) wins versus hidden regressions}
+
+Following Dragstrip and HPCAgent-Bench \citep{du2026dragstrip,budanaz2026hpcagentbench}, we compare pairs only on tasks where both configurations solve all three attempts (Table~\ref{tab:criteria}).
+This $3/3$ condition shrinks jointly solved counts sharply for weaker configurations (e.g., $n=9$--$23$ tasks in Figure~\ref{fig:optimization}b), reflecting survivorship attrition.
+For each pair we run an exact within-task sign-flip permutation test (tracking the sum distribution of task count differences $d_i$ across $m$ tasks via dynamic programming and dividing counts at $|s|\geq|\sum\nolimits_i d_i|$ by $2^m$) with Holm adjustment across 150 exploratory tests (50 paired, 50 robustness, 20 clustered and 30 additional tests; Appendix~\ref{app:retest}), and 10,000-draw task-bootstrap 95\% intervals.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Selective wins drive the R3 gap between top configurations.}
+Each row counts attempts on tasks both configurations solve three times.
+Any includes gains accompanied by regressions ($\mathrm{Any}-\mathrm{R3}=\mathrm{Hidden}+\mathrm{R1}(G\leq1,\exists w:s_w>\gamma_w)$); Selective and Every partition R3 (timing-outcome labels, not code-branch audits; see Appendix~\ref{app:retest}).
+Rows for the same configuration use different shared task sets.}
+\label{tab:criteria}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Shared tasks & Agent & Attempts & Any & R3 & Selective & Every \\
+\midrule
+46 & Codex/Astra & 138 & 130 & \textbf{128} & 52 & 76 \\
+   & CC/Opus & 138 & 117 & 87 & 7 & 80 \\
+\midrule
+48 & Codex/Astra & 144 & 136 & \textbf{134} & 58 & 76 \\
+   & CC/Fable & 144 & 107 & 102 & 47 & 55 \\
+\midrule
+44 & CC/Fable & 132 & 102 & \textbf{100} & 46 & 54 \\
+   & CC/Opus & 132 & 111 & 83 & 7 & 76 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+On 46 shared tasks, the regression check eliminates 2 R1s for Codex/Astra versus 24 R1s with $G>1$ (plus 6 R1s with $G\leq1$ and at least one gaining workload) for CC/Opus (total $\mathrm{Any}-\mathrm{R3}$: 2 vs.\ 30; CC/Opus median worst-workload latency increase 12.2\%, exceeding 20\% in 14 cases).
+Codex/Astra leads by 41 R3 wins, or 29.7 percentage points (95\% interval 17.4 to 42.0, raw $p=0.000044$, adjusted $p=0.0058$).
+Remarkably, \emph{all} of that margin comes from selective wins: 45 more selective wins (adjusted $p=0.00030$) and four fewer every-workload wins ($-2.9$ points, interval $-15.2$ to $9.4$).
+Codex/Astra likewise leads CC/Fable on Every (76 vs.\ 55), while CC/Fable trails CC/Opus on both Every (54 vs.\ 76) and Any (102 vs.\ 111).
+In 49 of Codex/Astra's 52 selective wins, every non-winning workload stays within $[0.99, 1.01]$ of baseline speed (two-sided 1\%).
+On the 13 shared tasks with one prefill and one decode workload, Codex/Astra speeds up prefill without regressing decode 21 times (both phases 14 times, decode only twice; two further attempts regress within tolerance) and \emph{never} trades a decode regression for a prefill win; CC/Opus makes that tradeoff 11 times, matching Figure~\ref{fig:example}.
+Within Claude Code, CC/Fable likewise earns far more selective wins than CC/Opus (46 versus 7, adjusted $p=0.00059$), though its overall R3 lead of 17 wins is inconclusive (adjusted $p=1.00$), as is Codex/Astra's 32-win lead over CC/Fable (22.2 points, raw $p=0.00060$, adjusted $p=0.074$).
+Because related tasks share operator families, swapping labels jointly across the 11 of 12 families represented in the 46 shared tasks (excluding \emph{gather}) keeps Codex/Astra's gap over CC/Opus at 29.7 points (leading in eight of 11 families, tying in one, trailing in two; raw $p=0.016$, adjusted $p=1.00$): with ten non-tied families and 150 Holm tests, even the smallest achievable two-sided $p$-value ($2/2^{10}\approx0.002$) scales to $\approx0.30$, leaving this check underpowered.
+These outcome labels describe measured timings rather than source code: our 19-file branch audit in Appendix~\ref{app:retest} finds 6/10 rejected files always call Pallas and switching alone does not prevent regression.
+
+\subsection{Three distinct failure regimes}
+
+Beyond regressions, failures cluster into completely different causes across configurations (Table~\ref{tab:failures}).
+Nearly all pi/DeepSeek failures (74 of 83) come from returning no file, with 73 terminating at the 16,384-token per-response limit.
+Most pi/Kimi failures (48 of 55) are TPU compiler or vector-memory errors encountered blindly without device feedback.
+In contrast, CC/Opus rarely fails to compile (7 of 156) but accounts for 24 of the 39 hidden regressions across the entire study.
+Codex/Astra triggers zero compiler errors and only three wrong outputs; offline compilation logs show successful \texttt{libtpu} memory reports on 68 of its 156 attempts across 30 tasks.
+Note that median input/output token counts differ across harnesses (2,019/11.0, 760/45.0, 322/14.7, 483/11.9 and 904/44.8 thousand in Table~\ref{tab:failures} order, with harness-specific accounting).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Failure modes split into truncation, compilation and wrong-output regimes.}
+Counts cover the 52 primary tasks (156 attempts per configuration).
+Each failed attempt receives one cause; the compiler column includes vector-memory failures.}
+\label{tab:failures}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Agent & No file & TPU compiler & Other errors & Wrong output & Total \\
+\midrule
+Codex/Astra & 0 & 0 & 0 & 3 & 3 \\
+CC/Fable & 0 & 1 & 0 & 6 & 7 \\
+CC/Opus & 0 & 7 & 0 & 2 & 9 \\
+pi/Kimi & 0 & 48 & 4 & 3 & 55 \\
+pi/DeepSeek & 74 & 8 & 0 & 1 & 83 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/optimization.pdf}
+\caption{\textbf{Codex/Astra and CC/Opus differ on R3 rather than correctness.}
+Panels (a) and (b) subtract the second configuration's rate from the first with pointwise unadjusted 95\% intervals; filled markers indicate Holm-adjusted $p<0.05$ across 150 tests (so intervals clearing zero can remain open-gray), and $n$ counts jointly solved tasks (survivorship-shrunk for weaker pairs).
+Note the horizontal scales differ between panels (a) and (b) ($1.5\times$), and blue marks both significance in (a)--(b) and CC/Opus in (c).
+Panel (c) plots $\mathrm{TKBFast}_p$ against speedup threshold $p$ (dots at $p=1.1, 1.25$ precede $1.5$; curves converge near $p=5$).}
+\label{fig:optimization}
+\end{figure}
+
+\subsection{Host timing flips more grades than comparator choice}
+
+Table~\ref{tab:replay} replays all 780 attempts varying one scoring choice at a time.
+Switching from per-workload thresholds to a single task-wide threshold changes only two grades under device timing, and applying a symmetric spread threshold $\max(1.02, b_w, c_w)$ to both sides changes only two of 780 grades (CC/Fable \texttt{add\_rmsnorm} r1: R1$\to$R3; pi/DeepSeek \texttt{router\_topk\_softmax\_gptoss} r2: R1$\to$R2; neither exceeds 5\% slowdown).
+Dropping non-plain-JAX comparators (winning on 8 of 52 primary tasks; 12 tasks carry an eligible upstream or chunked-XLA comparator on disk, and 6 change grades) changes 19 grades (17 R1$\to$R3, 1 R1$\to$R2 and 1 R2$\to$R3, yielding $+18$ net R3s; plain JAX is the sole winner on 44 primary tasks totaling 353 R3s, of which 38 tasks remain after excluding six flagged plain-only tasks in Appendix~\ref{app:retest}).
+Replacing device timing with host timing flips \textbf{145 grades} (18.6\% of all 780 attempts, and \textbf{24.3\% of the 596 device-timed passing attempts}), dropping Codex/Astra from 143 to 110 wins and placing CC/Opus ahead of CC/Fable in point estimates (91 versus 87).
+Because net R3 wins fall by only 59 ($411-352$), 86 flips cancel or occur between R1 and R2: the full transition matrix from Recorded to Host is R1$\to$R2 (47), R1$\to$R3 (16), R2$\to$R1 (5), R2$\to$R3 (1), R3$\to$R1 (27) and R3$\to$R2 (49), with R0 failures unchanged (83 scored + 74 missing files = 157).
+Host timing also mixes dispatch and synchronization noise across invocation blocks under uncontrolled concurrent host load.
+Of 623 passing submissions, 596 used device time and 27 (from \texttt{moe\_experts\_deepseek\_ep\_shard} and \texttt{moe\_experts\_qwen3moe}) fell back to host time.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Host timing changes far more grades than comparator choice.}
+Counts are R3 wins per 156 attempts; Changes counts grade differences versus Recorded across 780 attempts (145/596 = 24.3\% of device-timed passes for Host). See text for the full R0--R3 transition counts.}
+\label{tab:replay}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Scoring rule & Codex/Astra & CC/Fable & CC/Opus & pi/Kimi & pi/DeepSeek & Changes \\
+\midrule
+Recorded (asymmetric $\tau_w,\gamma_w$) & 143 & 107 & 91 & 43 & 27 & 0 \\
+Symmetric $\max(1.02, b_w, c_w)$ & 143 & 108 & 91 & 43 & 27 & 2 \\
+One baseline threshold per task & 143 & 107 & 91 & 42 & 27 & 2 \\
+Plain JAX only (8 tasks affected) & 144 & 111 & 99 & 46 & 29 & 19 \\
+Host timing throughout & 110 & 87 & 91 & 38 & 26 & 145 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Takeaway.}
+In offline TPU kernel generation, pass rates and rounded fallback-diluted means hide divergent risk-outcome profiles, distinct failure regimes (confounded across harness, model and budget) and severe sensitivity to host timing.
+Next we test whether those hidden regressions actually persist when a library selects winners and re-measures them on fresh hardware.

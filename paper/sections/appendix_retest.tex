@@ -1,0 +1,469 @@
+\section{Independent measurements and paired analysis}
+\label{app:retest}
+
+\paragraph{Separation from selection.}
+The original scores informed both the policies and the choice of examples.
+Before the retest we stored every decision, a digest of each selected file, and an internal analysis plan (supplement, \texttt{review/plan.html}).
+This was an internal freeze without public registration.
+The plan compares mean and floor on the same 260 groups and reports the other four rules as sensitivity checks.
+We fixed the five Qwen3-4B projection cases in advance.
+We added the second layer run, other operators, stricter floors and rounding implementations after seeing results.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Which decisions did we fix before retesting?} The original scores informed both stages.}
+\label{tab:stages}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Design & Comparison & Scope \\
+\midrule
+Fixed before retest & Six rules for whole programs & 260 choices per rule \\
+Fixed before retest & Qwen3-4B projection in a layer & Five programs, first run \\
+Post hoc & Compiled shape dispatch & Ten disagreements, paired \\
+Post hoc & Layer repeats and extensions & Projection, SiLU, RMSNorm \\
+Post hoc & Stricter floors \& deadband & $0.99/1.00$ floors; Table~\ref{tab:deadband} \\
+Post hoc & Instrumentation \& rounding & Qwen3-30B-A3B ties; \texttt{rope\_llama3} \\
+Post hoc & Follow-up TPU suites (Exp~1--8) & Traces, HBM, Splash, \texttt{gate\_up}, Gemma, 28 wrap. \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Execution.}
+We used a second eight-chip TPU v7x reservation, with two hosts, four chips per host and one worker per chip.
+We kept the software versions in Appendix~\ref{app:repro}, including JAX 0.12.1, libtpu 0.0.53.1 and Tokamax 0.0.18.
+One new private seed determines four input sets per workload, shared by all implementations of the same task.
+Reference generation runs separately from timed calls.
+For plain JAX $B$, additional comparators $D_1,\ldots,D_k$ and submission $C$, each block uses this process order on one chip
+\[
+ B,\ D_1,\ldots,D_k,\ C,\ C,\ D_k,\ldots,D_1,\ B .
+\]
+A short call in the first process triggers a second complete block under the rule in Section~\ref{sec:design:score}.
+The first process of a self-comparison uses the comparator under test.
+These blocks measure two copies of that implementation alone (omitting cross-comparator $D_1,\ldots,D_k$ bracketing interference).
+The suite includes 52 plain and 14 additional self-comparisons.
+Every process has its own compilation and warm-up.
+The original runs timed additional comparators separately.
+Here we measure them alongside each submission and exclude any comparator that fails in any process of that comparison.
+We leave the comparison ungraded if plain JAX itself fails.
+A retest thus changes the reservation, the input draw, the comparator schedule and (for the two MoE expert tasks; Appendix~\ref{app:stress}) profiler granularity (30 to 1 call per trace) together.
+It measures persistence under those changes, without isolating their effects.
+
+\paragraph{Analysis.}
+Let $I_{ta}^p$ indicate that the selected implementation under policy $p$ for task $t$ and configuration $a$ has $s_w<1/1.05$ for any timed workload in the retest.
+A fallback keeps the fastest eligible baseline on each workload, so $I=0$ by definition.
+A numerical failure, missing score or invalid baseline leaves $I$ unknown.
+For each task, average $I^{\mathrm{mean}}-I^{\mathrm{floor}}$ over configurations with both outcomes measured or defined by fallback.
+Then average over tasks with a defined difference.
+We also report counts over all decisions.
+For bounds over all 260 decisions, assign unobserved indicators both extremes, retaining zero difference for identical choices.
+A secondary outcome counts a failed submission as adverse alongside a latency increase above 5\%.
+A further sensitivity check counts R0 and R1 as adverse.
+
+We sample 12 families with replacement 10,000 times, taking all the tasks in each draw and giving every included task equal weight per appearance.
+The 2.5th and 97.5th percentiles describe how the difference varies with the observed family mix.
+The tasks form a curated collection, families overlap in model provenance, and only six families contribute changed choices.
+The observed difference is four percentage points, with a descriptive 95\% interval of 1.9 to 6.3 points.
+Ten other decisions have no valid comparison because a reference output was fully masked in one mixture-of-experts stack and a baseline failed in a separate layer.
+The two rules choose identical files on those decisions, so the net difference over all 260 opportunities is ten events, or 3.85 percentage points.
+Counting the ten unknown outcomes at either extreme gives 10 to 20 events for mean and zero to ten for floor.
+The protocol estimates neither uncertainty in future agent attempts nor variation across new architectures.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{What happens to the selected programs on retest (with geometric means and raw losses)?}
+Each row covers 260 choices (250 evaluable; 10 N/A).
+Keep retains the baseline.
+R1--R3 partition the replaced evaluable selections.
+GM (250) assigns unit speedup to fallbacks; Active GM averages over Pick$-10$ replaced evaluable decisions.
+Max \% / Max $\mu$s / Sum $\mu$s report worst relative slowdown, largest positive workload loss ($\max_w(C_w-B_w)$) and sum of positive decision maxima.
+The single floor/fixed/R3/total-floor R1 is trial~642 (\texttt{rope\_partial\_qwen35}, $+2.12\%$, $+0.134\,\mu$s); the single $>10\,\mu$s raw loss under floor/fixed/R3 is trial~760 (\texttt{swiglu\_mlp\_bwd}, pi/DeepSeek r2, $+28.19\,\mu$s, $+1.32\%$, within tolerance).}
+\label{tab:retest}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+Original rule & Keep & N/A & R1 & R2 & R3 & $>5\%$ & GM (250) & Active GM & Max \% & Max $\mu$s & Sum $\mu$s \\
+\midrule
+Mean & 65 & 10 & 10 & 3 & 172 & 10 & 1.850 & 2.297 & 25.39 & 109.49 & 314.39 \\
+Mean with floor (0.95) & 72 & 10 & 1 & 3 & 174 & 0 & 1.837 & 2.350 & 2.12 & 28.19 & 32.81 \\
+\midrule
+Mean above 1.05 & 79 & 10 & 7 & 0 & 164 & 7 & 1.849 & 2.456 & 25.39 & 88.83 & 168.57 \\
+Fixed R3 (1.02) & 75 & 10 & 1 & 0 & 174 & 0 & 1.837 & 2.384 & 2.12 & 28.19 & 32.36 \\
+Measured R3 & 76 & 10 & 1 & 0 & 173 & 0 & 1.837 & 2.396 & 2.12 & 28.19 & 32.36 \\
+Total time with floor & 89 & 10 & 1 & 0 & 160 & 0 & 1.829 & 2.554 & 2.12 & 1.39 & 3.93 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Floor threshold sweep on Reservation~2 (including post hoc 0.99 and 1.00).}
+The 0.99 and 1.00 rows reuse Reservation~2 hardware/inputs with 14 extra trials supplied as process medians (non-independent of the main retest); at 1.00 one fallback replaces an invalid selection, leaving 251 evaluable (paired 250-decision GM is $1.805\times$).}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Floor & Pick & R1 & R2 & R3 & $>5\%$ slower & GM & Max \% \\
+\midrule
+0.850 / 0.875 & 192 & 6 & 3 & 173 & 6 & 1.844 & 11.89 \\
+0.900 & 191 & 5 & 3 & 173 & 5 & 1.842 & 10.73 \\
+0.925 & 190 & 3 & 3 & 174 & 3 & 1.841 & 8.33 \\
+0.950 / $1/1.05$ / 0.975 & 188 & 1 & 3 & 174 & 0 & 1.837 & 2.12 \\
+0.990 (post hoc) & 186 & 0 & 3 & 173 & 0 & 1.835 & 1.90 \\
+1.000 (post hoc; $n=251$) & 170 & 0 & 2 & 159 & 0 & 1.801 & 0.44 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{How concentrated is the cost?}
+For absolute losses, we first take $\max(0,\max_w(C_w-B_w))$ per decision, assigning zero to fallbacks.
+This quantity has median zero under both rules.
+It exceeds 0, 1, 5, 10 and 100\,$\mu$s in 40, 8, 5, 4 and 1 decisions for mean and 31, 2, 1, 1 and 0 for floor.
+These are raw differences, including those within the noise band, independent of the 5\% endpoint.
+
+In a post hoc check we resample whole families as above and exponentiate the mean paired difference in log speedup (floor minus mean).
+The ratio is 0.993 across 250 decisions (descriptive 95\% range 0.986--0.998).
+Conditional on the ten changed decisions, resampling their six families gives 0.839 (0.770--0.924).
+These six families account for all the observed protection and each loses aggregate speedup.
+For either the event difference or the log speedup difference, 128 of the $2^{12}$ family sign assignments give an absolute sum at least as large as observed.
+Only six signs affect either total.
+These are unadjusted symmetry checks. The policies are nested at selection, so their labels are not randomized and we make no confirmatory inference.
+
+\paragraph{Robustness checks.}
+The 30 comparisons that changed clocks come from just two expert tasks, so task mix and clock both change. Their median absolute relative speedup change is 10.4\%, and 21 exceed 5\%.
+Excluding the four tasks with missing CPU records gives ten versus zero large losses in 230 evaluable choices.
+Forty-six submissions triggered a second block, including five of the ten rejected mean choices.
+No selected program with a valid measurement had worst speedup in $[0.95,1/1.05)$ on either measurement.
+The ten differences remain on 205 evaluable decisions after restricting the study to 43 tasks (omitting the nine flagged tasks listed in Appendix~\ref{app:stress}).
+For reuse \texttt{review/restricted-tasks.json} additionally sets aside both tasks with invalid plain comparisons, listing the remaining 41 tasks and the exclusions by reason.
+This restriction uses observed outcomes. It does not certify unseen inputs.
+On the 38-task restriction to plain-JAX winners (obtained by dropping the six flagged plain-only tasks---\texttt{flash\_attention\_bwd}, \texttt{flash\_attention\_fwd}, \texttt{moe\_experts\_deepseek\_ep\_shard}, \texttt{moe\_experts\_qwen3moe}, \texttt{mxfp4\_linear\_gptoss} and \texttt{rope\_llama3}---from the 44 plain-only tasks in Section~\ref{sec:agents}; two of the 38 remain invalid, leaving 36 evaluable tasks $\times$ 5 = 180 decisions), eight remain among 180 evaluable decisions.
+We find no R0 with a passing plain comparator.
+All rules select the same ten files on the two tasks without valid plain comparisons (five each on \texttt{moe\_decoder\_stack\_decode} and \texttt{qwen3\_30b\_a3b\_layer\_decode}).
+The checker flags nine of these files, including five for which it has no valid reference output; the tenth file passed the numerical check. Coding these nine selections as adverse adds nine events to each policy and leaves the net difference at ten events.
+The worst-case bounds on individual event counts allow a hypothetical latency outcome even for a file that failed a numerical check. Such a file is ineligible for use.
+
+\paragraph{Reference coverage.}
+Over all input sets and workloads, the reference masked 12,696 of 265,376 entries per output for the sigmoid grouped router and 25,088 of 132,208 per output for the gpt-oss router.
+The decode router masked none.
+On the eight-layer mixture-of-experts stack at batch one, a routing tie in one of four input sets masked the entire 2,048-element hidden output.
+The evaluator refuses a comparison when no element remains.
+For the Qwen3-30B-A3B decode layer at batch 64, the plain implementation exceeded tolerance on 679 of 114,688 unmasked elements of one hidden output.
+A follow-up instrumented the plain layer to return the selected expert indices.
+The three original outputs were bitwise identical with and without instrumentation on all four input sets.
+Across the four sets, routing ties masked 44 of 256 rows. Among the 212 unmasked rows, all 679 discrepancies occurred on one token where the selected expert set differed from the reference.
+The eighth and ninth reference logits were exactly two bfloat16 steps apart, at the boundary of the strict tie rule.
+Holding the reference mask fixed and recomputing weights and outputs with the TPU's expert membership removed all 679 exceedances.
+This localizes the discrepancy without establishing which operation first changed the ordering.
+The supplied Kimi Delta Attention comparator exceeded tolerance on 45 of 16,384 elements of an initial-state gradient (vs.\ 37 of 16,384 on a different seed in Reservation~1; Appendix~\ref{app:repro}).
+Plain JAX remains eligible, and chunked XLA wins the baseline comparison in all four valid retests on that task.
+
+\paragraph{Do the ten slowdowns depend on one process?}
+In a post hoc check, all ten mean choices have the same worst relative workload on both reservations.
+Even comparing the fastest submission process median on that workload with the slowest process median of its winning baseline leaves all ten more than 6.29\% slower.
+The largest latency increase in a valid device self-comparison is 0.96\%.
+For each matched workload we also compute $100|s_w^{\mathrm{new}}/s_w^{\mathrm{old}}-1|$.
+Across all 482 matched comparisons (including the 30 host-to-device switches), the median is 0.168\% and the 95th percentile is 4.78\%.
+Among the 452 device-to-device comparisons, 378 use plain JAX as the fastest baseline and 74 use another comparator.
+Their median changes are 0.127\% and 0.263\%.
+Forty of the 482 speedups cross unity, but the same ten are below $1/1.05$ both times and no others cross that boundary.
+Replaying the same selections with host latencies and recomputing comparator winners gives 23 versus 16 slowdowns above 5\%.
+Seven of 63 valid self-comparisons also exceed 5\% on this clock.
+
+\paragraph{How stable are individual calls?}
+Each of 3,482 process and workload pairs supplies 30 device durations.
+Across these series the median relative median absolute deviation is 0.21\%.
+The within-series 95th percentile exceeds the median by 0.50\% at the median across series and by 4.45\% at the 95th percentile.
+The absolute percentage change in medians from the first 15 to the last 15 calls has median 0.075\% and maximum 4.51\%.
+We recomputed the fastest eligible baseline and speedup using each half separately and then using only the first or last 12 calls, balancing the four inputs.
+All four windows give ten versus zero events.
+The windows share processes and carry no independent replication weight.
+An additional repeat trigger when either arm's process spread exceeds 1.02 would flag eight of the 196 first blocks and four of the 63 valid self-comparisons.
+All twelve already received a second block under the short-call rule.
+Across all blocks the corresponding counts are 16 and seven.
+None of the ten rejected programs triggers this diagnostic, but one substitute does (trial 632, replacing rejected CC/Opus Qwen3.5 RoPE trial 630).
+Trial 632 has a maximum spread ratio of 1.03086 and earns R3 under the original rule.
+Withholding every pair with an unstable selection on either side leaves 235 evaluable decisions.
+Mean and floor then have nine and zero losses above 5\%, nine and one R1 grades and 159 and 160 R3 grades.
+Symmetric thresholds give the same grades on these pairs.
+The main tables retain the original rules.
+The separate amended controls illustrate why an evaluator should still repeat or withhold a decision when either arm is unstable (Appendix~\ref{app:stress}).
+
+\paragraph{Concurrent workers.}
+Parallel workers occasionally claimed a completed job again due to concurrent queue polling.
+The first completed directory stayed in place. We verified that the five redundant main comparisons and two redundant amended comparisons began after the corresponding original ended, used identical job specifications and reproduced its grade.
+We counted only the original copy of each comparison.
+
+\paragraph{Sensitivity of Reservation~1 leaderboard to task exclusions.}
+Table~\ref{tab:agents_sens} checks whether the Section~\ref{sec:agents} R3 and hidden-regression gaps depend on flagged, provisional, placeholder or non-plain-JAX tasks.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Reservation~1 sensitivity to task-suite exclusions.}
+Each cell reports Pass / R3 / Hidden-R1($G>1$) attempts across the subset (five configurations, 3 attempts/task).}
+\label{tab:agents_sens}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Subset & Tasks & Codex/Astra & CC/Fable & CC/Opus & pi/Kimi & pi/DeepSeek \\
+\midrule
+All primary & 52 & 153 / 143 / 2 & 149 / 107 / 2 & 147 / 91 / 24 & 101 / 43 / 5 & 73 / 27 / 6 \\
+Excl.\ 9 flagged & 43 & 126 / 116 / 2 & 122 / 82 / 2 & 120 / 72 / 18 & 80 / 28 / 3 & 63 / 21 / 4 \\
+Excl.\ 4 provisional & 48 & 141 / 131 / 2 & 137 / 96 / 2 & 135 / 83 / 22 & 94 / 38 / 5 & 73 / 27 / 6 \\
+Excl.\ 4 placeholder & 48 & 141 / 131 / 2 & 137 / 96 / 2 & 135 / 84 / 21 & 90 / 35 / 5 & 70 / 25 / 6 \\
+Excl.\ 8 non-plain & 44 & 129 / 120 / 1 & 126 / 91 / 1 & 126 / 80 / 20 & 88 / 35 / 5 & 71 / 27 / 4 \\
+Excl.\ 2 invalid plain & 50 & 149 / 139 / 2 & 146 / 104 / 2 & 143 / 87 / 24 & 98 / 41 / 5 & 71 / 25 / 6 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Which configurations and thresholds matter?}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Configuration mix determines the scope of the floor.}
+Each pair lists mean then floor.
+Each configuration has 52 opportunities and 50 evaluable decisions.
+Pick counts replacements among all 52 (including two invalid-baseline tasks).
+The last three columns use the 50 evaluable decisions including fallbacks (for CC/Fable vs.\ CC/Opus, implied mean replaced-only GMs over 45 vs.\ 42 decisions are $2.254\times$ vs.\ $2.389\times$).}
+\label{tab:agentpol}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Configuration & Pick & $>5\%$ slower & R3 & Geometric mean speedup\\
+\midrule
+Codex + GPT-6.3 Astra & 52 / 52 & 0 / 0 & 50 / 50 & 2.265 / 2.265 \\
+CC + Fable 5.2 & 47 / 47 & 1 / 0 & 41 / 42 & 2.078 / 2.072 \\
+CC + Opus 5.5 & 44 / 40 & 5 / 0 & 37 / 38 & 2.078 / 2.048 \\
+pi + Kimi K3.1 & 30 / 28 & 3 / 0 & 25 / 25 & 1.564 / 1.547 \\
+pi + DeepSeek V4.1 Flash & 22 / 21 & 1 / 0 & 19 / 19 & 1.417 / 1.408 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Families and 150-test Holm inventory.}
+Mean-only slowdowns above 5\% occur in attention (2 of 50 evaluable decisions), gathers (2/10), gating (1/20), layers (1/30), normalization (2/30) and rotary embeddings (2/20).
+None occur in the remaining six families.
+Each affected family contributes a single affected task.
+As Table~\ref{tab:agentpol} shows, an evaluation confined to Codex/Astra would find no changed decisions.
+Table~\ref{tab:families} lists the complete 12-family partition of all 52 primary tasks.
+The 150 exploratory Holm-adjusted tests in Section~\ref{sec:agents} (\texttt{unified.json}) combine four families: 50 paired endpoint tests (10 configuration pairs $\times$ 5 endpoints: correct, R3, any gain, every, selective), 50 robustness tests (10 pairs $\times$ \{clustered, unconditional, retained, plain, multi\}), 20 clustered sub-checks (10 pairs $\times$ 2) and 30 additional tests (10 pairs $\times$ \{unconditional, retained, retained-plain\}).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Complete 12-family partition of the 52 primary tasks.}
+Eval.\ counts evaluable Reservation~2 decisions (excluding \texttt{moe\_decoder\_stack\_decode} and \texttt{qwen3\_30b\_a3b\_layer\_decode}); $>5\%$ counts mean-minus-floor disagreements.}
+\label{tab:families}
+\tiny
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrr>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}
+\toprule
+Family & Tasks & Eval. & $>5\%$ & Tasks in family \\
+\midrule
+attention & 10 & 50 & 2 & \texttt{attention\_prefill\_gqa}, \texttt{attention\_prefill\_sliding\_gemma3}, \texttt{attention\_sinks\_sliding\_gptoss}, \texttt{flash\_attention\_bwd}, \texttt{flash\_attention\_fwd}, \texttt{lightning\_indexer\_fwd}, \texttt{mla\_decode\_absorbed}, \texttt{qkv\_proj\_qknorm\_rope}, \texttt{ragged\_paged\_attention}, \texttt{sparse\_mla\_fwd} \\
+experts & 3 & 15 & 0 & \texttt{moe\_experts\_deepseek\_ep\_shard}, \texttt{moe\_experts\_qwen3moe}, \texttt{moe\_layer\_gptoss} \\
+gather & 2 & 10 & 2 & \texttt{ragged\_gather\_reduce}, \texttt{scaled\_embedding\_gemma3} \\
+gating & 4 & 20 & 1 & \texttt{clamped\_swiglu\_gptoss}, \texttt{gelu\_tanh\_and\_mul}, \texttt{silu\_and\_mul}, \texttt{swiglu\_mlp\_bwd} \\
+layer & 7 & 30 & 1 & \texttt{deepseek\_v3\_dense\_layer\_decode}, \texttt{gemma3\_27b\_layer\_prefill\_sliding}, \texttt{gpt\_oss\_20b\_layer\_decode}, \texttt{llama31\_8b\_layer\_decode}, \texttt{llama31\_8b\_layer\_prefill}, \texttt{qwen35\_27b\_gdn\_layer\_decode}, \texttt{qwen3\_30b\_a3b\_layer\_decode} \\
+matrix product & 3 & 15 & 0 & \texttt{grouped\_matmul\_fwd}, \texttt{linear\_bf16}, \texttt{mxfp4\_linear\_gptoss} \\
+normalization & 6 & 30 & 2 & \texttt{add\_rmsnorm}, \texttt{gemma3\_sandwich\_norm}, \texttt{rmsnorm\_eps1e-5}, \texttt{rmsnorm\_fwd\_bwd}, \texttt{rmsnorm\_one\_plus\_w\_gemma3}, \texttt{rmsnorm\_one\_plus\_w\_qwen35} \\
+output head & 3 & 15 & 0 & \texttt{linear\_softmax\_cross\_entropy\_fwd\_bwd}, \texttt{lm\_head\_argmax}, \texttt{token\_logprob\_fwd\_bwd} \\
+recurrent & 4 & 20 & 0 & \texttt{causal\_conv1d\_silu\_prefill}, \texttt{gdn\_decode\_conv\_state}, \texttt{gdn\_prefill}, \texttt{kda\_fwd\_bwd} \\
+rotary & 4 & 20 & 2 & \texttt{rope\_llama3}, \texttt{rope\_partial\_qwen35}, \texttt{rope\_yarn\_gptoss}, \texttt{rope\_yarn\_interleaved\_deepseek} \\
+routing & 3 & 15 & 0 & \texttt{moe\_router\_topk\_decode}, \texttt{router\_sigmoid\_grouped\_topk}, \texttt{router\_topk\_softmax\_gptoss} \\
+stack & 3 & 10 & 0 & \texttt{dense\_decoder\_stack\_verify}, \texttt{hybrid\_gdn\_stack\_decode}, \texttt{moe\_decoder\_stack\_decode} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Does dispatch explain the difference?}
+We traced the source paths for each timed TPU shape in 19 programs (\texttt{review/dispatch.json}).
+Six of the ten rejected files call Pallas at every shape, two use JAX alone and two switch between them.
+All three substitutes call Pallas throughout.
+Among the six corresponding Codex/Astra choices, two always call Pallas, one uses JAX alone and three switch.
+Switching is no safeguard. For Qwen3.5 rotary embeddings, pi/Kimi's rejected path uses JAX on decode and adds 7.19\%. The substitute uses Pallas on both phases and adds 2.12\% on decode.
+These classifications describe source branches. They do not identify the cause of any speedup.
+
+\paragraph{Missing files.}
+Removing the 35 groups with any missing submission leaves 225 groups, 217 evaluable.
+Mean and floor still give ten versus zero losses above 5\%.
+Dropping pi/DeepSeek entirely leaves nine versus zero in 200 evaluable decisions.
+Using the maximum of the two spreads and 1.02 as the slowdown threshold leaves every evaluable mean and floor grade unchanged on retest, including both restricted subsets.
+The ten ungradable decisions in the full set stay unresolved.
+These results concern generation without TPU execution feedback. An agent with iterative device access could make different choices.
+
+\paragraph{Post hoc thresholds.}
+Holding the choices fixed, increasing the latency cutoff from 5\% to 10\%, 15\%, 20\% and 25\% leaves six, four, two and one events for mean and none for floor.
+If a loss must exceed 5\% and cost at least $1\,\mu$s on the same workload, six remain. At $5\,\mu$s four remain.
+A rule that takes the 188 largest original geometric means among the 195 mean choices matches the floor's adoption count.
+It retains eight large slowdowns and earns 170 R3 wins versus 174 with the floor.
+This check uses a global quota, which requires seeing all groups together.
+
+\paragraph{Changing the selection rule.}
+Reselecting from the original pool at floors of 0.85, 0.90 and 0.925 leaves six, five and three large slowdowns on retest.
+Both $1/1.05$ and 0.975 produce exactly the same choices as 0.95.
+To examine stricter floors we selected 14 additional programs on the original data after seeing the retest.
+We evaluated them on the same hardware and inputs under the same protocol and kept them separate from the main results.
+At 0.99 and 1.00 the rules select 186 and 170 replacements respectively. Neither incurs an observed R1.
+On the 250 decisions evaluable under both mean and the stricter policy, the rules earn 173 and 159 R3 wins with geometric mean speedups of $1.835\times$ and $1.805\times$.
+At 1.00 a fallback replaces one previously ungradable selection. We exclude that decision from this paired comparison.
+
+\paragraph{Dispatch by shape.}
+For a historical mean winner $i$, set the replay speedup on workload $w$ to its fresh $s_{iw}$ when its original $s_{iw}>1$, and to one otherwise.
+Use the measured thresholds on retained branches. Baseline branches have neither a gain nor a loss.
+We require a valid retest for each retained branch.
+Of the 39 mixed decisions across 260 groups, 38 are evaluable.
+We substituted the task axes into all declared input dimensions. In each mixed decision, different branch choices have distinct dimension signatures.
+This signature check alone cannot verify joint correctness or compiler behavior.
+On the four changed prefill--decode decisions below, the normalized cost for mean, floor and dispatch is 0.623, 0.935 and 0.588 at $d=16$ and 1.111, 0.976 and 0.975 at $d=1{,}024$.
+
+Choosing separately among all three submissions and the baseline per workload would require 95 files outside the frozen retest.
+Only 167 decisions have complete coverage in that retest, a selected subset.
+There, choosing across submissions gives $1.895\times$ versus $1.892\times$ for the mean winner with baseline dispatch.
+One Qwen expert decision in the full set even selects different paths for uniform and skewed routing loads with identical input dimensions.
+We therefore treat the unrestricted calculation as a workload lookup with partial coverage.
+
+\paragraph{Compiling the ten disagreements.}
+On a third eight-chip TPU v7x reservation we tested all ten programs rejected by the floor.
+We chose this experiment after seeing both retest and replay results.
+Each wrapper compares the tuple of input shapes with the historical list at JAX trace time.
+It calls the unmodified submission if its original speedup exceeded one on the matching shape, and otherwise calls the historical comparator.
+The comparator is the supplied upstream implementation on both gathers and plain JAX on the other eight.
+This choice is constant across the timed workloads of each file and still wins the new baseline comparisons.
+Of 25 timed program--workload pairs, 15 take the submitted path and ten use the comparator.
+The wrappers use the comparator on all 13 untimed program--workload pairs.
+The paired original submissions pass those checks on the same four input sets per workload.
+These tests add no coverage of the submitted branches inside the wrappers.
+For the 28 other evaluable mixed decisions, the input dimensions in the task files separate the chosen paths without conflict.
+Arithmetic replay uses the baseline for 29 of their 76 timed cases (aggregate geometric mean $1.2658\times$ vs.\ $1.2652\times$ all-submitted). Both replay and whole submissions give 26 R3 and two R2 grades.
+Replay raises geometric mean speedup for 13 of these decisions and lowers it for 15, always by less than 1\% relative to the whole submission.
+Of the 47 paths selected for their earlier speedup, five fall below parity on retest (10.6\%).
+Of the 29 left to the baseline, 16 submissions now beat it (55.2\%; Fisher exact $p=4.35\times10^{-5}$).
+None of the 25 timed cases in the ten compiled decisions switches sides between selection and retest (vs.\ 21/76 here; Fisher exact $p=1.46\times10^{-3}$).
+Table~\ref{tab:deadband} evaluates deadband thresholds $s_{iw}>d$ on these 28 remaining mixed decisions: $d=1.01$ removes all false-gain selections (picked paths falling below parity on retest drop from 5/47 to 0/32) while lowering the 28-decision GM by only $0.00011$, whereas raising $d$ shifts more borderline cases to baseline and raises total parity crossings.
+Small changes near parity therefore matter for path choice even when they leave the grade intact.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Deadband sensitivity on the 28 remaining mixed decisions (76 timed workloads).}
+Dispatches the submission when historical $s_{iw}>d$ (else baseline). All-submitted GM is $1.26518\times$.
+The $d=1.01$ row is post hoc.}
+\label{tab:deadband}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Deadband $d$ & Picked / 76 & Picked, retest $<1$ & Base / 76 & Base, retest $>1$ & GM (28) \\
+\midrule
+$1.00$ (zero deadband) & 47 & 5 & 29 & 16 & 1.26579 \\
+$1.01$ & 32 & 0 & 44 & 26 & 1.26568 \\
+$1.02$ (or $\gamma_w$) & 31 & 0 & 45 & 27 & 1.26525 \\
+$1.05$ & 29 & 0 & 47 & 29 & 1.26444 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+We run both the original and the wrapper under the same compiler versions and bracketed protocol with four new input sets per workload.
+Within each pair both arms run consecutively on the same chip. We run the original first for five pairs and the wrapper first for five.
+Five pairs trigger a second timing block in both arms.
+All 20 scores use device time. All seven baseline self-comparisons tie.
+For every file, $|{\mathrm{Combined}}/{\mathrm{Replay}}-1|$ is at most 0.344\% (ID~536: $|1.427711/1.432637-1|=0.3438\%$; $0.345\%$ reversed; 3-dp table entries give $0.349\%$/$0.350\%$; Table~\ref{tab:routes}).
+Static dispatch incurs no per-token routing decision here. The experiment does not test dynamic routing or predict speedups after fusion into a different graph.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{What changes when the ten disputed combinations are compiled?}
+Columns group Reservation~2 (Floor, Replay, Loss in $\mu$s) then Reservation~3 (Original, Combined, Loss in $\mu$s, Orig.\ \%, Comb.\ \%).
+Floor is 1 for a fallback and otherwise reports the substitute's speedup.
+Loss is the original's extra time on its worst relative workload (e.g., SiLU: $+10.73\%$ / $0.375\,\mu$s on Res~2 vs.\ $+10.04\%$ / $0.353\,\mu$s on Res~3).
+The last two columns give maximum relative latency increases (\%) on Res~3; negative values indicate lower measured times. IDs index submissions. (ID~643 has an unrounded $+0.2527\%$ Combined-vs.-Replay residual.)}
+\label{tab:routes}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrrr@{}}
+\toprule
+&&&\multicolumn{3}{c}{Res~2}&\multicolumn{5}{c}{Res~3}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-11}
+Task & Config. & ID & Floor & Replay & Loss ($\mu$s) & Orig. & Comb. & Loss ($\mu$s) & Orig. (\%) & Comb. (\%)\\
+\midrule
+Llama layer & CC/Opus & 347 & 1.000 & 1.046 & 109.485 & 1.012 & 1.046 & 112.032 & $+6.79$ & $-0.04$ \\
+QKV & CC/Opus & 481 & 1.000 & 1.517 & 4.328 & 1.383 & 1.520 & 4.178 & $+20.67$ & $-0.16$ \\
+QKV & pi/Kimi & 492 & 1.000 & 1.231 & 3.882 & 1.126 & 1.230 & 3.924 & $+19.52$ & $+0.01$ \\
+Gather & CC/Fable & 528 & 1.116 & 1.409 & 88.827 & 1.304 & 1.410 & 89.080 & $+25.50$ & $-0.05$ \\
+Gather & pi/DeepSeek & 536 & 1.000 & 1.433 & 66.216 & 1.352 & 1.428 & 65.910 & $+18.87$ & $+0.78$ \\
+RMSNorm & CC/Opus & 585 & 1.000 & 1.232 & 0.413 & 1.187 & 1.231 & 0.410 & $+11.86$ & $+0.15$ \\
+RMSNorm & pi/Kimi & 597 & 1.000 & 1.026 & 7.135 & 1.002 & 1.029 & 7.122 & $+8.30$ & $+0.05$ \\
+Rotary & CC/Opus & 630 & 1.201 & 1.596 & 0.599 & 1.530 & 1.594 & 0.569 & $+8.97$ & $+0.54$ \\
+Rotary & pi/Kimi & 643 & 1.023 & 1.635 & 0.458 & 1.581 & 1.639 & 0.440 & $+6.89$ & $-0.50$ \\
+SiLU & CC/Opus & 722 & 1.000 & 1.038 & 0.375 & 1.006 & 1.038 & 0.353 & $+10.04$ & $-0.25$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Compiling the 28 remaining mixed decisions (Exp~8).}
+In a separate follow-up TPU v7x session we compiled and timed static exact-shape dispatch wrappers for all 28 remaining mixed decisions (Table~\ref{tab:dispatch28}; \texttt{jax}, \texttt{libtpu}, \texttt{Tokamax}, \texttt{chip}, \texttt{clock} and \texttt{scores/seed} are not logged inside the saved \texttt{exp8\_28/} or \texttt{exp8\_28\_rep/} JSONs).
+Unlike the ten ABBA-bracketed Reservation~3 wrappers above, each task ran single-process sequentially (up to 7 jobs per process slice) over its timed workloads (4 input sets from the retest seed, 30 device-timed repetitions per arm, no $<10\,\mu$s repeat trigger even on the 13/28 jobs with sub-$10\,\mu$s workloads), timing plain JAX (plus the shipped comparator on IDs~452, 457 and~544) followed by original and wrapper in alternating order by ID parity (16 original-first: 10/16 \texttt{wrap<replay}; 12 wrapper-first: 3/12 \texttt{wrap<replay}, 9/12 \texttt{wrap>replay}; excluding IDs~457/606, two-sided exact Mann--Whitney $U$ on relative GM $p=0.024$).
+All 39 Exp-8 untimed correctness workloads were skipped (bringing total skipped/comparator-forced untimed branches across the 38 wrappers to $39+13=52$), including four shape collisions (such as \texttt{qwen3\_4b\_real\_gate\_up\_layer18} on IDs~724/726 routing to the submission).
+All 28 compile and produce zero errors and zero $>5\%$ slowdowns, with 27/28 exceeding $1\times$ (\texttt{silu\_and\_mul} ID~724 is $0.99916\times$; \texttt{rope\_yarn\_gptoss} ID~648 stays inside the 2\% band at $1.01958\times$ max).
+Aggregate geometric means are $1.26614\times$ (original), $1.26633\times$ (arithmetic replay) and $1.26514\times$ (compiled wrapper).
+Across the 28 decisions, $|{\mathrm{Combined}}/{\mathrm{Replay}}-1|$ has median $0.046\%$ and maximum $1.480\%$ (two exceed $0.35\%$, both above $0.5\%$); the worst wrapped workload change has median $+0.031\%$ and maximum $+3.912\%$ (two exceed $1\%$, one exceeds $2\%$).
+We repeated both outliers $>0.35\%$ with the same ordering: \texttt{moe\_router\_topk\_decode} ID~457 (\texttt{wrap\_first}; \texttt{kimi896\_decode\_t1} fallback) dropped from $1.480\%$ / $+3.912\%$ to $0.001\%$ / $+0.234\%$ (orig.\ $1.16231$, replay $1.16553$, wrap $1.16552$), whereas \texttt{rmsnorm\_one\_plus\_w\_qwen35} ID~606 (\texttt{orig\_first}) persisted at $0.625\%$ / $+0.800\%$ (orig.\ $1.19274$, replay $1.19638$, wrap $1.18890$, vs.\ $0.785\%$ / $+1.156\%$ initially, with its $82.3\,\mu$s \texttt{prefill\_8192} speedup falling by $0.425\%$/$0.456\%$).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Compiled static exact-shape wrappers for all 28 remaining mixed decisions (Exp~8, single-process device time).}
+FB denotes the historical fallback (\texttt{base.}: plain JAX; \texttt{ship.}: shipped comparator).
+$|C/R{-}1|$ gives absolute percentage gap between compiled wrapper and arithmetic replay geometric means; Worst gives the wrapper's largest relative latency increase across timed workloads (negative is faster; 5-dp logged speedups shift ID~590 to $+0.19\%$ and ID~711 to $-0.13\%$).
+Repeats (same order): ID~457 gives $0.001\%$ / $+0.234\%$; ID~606 gives $0.625\%$ / $+0.800\%$.
+($\dagger$) IDs~618 and~624 pass the unamended contract here but fail the amended 37-token \texttt{rope\_llama3} check in Appendix~\ref{app:stress} (Exp~7).}
+\label{tab:dispatch28}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlllcrrrr@{}}
+\toprule
+ID & Task & Config. & FB & Orig. & Replay & Comb. & $|C/R{-}1|$\% & Worst \% \\
+\midrule
+128 & \texttt{flash\_attention\_bwd} & Codex/Astra r3 & base. & 1.4589 & 1.4587 & 1.4589 & 0.015 & $-0.04$ \\
+130 & \texttt{flash\_attention\_bwd} & pi/DeepSeek r2 & base. & 1.2820 & 1.2828 & 1.2820 & 0.055 & $+0.12$ \\
+134 & \texttt{flash\_attention\_bwd} & pi/Kimi r3 & base. & 1.2652 & 1.2654 & 1.2655 & 0.006 & $+0.03$ \\
+148 & \texttt{flash\_attention\_fwd} & pi/Kimi r2 & base. & 2.2021 & 2.2024 & 2.2042 & 0.079 & $+0.08$ \\
+213 & \texttt{gemma3\_sandwich\_norm} & CC/Fable r1 & base. & 1.2270 & 1.2116 & 1.2119 & 0.023 & $-0.15$ \\
+307 & \texttt{linear\_bf16} & Codex/Astra r2 & base. & 1.0071 & 1.0072 & 1.0080 & 0.080 & $+0.03$ \\
+313 & \texttt{linear\_bf16} & pi/Kimi r2 & base. & 1.0061 & 1.0060 & 1.0053 & 0.073 & $+0.03$ \\
+335 & \texttt{llama31\_8b\_layer\_decode} & CC/Fable r3 & base. & 1.6162 & 1.6161 & 1.6163 & 0.012 & $-0.02$ \\
+361 & \texttt{lm\_head\_argmax} & CC/Opus r2 & base. & 1.0675 & 1.0681 & 1.0682 & 0.015 & $+0.03$ \\
+367 & \texttt{lm\_head\_argmax} & Codex/Astra r2 & base. & 1.0511 & 1.0509 & 1.0512 & 0.032 & $-0.02$ \\
+439 & \texttt{moe\_layer\_gptoss} & CC/Fable r2 & base. & 2.1114 & 2.1099 & 2.1104 & 0.023 & $-0.11$ \\
+443 & \texttt{moe\_layer\_gptoss} & Codex/Astra r3 & base. & 1.7191 & 1.7187 & 1.7193 & 0.035 & $-0.04$ \\
+452 & \texttt{moe\_router\_topk\_decode} & CC/Opus r3 & ship. & 1.2905 & 1.2938 & 1.2921 & 0.131 & $+0.44$ \\
+457 & \texttt{moe\_router\_topk\_decode} & Codex/Astra r2 & ship. & 1.1607 & 1.1666 & 1.1493 & 1.480 & $+3.91$ \\
+502 & \texttt{qwen35\_27b\_gdn\_layer\_decode} & Codex/Astra r2 & base. & 1.2537 & 1.2531 & 1.2522 & 0.073 & $-0.04$ \\
+508 & \texttt{qwen35\_27b\_gdn\_layer\_decode} & pi/Kimi r2 & base. & 1.0622 & 1.0626 & 1.0625 & 0.006 & $-0.01$ \\
+544 & \texttt{ragged\_paged\_attention} & CC/Fable r2 & ship. & 1.4489 & 1.4511 & 1.4506 & 0.037 & $+0.09$ \\
+590 & \texttt{rmsnorm\_one\_plus\_w\_gemma3} & CC/Fable r3 & base. & 1.0840 & 1.0838 & 1.0840 & 0.019 & $+0.19$ \\
+605 & \texttt{rmsnorm\_one\_plus\_w\_qwen35} & CC/Fable r3 & base. & 1.1593 & 1.1546 & 1.1542 & 0.034 & $-0.09$ \\
+606 & \texttt{rmsnorm\_one\_plus\_w\_qwen35} & Codex/Astra r1 & base. & 1.1959 & 1.1944 & 1.1850 & 0.785 & $+1.16$ \\
+618\textsuperscript{$\dagger$} & \texttt{rope\_llama3} & CC/Fable r1 & base. & 1.6163 & 1.6221 & 1.6175 & 0.283 & $+0.31$ \\
+624\textsuperscript{$\dagger$} & \texttt{rope\_llama3} & pi/DeepSeek r1 & base. & 1.3230 & 1.3284 & 1.3262 & 0.166 & $+0.34$ \\
+633 & \texttt{rope\_partial\_qwen35} & CC/Fable r1 & base. & 1.4580 & 1.4560 & 1.4564 & 0.030 & $-0.05$ \\
+648 & \texttt{rope\_yarn\_gptoss} & CC/Fable r1 & base. & 1.0094 & 1.0089 & 1.0104 & 0.152 & $-0.13$ \\
+711 & \texttt{scaled\_embedding\_gemma3} & Codex/Astra r1 & base. & 1.1542 & 1.1539 & 1.1555 & 0.141 & $-0.13$ \\
+724 & \texttt{silu\_and\_mul} & CC/Fable r2 & base. & 0.9997 & 1.0003 & 0.9992 & 0.110 & $+0.32$ \\
+726 & \texttt{silu\_and\_mul} & Codex/Astra r1 & base. & 1.0953 & 1.0957 & 1.0951 & 0.057 & $+0.08$ \\
+760 & \texttt{swiglu\_mlp\_bwd} & pi/DeepSeek r2 & base. & 1.0053 & 1.0119 & 1.0121 & 0.016 & $-0.03$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Call counts.}
+For each task with one prefill and one decode workload, write
+$L(d)=(C_{\mathrm{prefill}}+dC_{\mathrm{decode}})/(B_{\mathrm{prefill}}+dB_{\mathrm{decode}})$.
+The denominator uses the baselines measured in the same block. Set $L(d)=1$ for a fallback.
+We take the geometric mean of $L_{\mathrm{floor}}(d)/L_{\mathrm{mean}}(d)$ over all 75 decisions.
+At $d=1,16,64,128,256,512,1024$ the ratios are
+$1.037,1.022,1.007,1.001,0.997,0.994,0.993$.
+Resampling the seven represented families gives descriptive 95\% ranges of 1.000--1.051 at 16 and 0.981--1.000 at 1,024.
+Only four choices differ, in two families. Over these four alone the ratios are 1.502 at 16 calls and 0.879 at 1,024.
+On the Qwen3-4B projection the cost curves cross near 122 calls for CC/Opus and 82 for pi/Kimi.
+For Qwen3.5 rotary embeddings they cross near 103 and 585, respectively.
+This calculation adds isolated call times, ignoring the dependence of decode latency on context length and load.

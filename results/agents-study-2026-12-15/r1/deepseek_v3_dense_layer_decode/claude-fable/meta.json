@@ -1,0 +1,11 @@
+{
+ "task": "deepseek_v3_dense_layer_decode",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797377897.3355956,
+ "exit_code": 0,
+ "end": 1797378523.7260683,
+ "minutes": 10.4
+}

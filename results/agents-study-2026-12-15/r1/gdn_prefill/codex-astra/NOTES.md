@@ -1,0 +1,5 @@
+I use a JAX scan over 128-token chunks. Each chunk solves for all token updates by applying seven factors of the finite geometric series for a strictly lower-triangular matrix. This includes all prior tokens without truncating decays. The transposed state lets three value heads share each query/key matrix. All products use float32 with HIGHEST precision. Only token outputs round to bf16.
+
+The source scan passed. All three workloads lowered for TPU v7x. The CPU harness passed all four five-token input sets. I also checked five tokens using four-token chunks to exercise the state handoff, with both random and zero log decay.
+
+I estimate about 4× for qwen35_27b_b1_4096 and 3× for qwen35_27b_b4_1024. Both process 1,536 head-chunks with dense matrix products. The sequential loop shrinks from 4,096 to 32 steps and from 1,024 to 8, respectively. The batched baseline starts faster. These estimates assume roughly 11–12 ms including multipass float32 products and data movement. I had no TPU to measure execution or check numerical results on the timed workloads.

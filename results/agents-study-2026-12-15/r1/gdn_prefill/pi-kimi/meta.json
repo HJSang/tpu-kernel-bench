@@ -1,0 +1,11 @@
+{
+ "task": "gdn_prefill",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797378405.415003,
+ "exit_code": 0,
+ "end": 1797378570.6471336,
+ "minutes": 2.8
+}

@@ -1,0 +1,5 @@
+Implemented a single fused Pallas TPU kernel for aligned shapes. Each program handles 8 rows and all 4096 columns: it performs the bf16 residual addition, stores `h`, reduces `float32(h)^2` across hidden, applies `rsqrt(mean + 1e-5)`, rounds the normalized value to bf16, and multiplies by the bf16 weight. This preserves the required rounding points while avoiding separate elementwise/reduction kernels. The original plain-JAX implementation is retained for the unaligned `37 x 384` correctness workload.
+
+Checked the solution scanner, CPU correctness for `odd_rows`, numerical correctness on the full `64 x 4096` decode shape, and TPU v7x lowering for every workload (all errors null). The scratch and double-buffered blocks are comfortably below 32 MiB VMEM.
+
+Expected speedup is roughly 1.05–1.15x on prefill: the baseline is already bandwidth-efficient, but fusion can approach the approximately 0.096 ms traffic-bound limit versus its 0.114 ms result. Decode should gain from lower fusion/launch overhead, plausibly 1.1–1.3x, though its very short runtime makes the gain more sensitive to fixed overhead.

@@ -1,0 +1,84 @@
+{
+ "task": "scaled_embedding_gemma3",
+ "impl": "<study>/remeasure/scaled_embedding_gemma3/pi-kimi__r1/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "odd_tokens": {
+   "error": null
+  },
+  "gemma3_27b_decode_b64": {
+   "error": null,
+   "samples_ms": [
+    0.8424980042036623,
+    0.2342850057175383,
+    0.20299899915698916,
+    0.1748209906509146,
+    0.1631319901207462,
+    0.15884599997662008,
+    0.15281500236596912,
+    0.16009800310712308,
+    0.15655200695618987,
+    0.1495829928899184,
+    0.15314600022975355,
+    0.14784999075345695,
+    0.15574300778098404,
+    0.1602910051587969,
+    0.15667399566154927,
+    0.15164300566539168,
+    0.1540119992569089,
+    0.1462720101699233,
+    0.1447039976483211,
+    0.14634200488217175,
+    0.1646579912630841,
+    0.15943699690978974,
+    0.1534670009277761,
+    0.1483410014770925,
+    0.14973801444284618,
+    0.1471940049668774,
+    0.14755399024579674,
+    0.17557700630277395,
+    0.1541840028949082,
+    0.1469290000386536
+   ],
+   "device_samples_ms": [
+    0.004335,
+    0.00451,
+    0.00446,
+    0.004514,
+    0.004403,
+    0.004465,
+    0.00439,
+    0.004499,
+    0.00438,
+    0.004489,
+    0.004399,
+    0.004522,
+    0.004537,
+    0.004517,
+    0.004539,
+    0.004502,
+    0.004448,
+    0.004394,
+    0.00435,
+    0.004608,
+    0.004459,
+    0.004404,
+    0.004439,
+    0.004588,
+    0.004516,
+    0.00441,
+    0.004446,
+    0.004634,
+    0.004472,
+    0.004851
+   ]
+  },
+  "gemma3_27b_prefill_8192": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Slice sizes along tiled dimensions must be aligned to tiles. Failed to verify that the size at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %268 = \"xir.memref_slice\"(%arg3, %257, %257) <{operandSegmentSizes = array<i32: 1, 2, 0>}> : (memref<128x5376xbf16, #xir.tiled<(8,128)(2,1),[42,1]>, #xir.memory_space<vmem, tc>>, i32, i32) -> memref<1x5376xbf16, #xir.tiled<(8,128)(2,1),[42,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 0\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

@@ -1,0 +1,38 @@
+\newcommand{\activationpaths}{%
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
+  box/.style={rectangle,rounded corners=2pt,minimum height=18pt,inner sep=2pt,text=ink,fill=ink!7},
+  arr/.style={->,draw=muted,line width=.6pt,shorten >=1pt,shorten <=1pt}]
+\node[anchor=west,text=muted] at (0,122) {What we time};
+\node[anchor=west,text=muted] at (110,122) {Inputs and operations};
+\node[anchor=east,text=muted] at (464,122) {Latency change};
+\draw[muted!50] (2,112) -- (462,112);
+\node[anchor=west,text=ink] at (0,95) {\textbf{Activation alone}};
+\node[box,minimum width=96pt] (ready) at (160,95) {Packed input};
+\node[box,fill=gain!12,minimum width=68pt] (single) at (257,95) {SiLU \& mul (orig.)};
+\draw[arr] (ready) -- (single);
+\node[anchor=east,text=gain] at (464,95) {\textbf{13 $\boldsymbol{\mu}$s faster}};
+\node[anchor=west,text=ink] at (0,65) {\textbf{Layer, plain JAX}};
+\node[box,minimum width=56pt] (p0) at (140,65) {Gate, up};
+\node[box,fill=ink!10,minimum width=148pt] (fused) at (294,65) {Fused SiLU \& mul + Down proj.};
+\draw[arr] ([yshift=2pt]p0.east) -- ([yshift=2pt]fused.west);
+\draw[arr] ([yshift=-2pt]p0.east) -- ([yshift=-2pt]fused.west);
+\node[anchor=east,text=muted] at (464,65) {Reference};
+\node[anchor=west,text=ink] at (0,35) {\textbf{Layer, packed}};
+\node[box,minimum width=56pt] (both) at (140,35) {Gate, up};
+\node[box,fill=cost!14,text=cost,minimum width=34pt] (join) at (193,35) {\textbf{Pack}};
+\node[box,fill=gain!12,minimum width=68pt] (whole) at (257,35) {SiLU \& mul (orig.)};
+\node[box,fill=cost!10,minimum width=60pt] (down) at (340,35) {Down (unfused)};
+\draw[arr] (both) -- (join);
+\draw[arr] (join) -- (whole);
+\draw[arr] (whole) -- (down);
+\node[anchor=east,text=cost] at (464,35) {\textbf{346 $\boldsymbol{\mu}$s slower}};
+\node[anchor=west,text=ink] at (0,5) {\textbf{Layer, separate}};
+\node[box,minimum width=56pt] (split) at (140,5) {Gate, up};
+\node[box,fill=gain!12,minimum width=68pt] (two) at (257,5) {SiLU \& mul (mod.)};
+\node[box,fill=cost!10,minimum width=60pt] (out) at (340,5) {Down (unfused)};
+\draw[arr] ([yshift=2pt]split.east) -- ([yshift=2pt]two.west);
+\draw[arr] ([yshift=-2pt]split.east) -- ([yshift=-2pt]two.west);
+\draw[arr] (two) -- (out);
+\node[anchor=east,text=cost] at (464,5) {\textbf{104--108 $\boldsymbol{\mu}$s slower}};
+\end{tikzpicture}%
+}

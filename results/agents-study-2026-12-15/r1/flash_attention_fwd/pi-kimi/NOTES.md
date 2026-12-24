@@ -1,0 +1,5 @@
+Implemented a causal Pallas TPU flash-attention kernel with 256x256 tiles, float32 online-softmax state and output accumulation, and bf16 MXU inputs. It masks only diagonal tiles and keeps the accumulator unnormalized until the final tile, avoiding generic-kernel work on fully visible tiles and per-tile reciprocal/renormalization. The exact plain-JAX baseline is retained for the other timed shapes to avoid regressions under the rung scoring.
+
+Validation: the solution scanner passes; TPU v7x lowering reports no error for all six workloads; the required CPU correctness harness passes both untimed workloads. I also directly exercised the custom kernel in interpret mode at sequence lengths 256, 512, and 768 against the float64 reference, with zero out-of-tolerance elements.
+
+Expected device speed: approximately 1.0x baseline for b4_s1024, b1_s2048, and b1_s8192 by construction. For b1_s4096 I expect a substantial win (roughly 2x or more) from 4x fewer grid programs than the default shipped kernel, larger MXU tiles, fewer mask operations, and cheaper online-softmax updates; the 1.941 ms baseline provides considerable headroom.

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tpu-kernel-bench"
+version = "0.1.0"
+description = "From Agent Attempts to Decoder Layers: paper and TPU Kernel Bench suite"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "ml_dtypes>=0.4",
+]
+
+[project.optional-dependencies]
+cpu = ["jax==0.12.1", "pytest>=8"]
+tpu = ["jax[tpu]==0.12.1"]
+shipped = ["tokamax==0.0.18"]
+agents = ["e2b>=2.12"]
+capture = ["torch", "transformers"]
+paper = ["matplotlib>=3.8"]
+
+[project.scripts]
+tkb-harness = "tkb.harness:main"
+tkb-score = "tkb.score:main"
+tkb-lower-check = "tkb.lower_check:main"
+
+[tool.setuptools.packages.find]
+include = ["tkb*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]

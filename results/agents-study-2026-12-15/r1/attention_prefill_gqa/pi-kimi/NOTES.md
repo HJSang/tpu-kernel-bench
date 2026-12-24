@@ -1,0 +1,5 @@
+Implemented a causal online-softmax FlashAttention kernel in Pallas. It operates on transposed `[B,H,T,D]` tiles, fuses all query heads sharing a KV head into one MXU operation, and writes the original layout. Query tiles contain 2048 rows across each GQA group; 512-key outer tiles (128-key inner steps) reduce repeated Q and K/V loads. PV is accumulated unnormalized in fp32 and normalized once at the end. The 37-token workload uses the baseline path.
+
+Checks: solution scanner passes; TPU v7x lowering returns no errors for every workload; the supplied odd-GQA correctness check passes; grouped 4/2 and 8/2 tests, including multiple outer KV tiles, match eager attention within tolerance. Scoped scratch is about 3 MiB per program, with a 64 MiB VMEM limit for temporaries and buffering.
+
+Expected speedups: roughly 2–4x on Llama 2048, 3–5x on Llama 8192, and 2–4x on Qwen 2048. The baseline materializes complete score matrices per head, whereas this avoids score HBM traffic, skips future blocks, and reuses each K/V tile across the GQA group. Longer sequences should benefit most.

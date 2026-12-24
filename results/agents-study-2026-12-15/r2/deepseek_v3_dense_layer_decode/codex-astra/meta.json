@@ -1,0 +1,11 @@
+{
+ "task": "deepseek_v3_dense_layer_decode",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797378021.1802437,
+ "exit_code": 0,
+ "end": 1797378355.4289467,
+ "minutes": 5.6
+}

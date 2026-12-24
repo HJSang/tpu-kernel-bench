@@ -1,0 +1,35 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "decode_s128_kv1024": "shipped",
+  "decode_s128_kv2048": "shipped",
+  "mixed_s8_t128_kv1024": "shipped"
+ },
+ "fastest_baseline_ms": {
+  "decode_s128_kv1024": 0.1910055,
+  "decode_s128_kv2048": 0.3069535,
+  "mixed_s8_t128_kv1024": 0.02145325
+ },
+ "error": null,
+ "rung": 1,
+ "solution_ms": {
+  "decode_s128_kv1024": 0.35140375,
+  "decode_s128_kv2048": 0.5479025,
+  "mixed_s8_t128_kv1024": 0.0215055
+ },
+ "noise_threshold": {
+  "decode_s128_kv1024": 1.02,
+  "decode_s128_kv2048": 1.02,
+  "mixed_s8_t128_kv1024": 1.02
+ },
+ "faster_threshold": {
+  "decode_s128_kv1024": 1.02,
+  "decode_s128_kv2048": 1.02,
+  "mixed_s8_t128_kv1024": 1.02
+ },
+ "speedup": {
+  "decode_s128_kv1024": 0.5435499763448739,
+  "decode_s128_kv2048": 0.5602338007218438,
+  "mixed_s8_t128_kv1024": 0.9975703889702634
+ }
+}

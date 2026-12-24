@@ -1,0 +1,5 @@
+Approach: retained the baseline’s XLA bf16/f32 matmuls, RMS norms, RoPE rounding, residual path, and MLP. Replaced its 32 separate dense T×T attention computations with grouped-query SplashAttention over a lazy causal local mask (1023 previous tokens plus the current token). Q carries the attention scale into Splash’s dot. Non-multiple-of-128 sequence lengths are zero-padded only for attention and sliced afterward. RoPE now operates directly in head-major layout, avoiding extra transposes and head stacking.
+
+Checked: `scan_solution.py` passes. The supplied CPU harness reports no error for all four input sets of `odd_tokens_window`. `lower_check` reports null errors for every workload, including TPU lowering at 4096 and 8192. Splash’s default 128×128 tiles use modest VMEM scratch.
+
+Expected speedup: approximately 1.1–1.2× on prefill_4096 and 1.3–1.5× on prefill_8192. The large linear layers remain unchanged, so the 4096 gain is bounded by their dominance. At 8192, eliminating dense score/probability tensors and reducing attention work from quadratic to roughly 1024 keys per query should provide a substantially larger gain.

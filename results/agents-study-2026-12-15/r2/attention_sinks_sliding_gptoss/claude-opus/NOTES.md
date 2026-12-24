@@ -1,0 +1,7 @@
+# attention_sinks_sliding_gptoss — Pallas TPU kernel
+
+**Approach.** One fused `pallas_call`, grid (batch, 512-row query blocks, KV-group pairs). Q, K and V are reshaped for free to `[B, T, heads*64]`, so blocks are full 128-lane tiles and no transposes are needed. Each 128-row query sub-block uses a 256-key window built from a previous 128-row K/V block plus the current block. Heads are handled in lane pairs, with half-lane masking and a 64-lane roll, so every load and store covers all 128 lanes. Key 0 of the window always lies outside the window, so that column carries the sink logit, fed in through a spare contraction lane. The row max then includes the sink. A block of ones in the augmented V makes the PV matmul return the softmax denominator, sink included. Q is pre-scaled by 0.125, which is exact in bf16. Scores are rounded to bf16, exp is computed in f32, probs go to bf16, and outputs are normalized after the PV matmul.
+
+**Checked.** The harness correctness workload passes on CPU (interpret mode). Extra CPU tests against the float64 reference (T=600/1024, 2–4 KV groups, batch 2, sinks ×3) give a max error of 0.0156 with no elements outside tolerance. `lower_check` passes for TPU7x at all shapes, and the scan is clean.
+
+**Expected.** Estimated, not measured: about 3–4× faster on both timed workloads, roughly 0.15–0.2 ms (4096) and 0.3–0.4 ms (8192). The baseline makes ~64 separate XLA block programs with repeat/concat/transposes. This kernel reads each tensor once, so it is bound by MXU/VPU work, not memory.

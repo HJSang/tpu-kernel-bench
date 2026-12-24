@@ -1,0 +1,5 @@
+Approach: decode uses one fused Pallas TPU kernel with two block views of `gate_up`, avoiding materialized split halves. Each program handles `(8, 21504)` elements; gate/up loads, float32 tanh-GELU, the activation bf16 rounding, multiplication, and final bf16 rounding are fused. The grid has eight programs, allowing DMA/compute overlap, and scoped storage is well below the VMEM limit. Irregular-token and 4096-token prefill shapes retain the plain-JAX baseline: prefill already achieves roughly 2.53 TB/s of effective traffic, so changing it adds regression risk with little possible gain.
+
+Checked: the solution scanner passes; TPU v7x lowering reports no errors for all three workloads; the required CPU correctness-only workload passes; and four independent decode-shaped input sets pass against the float64 reference with the required dtype and both roundings.
+
+Expected speedup: decode approximately 1.2–1.5x. Its 8.25 MB total HBM traffic has a roughly 2.95 us bandwidth floor versus the 5.334 us baseline, leaving overhead to reduce. Prefill should be 1.0x because it uses the identical baseline path.

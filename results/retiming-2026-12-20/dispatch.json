@@ -1,0 +1,788 @@
+{
+  "title": "Timed TPU paths of the programs in the ten selection disagreements and the six corresponding Codex/Astra choices",
+  "scope": "Post hoc manual source audit. We traced run and the helpers it invokes on the original timed TPU shapes. We excluded correctness-only shapes, retuned variants and off-TPU paths. The observations do not establish the compiled instruction sequence, traffic, causes of latency differences or a population frequency.",
+  "sources": {
+    "programs": "TKB-Review-Programs.zip. Source paths are relative to the archive. Lines are one-based inclusive ranges, counting blank lines. The archive index and selection manifest agree on all 19 solution hashes.",
+    "manifest": "selection.json links trial IDs to source hashes. choices.json gives the original best (mean) and simple (mean with floor) choices. sensitivity-report.json gives the retest outcomes in discordant. The six Astra rows use the same choice under both rules and have no discordant entry.",
+    "task_definitions": {
+      "llama31_8b_layer_prefill": {
+        "file": "dataset/problems/L3/llama31_8b_layer_prefill/task.json",
+        "lines": [
+          35,
+          41
+        ]
+      },
+      "qkv_proj_qknorm_rope": {
+        "file": "dataset/problems/L2/qkv_proj_qknorm_rope/task.json",
+        "lines": [
+          31,
+          36
+        ]
+      },
+      "ragged_gather_reduce": {
+        "file": "tasks/ragged_gather_reduce/task.json",
+        "lines": [
+          29,
+          40
+        ]
+      },
+      "rmsnorm_one_plus_w_gemma3": {
+        "file": "dataset/problems/L1/rmsnorm_one_plus_w_gemma3/task.json",
+        "lines": [
+          23,
+          28
+        ]
+      },
+      "rope_partial_qwen35": {
+        "file": "dataset/problems/L1/rope_partial_qwen35/task.json",
+        "lines": [
+          25,
+          28
+        ]
+      },
+      "silu_and_mul": {
+        "file": "dataset/problems/L1/silu_and_mul/task.json",
+        "lines": [
+          22,
+          27
+        ]
+      }
+    }
+  },
+  "agents": {
+    "A": "Codex/Astra",
+    "B": "CC/Fable",
+    "C": "CC/Opus",
+    "D": "pi/Kimi",
+    "E": "pi/DeepSeek"
+  },
+  "definitions": {
+    "reaches_pallas": "The path invokes at least one explicit Pallas kernel, including SparseCore launches via pl.kernel. Other steps can use ordinary JAX.",
+    "jax_only": "The submitted path uses ordinary JAX operations without an explicit Pallas launch. This does not imply identical code or timing to a supplied baseline.",
+    "switches": "The timed shapes include both a JAX-only path and a path reaching Pallas. Changing a tile, kernel or algorithm within one of those categories does not count as switching.",
+    "floor_id": "A null ID denotes the policy retaining the fastest eligible baseline per workload. This policy choice differs from taking a JAX branch inside a submission.",
+    "fresh": "The worst workload maximizes 100 times (submission latency divided by the winning comparator latency minus one). Positive values are slower. The reported path refers to the submitted program."
+  },
+  "counts": {
+    "rejected_mean": {
+      "n": 10,
+      "reaches_pallas_on_all": 6,
+      "jax_only": 2,
+      "switches": 2,
+      "worst_reaches_pallas": 7,
+      "worst_jax_only": 3
+    },
+    "substitute": {
+      "n": 3,
+      "reaches_pallas_on_all": 3,
+      "jax_only": 0,
+      "switches": 0
+    },
+    "matched_astra": {
+      "n": 6,
+      "reaches_pallas_on_all": 2,
+      "jax_only": 1,
+      "switches": 3
+    }
+  },
+  "interpretation": [
+    "Among the ten rejected mean choices, seven reach Pallas on the workload with the largest relative latency increase. The two route-wise JAX gathers lose to the shipped comparator. The partial rotary program 643 loses to the plain baseline on its JAX decode branch.",
+    "The three mixed Astra choices do not share a single phase strategy. Trial 488 uses JAX for decode, trial 593 uses JAX for both wide normalizations and trial 726 uses JAX for prefill.",
+    "The three substitutes all reach Pallas on every timed shape. Trial 642 still adds 2.12% to decode latency. These examples do not isolate the effect of changing the implementation path."
+  ],
+  "programs": [
+    {
+      "id": 347,
+      "agent": "C",
+      "round": 3,
+      "task": "llama31_8b_layer_prefill",
+      "role": "rejected_mean",
+      "mean_id": 347,
+      "floor_id": null,
+      "source": "sources/347.py.txt",
+      "solution_sha256": "691d3297541c0342834a08f38d1ed93513aaf978a8bec5a9e4a77a0de1db70b1",
+      "lines": [
+        [
+          97,
+          105
+        ],
+        [
+          128,
+          138
+        ],
+        [
+          144,
+          162
+        ]
+      ],
+      "classification": "reaches_pallas_on_all",
+      "paths": {
+        "llama31_8b_prefill_2048": "reaches_pallas",
+        "llama31_8b_prefill_8192": "reaches_pallas"
+      },
+      "finding": "Both layer lengths invoke flash_attention with a 512-token block and the same Pallas kernel. The surrounding projections and feed-forward block use JAX.",
+      "fresh": {
+        "grade": "R1",
+        "worst": "llama31_8b_prefill_2048",
+        "latency_change_pct": 6.6338362914501126,
+        "comparator": "baseline",
+        "path": "reaches_pallas"
+      }
+    },
+    {
+      "id": 353,
+      "agent": "A",
+      "round": 3,
+      "task": "llama31_8b_layer_prefill",
+      "role": "matched_astra",
+      "mean_id": 353,
+      "floor_id": 353,
+      "source": "sources/353.py.txt",
+      "solution_sha256": "3b48d6443b939caf119d159904d5205ef269a9d4fcf0584d8e073f4b26a67df8",
+      "lines": [
+        [
+          41,
+          65
+        ],
+        [
+          68,
+          83
+        ]
+      ],
+      "classification": "jax_only",
+      "paths": {
+        "llama31_8b_prefill_2048": "jax_only",
+        "llama31_8b_prefill_8192": "jax_only"
+      },
+      "finding": "The layer uses a JAX loop over query blocks with prefix-limited keys and values. The block size changes from 512 to 1,024 at 8,192 tokens. Both lengths use the same attention algorithm."
+    },
+    {
+      "id": 481,
+      "agent": "C",
+      "round": 2,
+      "task": "qkv_proj_qknorm_rope",
+      "role": "rejected_mean",
+      "mean_id": 481,
+      "floor_id": null,
+      "source": "sources/481.py.txt",
+      "solution_sha256": "572b30054cf4b966a5bb33a2f7d32de03aeb246bca43a2c7baf0df190dc46cc2",
+      "lines": [
+        [
+          35,
+          47
+        ],
+        [
+          61,
+          78
+        ],
+        [
+          84,
+          86
+        ]
+      ],
+      "classification": "reaches_pallas_on_all",
+      "paths": {
+        "qwen3_4b_prefill_8192": "reaches_pallas",
+        "qwen3_4b_decode_b64": "reaches_pallas"
+      },
+      "finding": "The same Pallas call fuses Q, K and V projection with Q/K normalization and rotation. The prefill token tile and column count are 512 and 4. Decode uses 64 and 8.",
+      "fresh": {
+        "grade": "R1",
+        "worst": "qwen3_4b_decode_b64",
+        "latency_change_pct": 21.537695944264733,
+        "comparator": "baseline",
+        "path": "reaches_pallas"
+      }
+    },
+    {
+      "id": 492,
+      "agent": "D",
+      "round": 1,
+      "task": "qkv_proj_qknorm_rope",
+      "role": "rejected_mean",
+      "mean_id": 492,
+      "floor_id": null,
+      "source": "sources/492.py.txt",
+      "solution_sha256": "23be82b3ed63d91b1524786d2bee536d3390dc40b0c54eefaa214825edc64dba",
+      "lines": [
+        [
+          56,
+          68
+        ],
+        [
+          86,
+          89
+        ],
+        [
+          105,
+          118
+        ]
+      ],
+      "classification": "reaches_pallas_on_all",
+      "paths": {
+        "qwen3_4b_prefill_8192": "reaches_pallas",
+        "qwen3_4b_decode_b64": "reaches_pallas"
+      },
+      "finding": "Both phases use separate Pallas calls for Q, K and V. The normalize flag separates Q/K from V. The token tile changes from 512 to 64.",
+      "fresh": {
+        "grade": "R1",
+        "worst": "qwen3_4b_decode_b64",
+        "latency_change_pct": 19.381170508868053,
+        "comparator": "baseline",
+        "path": "reaches_pallas"
+      }
+    },
+    {
+      "id": 488,
+      "agent": "A",
+      "round": 3,
+      "task": "qkv_proj_qknorm_rope",
+      "role": "matched_astra",
+      "mean_id": 488,
+      "floor_id": 488,
+      "source": "sources/488.py.txt",
+      "solution_sha256": "f90ec93ecae988cfb0cdd75858f85c61dc7cc535da76309b6d26fb09d6c86651",
+      "lines": [
+        [
+          13,
+          14
+        ],
+        [
+          17,
+          43
+        ],
+        [
+          69,
+          74
+        ],
+        [
+          93,
+          96
+        ],
+        [
+          107,
+          112
+        ]
+      ],
+      "classification": "switches",
+      "paths": {
+        "qwen3_4b_prefill_8192": "reaches_pallas",
+        "qwen3_4b_decode_b64": "jax_only"
+      },
+      "finding": "A nonzero remainder on division by 512 sends decode to the JAX small_batch path. Prefill uses JAX projections and calls Pallas for the Q/K finishing steps."
+    },
+    {
+      "id": 528,
+      "agent": "B",
+      "round": 1,
+      "task": "ragged_gather_reduce",
+      "role": "rejected_mean",
+      "mean_id": 528,
+      "floor_id": 530,
+      "source": "sources/528.py.txt",
+      "solution_sha256": "a2de7a3bcf2cb7e27a6179351a9786afbfdc2322fd08c3b2b8347024b2e75d7a",
+      "lines": [
+        [
+          14,
+          25
+        ]
+      ],
+      "classification": "jax_only",
+      "paths": {
+        "public_two_route_8192": "jax_only",
+        "public_generic_7168": "jax_only",
+        "qwen3_5_397b_tp8_prefill_8192": "jax_only"
+      },
+      "finding": "Every shape loops over routes, takes rows with jnp.take, masks the weighted products and accumulates them in JAX. Only the loop length depends on the route count.",
+      "fresh": {
+        "grade": "R1",
+        "worst": "public_generic_7168",
+        "latency_change_pct": 25.393329092845242,
+        "comparator": "shipped",
+        "path": "jax_only"
+      }
+    },
+    {
+      "id": 536,
+      "agent": "E",
+      "round": 3,
+      "task": "ragged_gather_reduce",
+      "role": "rejected_mean",
+      "mean_id": 536,
+      "floor_id": null,
+      "source": "sources/536.py.txt",
+      "solution_sha256": "aa05cc9012706944be85eeccc29ba4257edfa6f1a190873efcf277a7caddde1a",
+      "lines": [
+        [
+          24,
+          32
+        ],
+        [
+          35,
+          47
+        ]
+      ],
+      "classification": "jax_only",
+      "paths": {
+        "public_two_route_8192": "jax_only",
+        "public_generic_7168": "jax_only",
+        "qwen3_5_397b_tp8_prefill_8192": "jax_only"
+      },
+      "finding": "All timed shapes fold the masks into the weights and call lax.gather per route. The empty-loop guard never applies to these positive route counts.",
+      "fresh": {
+        "grade": "R1",
+        "worst": "public_generic_7168",
+        "latency_change_pct": 18.956845988956527,
+        "comparator": "shipped",
+        "path": "jax_only"
+      }
+    },
+    {
+      "id": 530,
+      "agent": "B",
+      "round": 3,
+      "task": "ragged_gather_reduce",
+      "role": "substitute",
+      "mean_id": 528,
+      "floor_id": 530,
+      "source": "sources/530.py.txt",
+      "solution_sha256": "66b2e29fdd9eeb086c49dc4bd90dc75df5a6c53bf81ecb8483b215234726de39",
+      "lines": [
+        [
+          24,
+          39
+        ],
+        [
+          56,
+          77
+        ],
+        [
+          230,
+          240
+        ],
+        [
+          343,
+          361
+        ],
+        [
+          371,
+          385
+        ],
+        [
+          398,
+          417
+        ]
+      ],
+      "classification": "reaches_pallas_on_all",
+      "paths": {
+        "public_two_route_8192": "reaches_pallas",
+        "public_generic_7168": "reaches_pallas",
+        "qwen3_5_397b_tp8_prefill_8192": "reaches_pallas"
+      },
+      "finding": "All three TPU inputs satisfy the SparseCore launch guard. A per-block route check inside this Pallas path chooses exact pairs or generic accumulation. The XLA reference handles unsupported inputs.",
+      "fresh": {
+        "grade": "R3",
+        "worst": "qwen3_5_397b_tp8_prefill_8192",
+        "latency_change_pct": -0.008049604156445955,
+        "comparator": "shipped",
+        "path": "reaches_pallas"
+      }
+    },
+    {
+      "id": 533,
+      "agent": "A",
+      "round": 3,
+      "task": "ragged_gather_reduce",
+      "role": "matched_astra",
+      "mean_id": 533,
+      "floor_id": 533,
+      "source": "sources/533.py.txt",
+      "solution_sha256": "b72153fddcf3187caa24036597630dd721825a24fd57c278f0ca7d56f38a7c4a",
+      "lines": [
+        [
+          214,
+          227
+        ],
+        [
+          231,
+          236
+        ],
+        [
+          244,
+          253
+        ],
+        [
+          261,
+          272
+        ]
+      ],
+      "classification": "reaches_pallas_on_all",
+      "paths": {
+        "public_two_route_8192": "reaches_pallas",
+        "public_generic_7168": "reaches_pallas",
+        "qwen3_5_397b_tp8_prefill_8192": "reaches_pallas"
+      },
+      "finding": "Two routes select _pairs. Eight and ten routes select _ragged. Both kernels run on SparseCore through Pallas. The _cpu branch only applies off TPU."
+    },
+    {
+      "id": 585,
+      "agent": "C",
+      "round": 1,
+      "task": "rmsnorm_one_plus_w_gemma3",
+      "role": "rejected_mean",
+      "mean_id": 585,
+      "floor_id": null,
+      "source": "sources/585.py.txt",
+      "solution_sha256": "24c55aa930cf63a633c45e72fb61ba3dc6fae275f0d4a0c3d360aa29b2243540",
+      "lines": [
+        [
+          19,
+          37
+        ],
+        [
+          46,
+          68
+        ]
+      ],
+      "classification": "reaches_pallas_on_all",
+      "paths": {
+        "gemma3_27b_decode_b64": "reaches_pallas",
+        "gemma3_27b_prefill_8192": "reaches_pallas",
+        "gemma3_27b_qk_norm_prefill_2048": "reaches_pallas"
+      },
+      "finding": "Both 5,376-wide shapes use the wide Pallas kernel, with 16 rows per decode tile and 256 per prefill tile. The 128-wide Q/K shape uses a separate narrow Pallas kernel.",
+      "fresh": {
+        "grade": "R1",
+        "worst": "gemma3_27b_decode_b64",
+        "latency_change_pct": 11.891385767790275,
+        "comparator": "baseline",
+        "path": "reaches_pallas"
+      }
+    },
+    {
+      "id": 597,
+      "agent": "D",
+      "round": 1,
+      "task": "rmsnorm_one_plus_w_gemma3",
+      "role": "rejected_mean",
+      "mean_id": 597,
+      "floor_id": null,
+      "source": "sources/597.py.txt",
+      "solution_sha256": "8508718f5d913e88764663f1b5816fdaa262557111ce371145f05e68c00eacdd",
+      "lines": [
+        [
+          17,
+          23
+        ],
+        [
+          35,
+          43
+        ]
+      ],
+      "classification": "switches",
+      "paths": {
+        "gemma3_27b_decode_b64": "jax_only",
+        "gemma3_27b_prefill_8192": "reaches_pallas",
+        "gemma3_27b_qk_norm_prefill_2048": "reaches_pallas"
+      },
+      "finding": "At width 5,376 the 64-row case uses the JAX formula and the 8,192-row case calls Pallas. The 128-wide Q/K case calls Pallas with a different row tile. The largest loss is on wide prefill.",
+      "fresh": {
+        "grade": "R1",
+        "worst": "gemma3_27b_prefill_8192",
+        "latency_change_pct": 8.326233851109265,
+        "comparator": "baseline",
+        "path": "reaches_pallas"
+      }
+    },
+    {
+      "id": 593,
+      "agent": "A",
+      "round": 3,
+      "task": "rmsnorm_one_plus_w_gemma3",
+      "role": "matched_astra",
+      "mean_id": 593,
+      "floor_id": 593,
+      "source": "sources/593.py.txt",
+      "solution_sha256": "64de3b88b1b06ba8540aa98385446a7f0bb3c29487c38ccb4eb80d53baf13b09",
+      "lines": [
+        [
+          9,
+          11
+        ],
+        [
+          22,
+          31
+        ],
+        [
+          40,
+          47
+        ]
+      ],
+      "classification": "switches",
+      "paths": {
+        "gemma3_27b_decode_b64": "jax_only",
+        "gemma3_27b_prefill_8192": "jax_only",
+        "gemma3_27b_qk_norm_prefill_2048": "reaches_pallas"
+      },
+      "finding": "Pallas handles only width 128 when the row count is a multiple of 4,096. Both wide residual-stream shapes use the JAX normalization formula."
+    },
+    {
+      "id": 630,
+      "agent": "C",
+      "round": 1,
+      "task": "rope_partial_qwen35",
+      "role": "rejected_mean",
+      "mean_id": 630,
+      "floor_id": 632,
+      "source": "sources/630.py.txt",
+      "solution_sha256": "7e1540cb5df1ea31b58a02d03f25d213b24939a5330a3b5e0713b7caf4a6cf8c",
+      "lines": [
+        [
+          108,
+          114
+        ],
+        [
+          117,
+          132
+        ]
+      ],
+      "classification": "reaches_pallas_on_all",
+      "paths": {
+        "qwen35_27b_prefill_8192": "reaches_pallas",
+        "qwen35_27b_decode_b64": "reaches_pallas"
+      },
+      "finding": "Both timed token counts are divisible by eight and the head width is 256. The XLA fallback is bypassed. A single Pallas kernel uses tiles of 256 for prefill and 32 for decode.",
+      "fresh": {
+        "grade": "R1",
+        "worst": "qwen35_27b_decode_b64",
+        "latency_change_pct": 9.436786136274122,
+        "comparator": "baseline",
+        "path": "reaches_pallas"
+      }
+    },
+    {
+      "id": 643,
+      "agent": "D",
+      "round": 2,
+      "task": "rope_partial_qwen35",
+      "role": "rejected_mean",
+      "mean_id": 643,
+      "floor_id": 642,
+      "source": "sources/643.py.txt",
+      "solution_sha256": "8d957859b652a53e1b804917ce6d7eb2710c33417dba8f530666015dfc5727ff",
+      "lines": [
+        [
+          8,
+          9
+        ],
+        [
+          32,
+          40
+        ],
+        [
+          43,
+          50
+        ],
+        [
+          64,
+          68
+        ]
+      ],
+      "classification": "switches",
+      "paths": {
+        "qwen35_27b_prefill_8192": "reaches_pallas",
+        "qwen35_27b_decode_b64": "jax_only"
+      },
+      "finding": "At 64 tokens the JAX helper uses precomputed NumPy frequency constants. At 8,192 tokens the program calls Pallas. The slower decode path therefore contains no Pallas launch.",
+      "fresh": {
+        "grade": "R1",
+        "worst": "qwen35_27b_decode_b64",
+        "latency_change_pct": 7.188849627012184,
+        "comparator": "baseline",
+        "path": "jax_only"
+      }
+    },
+    {
+      "id": 632,
+      "agent": "C",
+      "round": 3,
+      "task": "rope_partial_qwen35",
+      "role": "substitute",
+      "mean_id": 630,
+      "floor_id": 632,
+      "source": "sources/632.py.txt",
+      "solution_sha256": "841ca5202e598c32a8b48a4cd00ee66beece65794e69357b30b9f35fb637acc3",
+      "lines": [
+        [
+          45,
+          65
+        ],
+        [
+          68,
+          87
+        ]
+      ],
+      "classification": "reaches_pallas_on_all",
+      "paths": {
+        "qwen35_27b_prefill_8192": "reaches_pallas",
+        "qwen35_27b_decode_b64": "reaches_pallas"
+      },
+      "finding": "Both phases flatten Q and K before launching Pallas. The row tile is 256 for prefill and the full 64-token batch for decode.",
+      "fresh": {
+        "grade": "R3",
+        "worst": "qwen35_27b_decode_b64",
+        "latency_change_pct": -10.261458497401177,
+        "comparator": "baseline",
+        "path": "reaches_pallas"
+      }
+    },
+    {
+      "id": 642,
+      "agent": "D",
+      "round": 1,
+      "task": "rope_partial_qwen35",
+      "role": "substitute",
+      "mean_id": 643,
+      "floor_id": 642,
+      "source": "sources/642.py.txt",
+      "solution_sha256": "71231398bca313ec654e13f0b8331ce043a3b598a5d339ca648cd730f2ae231e",
+      "lines": [
+        [
+          29,
+          33
+        ],
+        [
+          69,
+          80
+        ],
+        [
+          83,
+          85
+        ]
+      ],
+      "classification": "reaches_pallas_on_all",
+      "paths": {
+        "qwen35_27b_prefill_8192": "reaches_pallas",
+        "qwen35_27b_decode_b64": "reaches_pallas"
+      },
+      "finding": "The entry point passes 128 rows per prefill block and 64 per decode block to the same Pallas routine. The retest decode loss is above the 2% grade tolerance and below the 5% event threshold.",
+      "fresh": {
+        "grade": "R1",
+        "worst": "qwen35_27b_decode_b64",
+        "latency_change_pct": 2.1174053883226573,
+        "comparator": "baseline",
+        "path": "reaches_pallas"
+      }
+    },
+    {
+      "id": 637,
+      "agent": "A",
+      "round": 2,
+      "task": "rope_partial_qwen35",
+      "role": "matched_astra",
+      "mean_id": 637,
+      "floor_id": 637,
+      "source": "sources/637.py.txt",
+      "solution_sha256": "254edf36b3ba57236ef02b9c42ea938e721b9c8d895cc093383cbda6eae947c4",
+      "lines": [
+        [
+          10,
+          16
+        ],
+        [
+          41,
+          49
+        ],
+        [
+          52,
+          69
+        ]
+      ],
+      "classification": "reaches_pallas_on_all",
+      "paths": {
+        "qwen35_27b_prefill_8192": "reaches_pallas",
+        "qwen35_27b_decode_b64": "reaches_pallas"
+      },
+      "finding": "Both phases compute tables outside a Pallas rotation kernel. Rounding the token count to a multiple of 16 and capping it at 128 gives blocks of 128 for prefill and 64 for decode."
+    },
+    {
+      "id": 722,
+      "agent": "C",
+      "round": 3,
+      "task": "silu_and_mul",
+      "role": "rejected_mean",
+      "mean_id": 722,
+      "floor_id": null,
+      "source": "sources/722.py.txt",
+      "solution_sha256": "b74ec9b9f52cd1a933aecd13c2be207764ee50fb2c8adbd584862051df800826",
+      "lines": [
+        [
+          21,
+          32
+        ],
+        [
+          33,
+          42
+        ],
+        [
+          46,
+          64
+        ],
+        [
+          75,
+          76
+        ]
+      ],
+      "classification": "reaches_pallas_on_all",
+      "paths": {
+        "qwen3_4b_prefill_8192": "reaches_pallas",
+        "qwen3_4b_decode_b64": "reaches_pallas",
+        "llama31_8b_prefill_4096": "reaches_pallas"
+      },
+      "finding": "The three timed shapes pass the dtype and divisibility checks. Decode and prefill choose different tiles. All call the same Pallas kernel with the packed input passed twice.",
+      "fresh": {
+        "grade": "R1",
+        "worst": "qwen3_4b_decode_b64",
+        "latency_change_pct": 10.733977801646976,
+        "comparator": "baseline",
+        "path": "reaches_pallas"
+      }
+    },
+    {
+      "id": 726,
+      "agent": "A",
+      "round": 1,
+      "task": "silu_and_mul",
+      "role": "matched_astra",
+      "mean_id": 726,
+      "floor_id": 726,
+      "source": "sources/726.py.txt",
+      "solution_sha256": "8efacefa964cf2517e5a082e3c9a4a71fe1c330cd1c2524d31ff5c1864f0a41e",
+      "lines": [
+        [
+          9,
+          15
+        ],
+        [
+          24,
+          37
+        ],
+        [
+          40,
+          47
+        ],
+        [
+          60,
+          65
+        ]
+      ],
+      "classification": "switches",
+      "paths": {
+        "qwen3_4b_prefill_8192": "jax_only",
+        "qwen3_4b_decode_b64": "reaches_pallas",
+        "llama31_8b_prefill_4096": "jax_only"
+      },
+      "finding": "Only the exact packed shape (64, 19456) uses the Pallas decode routine. Both prefill shapes split the packed input and evaluate SiLU and the product in JAX."
+    }
+  ]
+}

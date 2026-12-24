@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "gpt_oss_20b_expert_rows_8192": "baseline",
+  "gpt_oss_20b_expert_rows_32768": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "gpt_oss_20b_expert_rows_8192": 0.3234105,
+  "gpt_oss_20b_expert_rows_32768": 1.2487785
+ },
+ "error": "odd_rows: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: infer-vector-layout: unsupported shape cast\n\nThe MLIR operation involved:\n  %6 = \"xir.reshape\"(%5) : (vector<262144xbf16>) -> vector<131072x2xbf16>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

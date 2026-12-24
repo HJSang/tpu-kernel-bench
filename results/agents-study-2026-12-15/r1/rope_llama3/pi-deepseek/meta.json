@@ -1,0 +1,11 @@
+{
+ "task": "rope_llama3",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797381065.3770947,
+ "exit_code": 0,
+ "end": 1797381532.4854968,
+ "minutes": 7.8
+}

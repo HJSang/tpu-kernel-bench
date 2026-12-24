@@ -1,0 +1,5 @@
+Implemented a single Pallas TPU kernel over flattened contiguous storage. Each 262,144-element input block is loaded with one contiguous DMA stream, reshaped into interleaved pairs, split into gate/up, clamped, activated with the same bf16 JAX sigmoid and arithmetic ordering as the baseline, and written as a contiguous 131,072-element output block. Flattening avoids the baseline’s strided HBM access and also avoids partial-width tile padding at 2,880 columns. Out-of-bounds masking handles the 37-row case.
+
+Validated with the required CPU correctness check (`odd_rows`: no error), TPU v7x lowering at every workload (all errors null), and the solution scanner. The selected block gives 180/720 programs on the timed workloads; double-buffered input/output storage is about 1.5 MiB, safely below the default scoped-VMEM limit.
+
+Expected speedup is roughly 2–4x on both timed workloads (about 0.08–0.15 ms at 8,192 rows and 0.3–0.55 ms at 32,768 rows). The exact gain depends on vector sigmoid and deinterleaving throughput; contiguous DMA should approach the memory-bound floor of about 0.05/0.20 ms rather than the baseline’s 0.323/1.248 ms.

@@ -1,0 +1,11 @@
+{
+ "task": "llama31_8b_layer_decode",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797379562.8388293,
+ "exit_code": 0,
+ "end": 1797380099.7928338,
+ "minutes": 8.9
+}

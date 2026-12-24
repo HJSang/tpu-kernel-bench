@@ -1,0 +1,11 @@
+{
+ "task": "router_softmax_topk_renorm",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797381654.7580552,
+ "exit_code": 0,
+ "end": 1797381727.7056642,
+ "minutes": 1.2
+}

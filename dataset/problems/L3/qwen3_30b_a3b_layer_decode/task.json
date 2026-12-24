@@ -1,0 +1,60 @@
+{
+  "name": "qwen3_30b_a3b_layer_decode",
+  "level": 3,
+  "op": "qwen3_moe_decoder_layer",
+  "phase": "decode",
+  "models": ["qwen3_30b_a3b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["grouped_query_attention", "rotary_embedding", "routing", "data_dependent_weight_streaming", "operator_fusion", "weight_streaming", "vmem_tiling"],
+  "inputs": {
+    "x": {"shape": ["batch", "hidden"], "dtype": "bfloat16"},
+    "seq_lens": {"shape": ["batch"], "dtype": "int32"},
+    "k_cache": {"shape": ["batch", "capacity", "kv_heads", "head_dim"], "dtype": "bfloat16"},
+    "v_cache": {"shape": ["batch", "capacity", "kv_heads", "head_dim"], "dtype": "bfloat16"},
+    "attn_norm": {"shape": ["hidden"], "dtype": "bfloat16"},
+    "ffn_norm": {"shape": ["hidden"], "dtype": "bfloat16"},
+    "q_norm": {"shape": ["head_dim"], "dtype": "bfloat16"},
+    "k_norm": {"shape": ["head_dim"], "dtype": "bfloat16"},
+    "wq": {"shape": ["hidden", "q_dim"], "dtype": "bfloat16"},
+    "wk": {"shape": ["hidden", "kv_dim"], "dtype": "bfloat16"},
+    "wv": {"shape": ["hidden", "kv_dim"], "dtype": "bfloat16"},
+    "wo": {"shape": ["q_dim", "hidden"], "dtype": "bfloat16"},
+    "w_router": {"shape": ["hidden", "experts"], "dtype": "bfloat16"},
+    "w_gate_up": {"shape": ["experts", "hidden", "gate_up"], "dtype": "bfloat16"},
+    "w_down": {"shape": ["experts", "intermediate", "hidden"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["batch", "hidden"], "dtype": "bfloat16"},
+    "new_k": {"shape": ["batch", "kv_heads", "head_dim"], "dtype": "bfloat16"},
+    "new_v": {"shape": ["batch", "kv_heads", "head_dim"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.03, "atol": 0.03, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/qwen3_30b_a3b_layer_decode/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.87x, 45056 tie-marked elements not compared; new_k worst 0.73x; new_v worst 0.4x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_batch", "timed": false,
+     "axes": {"batch": 3, "capacity": 64, "hidden": 2048, "kv_heads": 4, "head_dim": 128,
+       "q_dim": 4096, "kv_dim": 512, "experts": 128, "intermediate": 768, "gate_up": 1536,
+       "seq_lens": [0, 37, 64]},
+     "provenance": "correctness-only: batch 3 with empty, odd-length and full caches through one Qwen3-30B-A3B layer"},
+    {"id": "qwen3_30b_a3b_decode_b8_ctx4096", "timed": true,
+     "axes": {"batch": 8, "capacity": 4096, "hidden": 2048, "kv_heads": 4, "head_dim": 128,
+       "q_dim": 4096, "kv_dim": 512, "experts": 128, "intermediate": 768, "gate_up": 1536,
+       "seq_lens": [37, 511, 1024, 1537, 2048, 3073, 4095, 4096]},
+     "provenance": "one full Qwen3MoeDecoderLayer at decode batch 8, KV capacity 4096"},
+    {"id": "qwen3_30b_a3b_decode_b64_ctx2048", "timed": true,
+     "axes": {"batch": 64, "capacity": 2048, "hidden": 2048, "kv_heads": 4, "head_dim": 128,
+       "q_dim": 4096, "kv_dim": 512, "experts": 128, "intermediate": 768, "gate_up": 1536,
+       "seq_lens": [0, 1, 31, 33, 64, 65, 95, 127, 128, 129, 191, 255, 256, 257, 319, 383,
+         384, 385, 447, 511, 512, 513, 575, 639, 640, 641, 703, 767, 768, 769, 831, 895,
+         896, 897, 959, 1023, 1024, 1025, 1087, 1151, 1152, 1153, 1215, 1279, 1280, 1281,
+         1343, 1407, 1408, 1409, 1471, 1535, 1536, 1537, 1600, 1664, 1728, 1792, 1856,
+         1920, 1984, 2000, 2047, 2048]},
+     "provenance": "one full Qwen3MoeDecoderLayer at decode batch 64, KV capacity 2048"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
+    "https://huggingface.co/Qwen/Qwen3-30B-A3B/blob/main/config.json"
+  ]
+}

@@ -1,0 +1,5 @@
+I scan 128-token chunks. Within each chunk, the deltas satisfy D = R + L D with strictly lower triangular L. Seven doubling steps sum all 128 terms exactly in real arithmetic because L¹²⁸ = 0. The first six steps combine squaring and updating D in one batched matrix product. The three value heads per key head share score matrices and project their distinct states in one operation. All matrix products use float32 with JAX HIGHEST precision. Only token outputs are rounded to bf16.
+
+The solution scanner passed. The CPU harness passed all four odd_tokens inputs, and all three workloads lowered for TPU7x. Small 129- and 256-token CPU tests with fewer heads also matched the sequential JAX baseline within tolerance, with and without decay.
+
+I estimate 3–6× for qwen35_27b_b1_4096 and 2–4× for qwen35_27b_b4_1024. Both replace per-token state traffic with batched MXU products and reduce sequential iterations from 4096 to 32 and 1024 to 8, respectively. The batch-four baseline is already faster. TPU timings are unmeasured, and XLA's cost for high-precision matrix products is the main uncertainty.

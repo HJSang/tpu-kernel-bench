@@ -1,0 +1,5 @@
+Approach: `/work/solution.py` retains the shipped kernel’s parallel rank formulation for one token. For multiple tokens it replaces each round’s dependent `max(choice)` followed by packed-key `min` with one hardware-lowered `argmax` reduction, then gathers the unbiased score directly with `take_along_axis`. Selected scalars are concatenated once, and the unnecessary mask after the final round is omitted. The sigmoid/BF16 rounding, lexicographic tie behavior, unbiased weights, normalization, and 2.5 scale are preserved.
+
+Validation: the solution scanner passes. CPU correctness passes all six workloads, including both exact-cutoff ties and GLM-288. TPU v7x lowering passes all six shapes. No TPU timing was available.
+
+Expected speed: approximately 1.0x on `kimi896_decode_t1`, whose kernel is unchanged. I expect roughly 1.3–1.7x on `kimi896_decode_t16` and `kimi896_decode_t64`: the original has two serial full-row reductions per selected expert, whereas this version has one reduction plus a small dynamic gather. The larger token case may gain somewhat less in ratio because masking and other full-row vector work remain.

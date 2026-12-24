@@ -1,0 +1,93 @@
+{
+ "task": "moe_router_topk_decode",
+ "impl": "<study>/moe_router_topk_decode/pi-kimi__r3/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "exact_cutoff_tie_t1": {
+   "error": null
+  },
+  "exact_cutoff_tie_t8": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_topk_16_of_896` HLO name `router_topk_16_of_896.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %195 = \"xir.dynamic_gather\"(%91, %194) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<8x896xf32>, vector<8x1xi32>) -> vector<8x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "glm288_t4": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_topk_8_of_288` HLO name `router_topk_8_of_288.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %135 = \"xir.dynamic_gather\"(%133, %134) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<4x288xf32>, vector<4x1xi32>) -> vector<4x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "kimi896_decode_t1": {
+   "error": null,
+   "samples_ms": [
+    0.3445569964242168,
+    0.26448599965078756,
+    0.2545099996495992,
+    0.2552310033934191,
+    0.25923200155375525,
+    0.24379000387853011,
+    0.244183000177145,
+    0.2502230054233223,
+    0.2433869958622381,
+    0.23595400125486776,
+    0.23555599909741431,
+    0.2407179999863729,
+    0.24295400362461805,
+    0.2241950060124509,
+    0.23334899742621928,
+    0.23791899729985744,
+    0.2585059992270544,
+    0.22221900144359097,
+    0.231104000704363,
+    0.23423200036631897,
+    0.25250500038964674,
+    0.22949800040805712,
+    0.4133449983783066,
+    0.3098899978795089,
+    0.2521319984225556,
+    0.2350899958400987,
+    0.23850300203775987,
+    0.24631300038890913,
+    0.24365699937334284,
+    0.23500400129705667
+   ],
+   "device_samples_ms": [
+    0.003259,
+    0.003304,
+    0.003571,
+    0.003626,
+    0.00337,
+    0.003395,
+    0.003468,
+    0.003279,
+    0.003599,
+    0.003524,
+    0.003399,
+    0.003369,
+    0.003243,
+    0.003459,
+    0.003438,
+    0.003297,
+    0.003399,
+    0.00344,
+    0.003453,
+    0.003469,
+    0.003307,
+    0.003398,
+    0.003463,
+    0.003467,
+    0.003325,
+    0.003379,
+    0.003226,
+    0.00335,
+    0.003485,
+    0.003471
+   ]
+  },
+  "kimi896_decode_t16": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_topk_16_of_896` HLO name `router_topk_16_of_896.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %324 = \"xir.dynamic_gather\"(%148, %323) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<16x896xf32>, vector<16x1xi32>) -> vector<16x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "kimi896_decode_t64": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_topk_16_of_896` HLO name `router_topk_16_of_896.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %1017 = \"xir.dynamic_gather\"(%493, %1016) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<64x896xf32>, vector<64x1xi32>) -> vector<64x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

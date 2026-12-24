@@ -1,0 +1,11 @@
+{
+ "task": "rope_llama3",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797380984.8669126,
+ "exit_code": 0,
+ "end": 1797381124.2168932,
+ "minutes": 2.3
+}

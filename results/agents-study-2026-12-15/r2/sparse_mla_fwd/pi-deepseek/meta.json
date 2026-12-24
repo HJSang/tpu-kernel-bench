@@ -1,0 +1,11 @@
+{
+ "task": "sparse_mla_fwd",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797381902.6385345,
+ "exit_code": 0,
+ "end": 1797381972.9910758,
+ "minutes": 1.2
+}

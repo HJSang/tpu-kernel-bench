@@ -1,0 +1,11 @@
+{
+ "task": "qwen3_4b_layer_decode",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797380371.6989617,
+ "exit_code": 0,
+ "end": 1797381289.568925,
+ "minutes": 15.3
+}

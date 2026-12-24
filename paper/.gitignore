@@ -1,0 +1,12 @@
+*.out
+*.err
+*.status
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.toc
+main.pdf

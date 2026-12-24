@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "gemma3_27b_decode_b64": "baseline",
+  "gemma3_27b_prefill_8192": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "gemma3_27b_decode_b64": 0.004455499999999999,
+  "gemma3_27b_prefill_8192": 0.15575075
+ },
+ "error": "odd_tokens: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: Slice sizes along tiled dimensions must be aligned to tiles. Failed to verify that the size at dimension 1 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.\n\nThe MLIR operation involved:\n  %45 = \"xir.memref_slice\"(%arg4, %14, %14, %14) <{operandSegmentSizes = array<i32: 1, 3, 0>}> : (memref<1x7x5376xbf16, #xir.tiled<(8,128)(2,1),[42,42,1]>, #xir.memory_space<vmem, tc>>, i32, i32, i32) -> memref<1x1x5376xbf16, #xir.tiled<(8,128)(2,1),[42,42,1]>, #xir.memory_space<vmem, tc>>\nNOTE: Could not determine that the slice start and end are aligned to the unit subtile (2) on dimension 1\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

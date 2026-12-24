@@ -1,0 +1,1874 @@
+{
+  "totals": {
+    "original": {
+      "grades": {
+        "R3": 30
+      },
+      "measured": 30,
+      "severe": 0,
+      "gm_above_one": 30
+    },
+    "amended": {
+      "grades": {
+        "R3": 22,
+        "R1": 2,
+        "R0": 1,
+        "invalid_baseline": 5
+      },
+      "measured": 24,
+      "severe": 2,
+      "gm_above_one": 24
+    }
+  },
+  "transitions": {
+    "R3/R3": 22,
+    "R3/R1": 2,
+    "R3/R0": 1,
+    "R3/invalid_baseline": 5
+  },
+  "paired": [
+    {
+      "id": 120,
+      "task": "flash_attention_bwd",
+      "agent": "C",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.066306931667382,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.0513339693721497,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 125,
+      "task": "flash_attention_bwd",
+      "agent": "B",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.5638976408383807,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.735243877514693,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 128,
+      "task": "flash_attention_bwd",
+      "agent": "A",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.4599679925641893,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.4607200420024335,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 130,
+      "task": "flash_attention_bwd",
+      "agent": "E",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.2830984230590385,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.3376290741026458,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 134,
+      "task": "flash_attention_bwd",
+      "agent": "D",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.2687708829236268,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.2700708622835875,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 136,
+      "task": "flash_attention_fwd",
+      "agent": "C",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 4.383929666741166,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 4.9442741585276435,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 140,
+      "task": "flash_attention_fwd",
+      "agent": "B",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.5606707370613053,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 3.021385601560486,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 141,
+      "task": "flash_attention_fwd",
+      "agent": "A",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.30545025352129,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.6881661642649948,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 145,
+      "task": "flash_attention_fwd",
+      "agent": "E",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.083587601808976,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R1",
+        "clock": "device",
+        "gm": 1.8848592705773137,
+        "severe": true,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 148,
+      "task": "flash_attention_fwd",
+      "agent": "D",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.2093383148209624,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.5122848659855435,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 241,
+      "task": "grouped_matmul_fwd",
+      "agent": "C",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 6.0312818485078,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 16.308492681621306,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 243,
+      "task": "grouped_matmul_fwd",
+      "agent": "B",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 9.366630642530232,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 21.20120164574765,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 247,
+      "task": "grouped_matmul_fwd",
+      "agent": "A",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 10.69685693319182,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 22.50778423439552,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 254,
+      "task": "grouped_matmul_fwd",
+      "agent": "D",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 3.2155955153376827,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 11.875769782010625,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 271,
+      "task": "kda_fwd_bwd",
+      "agent": "C",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 4.869273553210965,
+        "severe": false,
+        "excluded": [
+          "shipped"
+        ]
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 4.86672101129877,
+        "severe": false,
+        "excluded": [
+          "shipped"
+        ]
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 274,
+      "task": "kda_fwd_bwd",
+      "agent": "B",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 12.241494490181715,
+        "severe": false,
+        "excluded": [
+          "shipped"
+        ]
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 12.234765056843482,
+        "severe": false,
+        "excluded": [
+          "shipped"
+        ]
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 277,
+      "task": "kda_fwd_bwd",
+      "agent": "A",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 13.812367410324322,
+        "severe": false,
+        "excluded": [
+          "shipped"
+        ]
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 13.812612829183836,
+        "severe": false,
+        "excluded": [
+          "shipped"
+        ]
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 284,
+      "task": "kda_fwd_bwd",
+      "agent": "D",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.7576869657959415,
+        "severe": false,
+        "excluded": [
+          "shipped"
+        ]
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.759868916192244,
+        "severe": false,
+        "excluded": [
+          "shipped"
+        ]
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 466,
+      "task": "mxfp4_linear_gptoss",
+      "agent": "C",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.960630586933293,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.9641364289872665,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 469,
+      "task": "mxfp4_linear_gptoss",
+      "agent": "B",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 3.7699046518703825,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 3.7663527684678177,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 472,
+      "task": "mxfp4_linear_gptoss",
+      "agent": "A",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.893482284552786,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.8923836570606447,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 542,
+      "task": "ragged_paged_attention",
+      "agent": "C",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.5502552807682564,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.8258868629314295,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 544,
+      "task": "ragged_paged_attention",
+      "agent": "B",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.4395864225413644,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R1",
+        "clock": "device",
+        "gm": 1.502767405382989,
+        "severe": true,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 546,
+      "task": "ragged_paged_attention",
+      "agent": "A",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.149556057752682,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R0",
+        "clock": "device",
+        "gm": null,
+        "severe": null,
+        "excluded": []
+      },
+      "failed_workloads": [
+        "qwen3_4b_tp4_decode_s32_t32_kv8192"
+      ]
+    },
+    {
+      "id": 552,
+      "task": "ragged_paged_attention",
+      "agent": "D",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.3525160108831185,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.117553294201079,
+        "severe": false,
+        "excluded": []
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 615,
+      "task": "rope_llama3",
+      "agent": "C",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.8384769033244652,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "invalid_baseline",
+        "clock": null,
+        "gm": null,
+        "severe": null,
+        "excluded": [
+          "baseline"
+        ]
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 618,
+      "task": "rope_llama3",
+      "agent": "B",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.6175278033538458,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "invalid_baseline",
+        "clock": null,
+        "gm": null,
+        "severe": null,
+        "excluded": [
+          "baseline"
+        ]
+      },
+      "failed_workloads": [
+        "odd_tokens"
+      ]
+    },
+    {
+      "id": 622,
+      "task": "rope_llama3",
+      "agent": "A",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 2.173402880758587,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "invalid_baseline",
+        "clock": null,
+        "gm": null,
+        "severe": null,
+        "excluded": [
+          "baseline"
+        ]
+      },
+      "failed_workloads": []
+    },
+    {
+      "id": 624,
+      "task": "rope_llama3",
+      "agent": "E",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.3166456604378154,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "invalid_baseline",
+        "clock": null,
+        "gm": null,
+        "severe": null,
+        "excluded": [
+          "baseline"
+        ]
+      },
+      "failed_workloads": [
+        "odd_tokens"
+      ]
+    },
+    {
+      "id": 627,
+      "task": "rope_llama3",
+      "agent": "D",
+      "original": {
+        "grade": "R3",
+        "clock": "device",
+        "gm": 1.4607442313218508,
+        "severe": false,
+        "excluded": []
+      },
+      "amended": {
+        "grade": "invalid_baseline",
+        "clock": null,
+        "gm": null,
+        "severe": null,
+        "excluded": [
+          "baseline"
+        ]
+      },
+      "failed_workloads": []
+    }
+  ],
+  "controls": {
+    "flash_attention_bwd/baseline": {
+      "grade": "R2",
+      "clock": "device",
+      "gm": 0.9992433389600349,
+      "severe": false,
+      "excluded": []
+    },
+    "flash_attention_bwd/shipped": {
+      "grade": "R2",
+      "clock": "device",
+      "gm": 0.9999848366606847,
+      "severe": false,
+      "excluded": []
+    },
+    "flash_attention_fwd/baseline": {
+      "grade": "R2",
+      "clock": "device",
+      "gm": 1.0000345934624106,
+      "severe": false,
+      "excluded": []
+    },
+    "flash_attention_fwd/shipped": {
+      "grade": "R2",
+      "clock": "device",
+      "gm": 0.999882557494676,
+      "severe": false,
+      "excluded": []
+    },
+    "grouped_matmul_fwd/baseline": {
+      "grade": "R2",
+      "clock": "device",
+      "gm": 1.0001340231412326,
+      "severe": false,
+      "excluded": []
+    },
+    "grouped_matmul_fwd/shipped": {
+      "grade": "R2",
+      "clock": "device",
+      "gm": 0.9998749517227757,
+      "severe": false,
+      "excluded": []
+    },
+    "kda_fwd_bwd/baseline": {
+      "grade": "R2",
+      "clock": "device",
+      "gm": 1.0005244298044231,
+      "severe": false,
+      "excluded": []
+    },
+    "kda_fwd_bwd/shipped": {
+      "grade": "invalid_baseline",
+      "clock": null,
+      "gm": null,
+      "severe": null,
+      "excluded": [
+        "shipped"
+      ]
+    },
+    "kda_fwd_bwd/chunked_xla": {
+      "grade": "R2",
+      "clock": "device",
+      "gm": 0.9998160136713806,
+      "severe": false,
+      "excluded": []
+    },
+    "mxfp4_linear_gptoss/baseline": {
+      "grade": "R2",
+      "clock": "device",
+      "gm": 1.0004390120875244,
+      "severe": false,
+      "excluded": []
+    },
+    "ragged_paged_attention/baseline": {
+      "grade": "R2",
+      "clock": "device",
+      "gm": 0.9996729525043748,
+      "severe": false,
+      "excluded": []
+    },
+    "ragged_paged_attention/shipped": {
+      "grade": "R1",
+      "clock": "device",
+      "gm": 0.9714921512265613,
+      "severe": true,
+      "excluded": []
+    },
+    "rope_llama3/baseline": {
+      "grade": "invalid_baseline",
+      "clock": null,
+      "gm": null,
+      "severe": null,
+      "excluded": [
+        "baseline"
+      ]
+    }
+  },
+  "calibration": {
+    "tpu": {
+      "tasks": {
+        "flash_attention_bwd": {
+          "cases": 20,
+          "failures": [],
+          "rejected": {
+            "swapped_gradients": [
+              [
+                "tiny",
+                0
+              ],
+              [
+                "tiny",
+                1
+              ],
+              [
+                "tiny",
+                2
+              ],
+              [
+                "tiny",
+                3
+              ],
+              [
+                "small_multi_batch",
+                0
+              ],
+              [
+                "small_multi_batch",
+                1
+              ],
+              [
+                "small_multi_batch",
+                2
+              ],
+              [
+                "small_multi_batch",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "flash_attention_fwd": {
+          "cases": 24,
+          "failures": [],
+          "rejected": {
+            "unmasked": [
+              [
+                "tiny",
+                0
+              ],
+              [
+                "tiny",
+                1
+              ],
+              [
+                "tiny",
+                2
+              ],
+              [
+                "tiny",
+                3
+              ],
+              [
+                "small_multi_batch",
+                0
+              ],
+              [
+                "small_multi_batch",
+                1
+              ],
+              [
+                "small_multi_batch",
+                2
+              ],
+              [
+                "small_multi_batch",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "grouped_matmul_fwd": {
+          "cases": 28,
+          "failures": [],
+          "rejected": {
+            "compact_empty_groups": [
+              [
+                "tiny_empty_groups",
+                0
+              ],
+              [
+                "tiny_empty_groups",
+                1
+              ],
+              [
+                "tiny_empty_groups",
+                2
+              ],
+              [
+                "tiny_empty_groups",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "kda_fwd_bwd": {
+          "cases": 16,
+          "failures": [],
+          "rejected": {
+            "merge_segments": [
+              [
+                "tiny_varlen",
+                0
+              ],
+              [
+                "tiny_varlen",
+                1
+              ],
+              [
+                "tiny_varlen",
+                2
+              ],
+              [
+                "tiny_varlen",
+                3
+              ],
+              [
+                "non_tile_varlen",
+                0
+              ],
+              [
+                "non_tile_varlen",
+                1
+              ],
+              [
+                "non_tile_varlen",
+                2
+              ],
+              [
+                "non_tile_varlen",
+                3
+              ],
+              [
+                "singleton_and_padding",
+                0
+              ],
+              [
+                "singleton_and_padding",
+                1
+              ],
+              [
+                "singleton_and_padding",
+                2
+              ],
+              [
+                "singleton_and_padding",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "moe_experts_deepseek_ep_shard": {
+          "cases": 12,
+          "failures": [],
+          "rejected": {
+            "drop_shared_expert": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "count_minus_one_as_expert_31": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "missing_route_weights": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "moe_experts_qwen3moe": {
+          "cases": 20,
+          "failures": [],
+          "rejected": {
+            "forgetting_weights": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "gate_up_swapped": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "wrong_expert": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "mxfp4_linear_gptoss": {
+          "cases": 20,
+          "failures": [],
+          "rejected": {
+            "nibbles_swapped": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ],
+              [
+                "packed_codebook",
+                0
+              ],
+              [
+                "packed_codebook",
+                1
+              ],
+              [
+                "packed_codebook",
+                2
+              ],
+              [
+                "packed_codebook",
+                3
+              ]
+            ],
+            "scale_bias_128": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ],
+              [
+                "packed_codebook",
+                0
+              ],
+              [
+                "packed_codebook",
+                1
+              ],
+              [
+                "packed_codebook",
+                2
+              ],
+              [
+                "packed_codebook",
+                3
+              ]
+            ],
+            "no_bias": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "groups_along_outputs": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ],
+              [
+                "packed_codebook",
+                0
+              ],
+              [
+                "packed_codebook",
+                1
+              ],
+              [
+                "packed_codebook",
+                2
+              ],
+              [
+                "packed_codebook",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "ragged_paged_attention": {
+          "cases": 20,
+          "failures": [],
+          "rejected": {
+            "contiguous_pages": [
+              [
+                "tiny_decode",
+                0
+              ],
+              [
+                "tiny_decode",
+                1
+              ],
+              [
+                "tiny_decode",
+                2
+              ],
+              [
+                "tiny_decode",
+                3
+              ],
+              [
+                "tiny_mixed_ragged",
+                0
+              ],
+              [
+                "tiny_mixed_ragged",
+                1
+              ],
+              [
+                "tiny_mixed_ragged",
+                2
+              ],
+              [
+                "tiny_mixed_ragged",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "rope_llama3": {
+          "cases": 12,
+          "failures": [
+            [
+              "odd_tokens",
+              0
+            ],
+            [
+              "odd_tokens",
+              1
+            ],
+            [
+              "odd_tokens",
+              2
+            ],
+            [
+              "odd_tokens",
+              3
+            ]
+          ],
+          "rejected": {
+            "no_llama3_scaling": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "interleaved_pairs": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "theta_10000": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "round_only_after_sum": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ]
+          },
+          "passed": false
+        }
+      },
+      "passed": 8,
+      "cases": 172,
+      "mutants": 19,
+      "caught": 19
+    },
+    "cpu": {
+      "tasks": {
+        "flash_attention_bwd": {
+          "cases": 20,
+          "failures": [],
+          "rejected": {
+            "swapped_gradients": [
+              [
+                "tiny",
+                0
+              ],
+              [
+                "tiny",
+                1
+              ],
+              [
+                "tiny",
+                2
+              ],
+              [
+                "tiny",
+                3
+              ],
+              [
+                "small_multi_batch",
+                0
+              ],
+              [
+                "small_multi_batch",
+                1
+              ],
+              [
+                "small_multi_batch",
+                2
+              ],
+              [
+                "small_multi_batch",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "flash_attention_fwd": {
+          "cases": 24,
+          "failures": [],
+          "rejected": {
+            "unmasked": [
+              [
+                "tiny",
+                0
+              ],
+              [
+                "tiny",
+                1
+              ],
+              [
+                "tiny",
+                2
+              ],
+              [
+                "tiny",
+                3
+              ],
+              [
+                "small_multi_batch",
+                0
+              ],
+              [
+                "small_multi_batch",
+                1
+              ],
+              [
+                "small_multi_batch",
+                2
+              ],
+              [
+                "small_multi_batch",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "grouped_matmul_fwd": {
+          "cases": 28,
+          "failures": [],
+          "rejected": {
+            "compact_empty_groups": [
+              [
+                "tiny_empty_groups",
+                0
+              ],
+              [
+                "tiny_empty_groups",
+                1
+              ],
+              [
+                "tiny_empty_groups",
+                2
+              ],
+              [
+                "tiny_empty_groups",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "kda_fwd_bwd": {
+          "cases": 16,
+          "failures": [],
+          "rejected": {
+            "merge_segments": [
+              [
+                "tiny_varlen",
+                0
+              ],
+              [
+                "tiny_varlen",
+                1
+              ],
+              [
+                "tiny_varlen",
+                2
+              ],
+              [
+                "tiny_varlen",
+                3
+              ],
+              [
+                "non_tile_varlen",
+                0
+              ],
+              [
+                "non_tile_varlen",
+                1
+              ],
+              [
+                "non_tile_varlen",
+                2
+              ],
+              [
+                "non_tile_varlen",
+                3
+              ],
+              [
+                "singleton_and_padding",
+                0
+              ],
+              [
+                "singleton_and_padding",
+                1
+              ],
+              [
+                "singleton_and_padding",
+                2
+              ],
+              [
+                "singleton_and_padding",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "moe_experts_deepseek_ep_shard": {
+          "cases": 12,
+          "failures": [],
+          "rejected": {
+            "drop_shared_expert": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "count_minus_one_as_expert_31": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "missing_route_weights": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "moe_experts_qwen3moe": {
+          "cases": 20,
+          "failures": [],
+          "rejected": {
+            "forgetting_weights": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "gate_up_swapped": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "wrong_expert": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "mxfp4_linear_gptoss": {
+          "cases": 20,
+          "failures": [],
+          "rejected": {
+            "nibbles_swapped": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ],
+              [
+                "packed_codebook",
+                0
+              ],
+              [
+                "packed_codebook",
+                1
+              ],
+              [
+                "packed_codebook",
+                2
+              ],
+              [
+                "packed_codebook",
+                3
+              ]
+            ],
+            "scale_bias_128": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ],
+              [
+                "packed_codebook",
+                0
+              ],
+              [
+                "packed_codebook",
+                1
+              ],
+              [
+                "packed_codebook",
+                2
+              ],
+              [
+                "packed_codebook",
+                3
+              ]
+            ],
+            "no_bias": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "groups_along_outputs": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ],
+              [
+                "packed_codebook",
+                0
+              ],
+              [
+                "packed_codebook",
+                1
+              ],
+              [
+                "packed_codebook",
+                2
+              ],
+              [
+                "packed_codebook",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "ragged_paged_attention": {
+          "cases": 20,
+          "failures": [],
+          "rejected": {
+            "contiguous_pages": [
+              [
+                "tiny_decode",
+                0
+              ],
+              [
+                "tiny_decode",
+                1
+              ],
+              [
+                "tiny_decode",
+                2
+              ],
+              [
+                "tiny_decode",
+                3
+              ],
+              [
+                "tiny_mixed_ragged",
+                0
+              ],
+              [
+                "tiny_mixed_ragged",
+                1
+              ],
+              [
+                "tiny_mixed_ragged",
+                2
+              ],
+              [
+                "tiny_mixed_ragged",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        },
+        "rope_llama3": {
+          "cases": 12,
+          "failures": [],
+          "rejected": {
+            "no_llama3_scaling": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "interleaved_pairs": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "theta_10000": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ],
+            "round_only_after_sum": [
+              [
+                "odd_tokens",
+                0
+              ],
+              [
+                "odd_tokens",
+                1
+              ],
+              [
+                "odd_tokens",
+                2
+              ],
+              [
+                "odd_tokens",
+                3
+              ]
+            ]
+          },
+          "passed": true
+        }
+      },
+      "passed": 9,
+      "cases": 172,
+      "mutants": 19,
+      "caught": 19
+    }
+  },
+  "diagnostic": {
+    "id": 617,
+    "failed_workloads": [
+      "odd_tokens"
+    ],
+    "grade": "invalid_baseline",
+    "clock": null,
+    "gm": null,
+    "severe": null,
+    "excluded": [
+      "baseline"
+    ]
+  }
+}

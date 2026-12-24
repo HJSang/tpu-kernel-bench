@@ -1,0 +1,5 @@
+Implemented one persistent Pallas kernel per batch/head. Each head’s Q/K/V/dO is loaded into VMEM once. An online-softmax forward pass saves O, row maxima, and normalizers; the backward pass then walks each causal tile once and reuses its P and dS for dQ, dK, and dV. dK/dV remain in local accumulators over the query loop, while dQ accumulates in float32 VMEM. All probability/cotangent calculations and gradient accumulations use float32, with bf16 only for MXU inputs and final outputs.
+
+Checked all four input sets on both CPU correctness workloads: all outputs passed. `lower_check` succeeded for every workload at TPU7x shapes, and the solution scanner passed. The kernel requests the available 64 MiB VMEM limit; its full-head inputs, outputs, statistics, and scratch fit within that budget.
+
+Expected speedups are approximately 1.3–1.8x on b4_s1024, 1.5–2.2x on b1_s2048, and 2–3x on b1_s4096. These are analytical estimates, not device measurements: the implementation reduces backward attention from two separately recomputed passes to one fused pass and eliminates repeated HBM tile traffic, with larger sequences benefiting most.

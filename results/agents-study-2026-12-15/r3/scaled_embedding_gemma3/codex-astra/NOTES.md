@@ -1,0 +1,5 @@
+Decode uses one Pallas program. Each token issues a strided DMA for the aligned pair of bf16 rows containing its embedding. Eight independent groups let scaling start while later reads finish. A shift and mask select the requested half of each packed word and widen it exactly to float32. Multiplication by 73.5 is exact before bf16 rounding. Prefill and odd lengths use XLA gather without negative-index wrapping, since token IDs are in range.
+
+The scanner, TPU7x lowering, and offline libtpu 0.0.53.1 compilation passed for all shapes. Decode used 1.97 MiB of scoped VMEM. CPU checks matched the reference exactly for four full-size odd and prefill input sets each, checked separately for memory. Decode passed TPU interpret checks with 256 × 5376 and 262208 × 128 tables, including repeated and boundary IDs.
+
+I estimate 1.2–1.4× for decode from fewer scheduled instructions for unpacking and scaling, with the same HBM read volume. I expect about 1.0× for prefill because XLA retains its SparseCore gather and separate multiply. No TPU timings were available.

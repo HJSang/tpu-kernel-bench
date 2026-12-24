@@ -1,0 +1,11 @@
+{
+ "task": "attention_prefill_gqa",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797377764.9294598,
+ "exit_code": 0,
+ "end": 1797378543.3221297,
+ "minutes": 13.0
+}

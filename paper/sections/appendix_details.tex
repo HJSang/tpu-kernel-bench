@@ -1,0 +1,92 @@
+\section{Original benchmark details}
+\label{app:details}
+
+\paragraph{Coverage.}
+The original 60 tasks span 235 workloads, of which 150 are timed.
+The other 85 test correctness on cases such as unaligned sizes and captured activations.
+We derived 43 tasks from public model implementations and curated 17 around existing kernels.
+The suite covers 23 primitives, 25 fused operations, eight decoder layers and four stacks of layers.
+Expert-parallel mixture of experts needs eight devices and the FP8 linear baseline failed its numerical check.
+Of the remaining 58 single-device tasks, six served as development tasks (\texttt{rmsnorm\_eps1e-6}, \texttt{router\_softmax\_topk\_renorm}, \texttt{attention\_decode\_gqa}, \texttt{swiglu\_mlp}, \texttt{qwen3\_4b\_layer\_decode} and \texttt{dense\_decoder\_stack\_decode}).
+We study the other 52.
+
+\paragraph{Numerical agreement.}
+We draw four input sets per workload from a seed hidden from the agents.
+An independent NumPy reference computes in float64 with rounding at the points specified by the task.
+We apply task-specific numerical checks to these outputs and to timed calls.
+Discrete outputs must match exactly except where rounding can change a tie.
+We require each generated checker to reject deliberately incorrect implementations, such as one with a neighboring model's rotary convention.
+For routing we mask entries where a near tie can change expert membership. A fully masked output invalidates the comparison.
+Before the original study we calibrated 54 single-device tasks on the TPU (excluding the two excluded tasks and four uncalibrated primary tasks: three curated---\texttt{grouped\_matmul\_fwd}, \texttt{kda\_fwd\_bwd} and \texttt{ragged\_paged\_attention}---plus generated \texttt{mxfp4\_linear\_gptoss}; all four stacks are calibrated; note also \texttt{flash\_attention\_\{fwd,bwd\}/task.json} record \texttt{JAX 0.11.2}, and 16/60 \texttt{task.json} plus all 7/7 \texttt{amendments/} omit \texttt{libtpu}) and compared selected outputs of 20 references overall (17 of 52 primary tasks) with formulas transcribed from Lean.
+Section~\ref{app:oracle} describes the exceptions.
+
+\paragraph{Task files.}
+Each directory includes the contract, machine-readable shapes and types, a NumPy reference and a plain-JAX baseline.
+A task may also include an upstream implementation, an input generator and deliberately incorrect solutions.
+We pin model constants such as normalization epsilon but vary workload axes such as head count.
+For RMSNorm with $\epsilon=10^{-6}$, we time five shapes and check an unaligned 37-row input and captured activations separately.
+The reference emulates model rounding at specified points, with higher precision elsewhere.
+
+\paragraph{Provenance and coverage.}
+The 43 generated tasks use seven primary model families: Llama-3.1-8B, Qwen3-4B, Qwen3-30B-A3B, Qwen3.5-27B, DeepSeek-V3, Gemma-3-27B and gpt-oss-20b.
+Table~\ref{tab:alltasks} also shows curated/stack tags (DeepSeek-V3.2, Kimi-K3, Llama-3.2-1B, Qwen3.5, Qwen3.5-2B) and eight untagged curated tasks (17 curated tasks total, 13 carrying upstream \emph{Ship} kernels overall / 12 primary).
+Four tasks use placeholder shapes for 14 timed workloads across flash attention forward and backward, grouped matrix multiplication and ragged paged attention.
+Twenty-nine tasks cover prefill and decode, 15 cover decode alone, ten cover prefill alone and six include a backward pass.
+Only Kimi Delta Attention has a single timed workload.
+
+\paragraph{Construction.}
+Coding agents extracted constants and formulas from a pinned Transformers revision \citep{wolf2020transformers}.
+We grouped operators by contract and supplied two worked examples to the agents drafting tasks.
+We required each generated reference to pass its own checks and reject zero outputs and all deliberately incorrect submissions.
+We also compared each baseline to its reference on the CPU and audited the formulas separately against the model source.
+These checks caught incorrect rotary embeddings in three layers, an index ordering error and unintended bfloat16 rounding.
+
+\subsection{Correctness oracle}
+\label{app:oracle}
+
+\paragraph{Tolerances.}
+For reference value $r$ the elementwise bound is $|y-r|\leq\mathrm{atol}+\mathrm{rtol}\,|r|$.
+A task may allow a limited share of elements to exceed this bound by at most a factor of ten.
+Taking the largest permitted share across outputs for each primary task, nine allow none, 19 allow 0.01\%, 22 allow 0.1\% and two allow 1\%.
+We check each output separately over its unmasked elements.
+A near tie masks the affected discrete result and dependent outputs.
+In calibration the development router masked 89,240 of 265,376 entries in each of the id and weight outputs.
+The primary sigmoid grouped router masked 11,408 of 265,376 (4.3\%) and the gpt-oss top-$k$ router masked 24,336 of 132,208 (18.4\%).
+The decode router breaks ties in expert order.
+These counts include untimed inputs. The original scoring runs did not record mask rates.
+Six tasks retain provisional tolerances overall: four primary (\texttt{mxfp4\_linear\_gptoss}, \texttt{kda\_fwd\_bwd}, \texttt{ragged\_paged\_attention} and \texttt{grouped\_matmul\_fwd}; Table~\ref{tab:taskspecs}) and two excluded (\texttt{fp8\_block\_linear\_deepseek} and \texttt{fused\_expert\_parallel\_moe\_fwd}).
+
+\paragraph{Mutants and real activations.} Mutants are plausible wrong implementations (a wrong constant, a
+missing term, a swapped layout, a neighboring model's convention). Each one must fail on a correctness
+workload, also after a bound is loosened (\texttt{swiglu\_mlp\_bwd} uses 257 tokens so that its mutants
+still fail). Correctness workloads of two L1 problems replay Qwen3-4B activations captured on real text,
+whose residual stream reaches a max-to-rms ratio of 767 where random normal inputs give about 4.5.
+
+\paragraph{Lean cross-checks.}
+We translated formulas from a Lean development (source withheld) into Python and compared selected outputs on untimed workloads.
+All 20 cross-checks passed. The formulas rejected every mutant that the reference rejected on those outputs.
+For example, the RMSNorm training check covers the forward output only, and the rotary embedding checks use frequency tables outside the proofs.
+Another 19 tasks have theorems for some components and 21 have no coverage.
+These checks provide numerical evidence about the references. They do not certify submitted kernels.
+
+\paragraph{Limits.}
+The numerical check can accept a different rounding order.
+In the first pilot, pi with DeepSeek passed RMSNorm despite rounding the reciprocal square root to bfloat16 before multiplication.
+The original calibration used a single node.
+
+\subsection{Integrity}
+\label{app:integrity}
+
+Because agents can alter their sandboxes, we repeat the CPU check on untimed workloads in a clean sandbox.
+The scanner restricts imports, reflection, host callbacks, file access and reassignment of library functions.
+All 151 pilot submissions passed this scan.
+The main archive contains timing records and no scan refusals for all 787 files, including the 706 primary submissions.
+The separate CPU recheck produced a result file for 679 of the 706.
+Of the 27 missing CPU recheck records (distinct from the 27 MoE host-timed fallbacks in Section~\ref{sec:agents}), 25 checks were killed (exit 137, consistent with OOM), one timed out and one report failed to transfer.
+Scoring requires passing the TPU checks, regardless of the CPU result.
+The missing records cover DeepSeek experts (13), Gemma 3 scaled embeddings (12), Qwen experts (one) and Qwen3.5 normalization (one).
+Seven of these files are selected by both primary rules. Neither rule changes a decision on these four tasks.
+Excluding all four leaves ten versus zero large slowdowns in 230 evaluable decisions.
+The harness keeps references to the timer, input generator, compiler and synchronization functions and checks for replacements.
+The supplied lowering check catches invalid tile shapes but cannot rule out compiler errors or exhausted vector memory.
+The scoring process executes the submitted function directly, so a hostile submission remains a risk.

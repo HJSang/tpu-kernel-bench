@@ -1,0 +1,12 @@
+{
+ "task": "scaled_embedding_gemma3",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797381767.0364287,
+ "exit_code": 0,
+ "check_error": "CommandExitException: Command exited with code 137 and error:\n/bin/bash: line 1:   931 Killed                  timeout 1200 python -m tkb.harness dataset/problems/L1/scaled_embedding_gemma3 --impl /work/solution.py --no-time --untimed-only --out /work/check.json > /work/check.log 2>&1\n",
+ "end": 1797382299.5979831,
+ "minutes": 8.9
+}

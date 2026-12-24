@@ -1,0 +1,5 @@
+Implemented `/work/solution.py` as one fused Pallas TPU kernel over token blocks. It computes float32 YaRN phases and trigonometry once per token, rounds cosine/sine to bf16, and rotates Q and K in the same program. Swapped-half coefficients and duplicated cos/sin allow full-width 64-element arithmetic and full output stores rather than separate half-width operations. Prefill uses 128-token blocks; decode uses one 64-token block. VMEM use is comfortably below 32 MiB, including buffering.
+
+Checked `scan_solution.py` successfully, CPU correctness on `odd_long_positions` (`error: null`), and TPU v7x lowering for all three workloads (all errors null). No device timing is available here.
+
+Expected speedup: roughly 1.2–1.6x on 8192-token prefill from fusion, shared trigonometry, large DMA blocks, and full-width vector arithmetic; roughly 1.0–1.3x on decode from eliminating baseline fusion/launch overhead while retaining the same precision path.

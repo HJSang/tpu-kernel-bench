@@ -1,0 +1,11 @@
+{
+ "task": "ragged_gather_reduce",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797380806.5421205,
+ "exit_code": 0,
+ "end": 1797380941.563371,
+ "minutes": 2.3
+}

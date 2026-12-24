@@ -1,0 +1,11 @@
+{
+ "task": "moe_layer_gptoss",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797380118.379253,
+ "exit_code": 0,
+ "end": 1797380223.3994222,
+ "minutes": 1.8
+}

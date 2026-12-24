@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "gpt_oss_20b_gate_up_decode_b64": "baseline",
+  "gpt_oss_20b_gate_up_prefill_4096": "baseline",
+  "gpt_oss_20b_down_prefill_4096": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "gpt_oss_20b_gate_up_decode_b64": 0.6397470000000001,
+  "gpt_oss_20b_gate_up_prefill_4096": 0.82641725,
+  "gpt_oss_20b_down_prefill_4096": 0.222192
+ },
+ "error": "gpt_oss_20b_gate_up_decode_b64: JaxRuntimeError: RESOURCE_EXHAUSTED: E1001: CompileTimeScopedVmemOom:\nRan out of memory in memory space vmem while allocating on stack for %run.1 = bf16[64,5760]{1,0:T(8,128)(2,1)} custom-call(%copy-done, %copy.2.blocks_ref, %copy.3.scales_ref, %broadcast_in_dim.1.bias_ref.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[64,2880]{1,0}, u8[5760,90,16]{2,1,0}, u8[5760,90]{1,0}, bf16[5760,1]{1,0}}, frontend_attributes={kernel_metadata={}}, metadata={op_name=\"jit(run)/pallas_call\" stack_frame_id=9}. Scoped allocation with size 62.95M and limit 32.00M exceeded scoped vmem limit by 30.95M. It should not be possible to run out of scoped vmem - \nSee https://openxla.org/xla/errors/error_1001 for more details.",
+ "rung": 0
+}

@@ -1,0 +1,20 @@
+{
+ "task": "attention_sinks_sliding_gptoss",
+ "impl": "<study>/attention_sinks_sliding_gptoss/pi-kimi__r3/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "odd_window_crossing": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_attention_kernel` HLO name `run.1`: Only 32-bit scalar vector.extracts supported. Cast your input to a 32-bit type first.\n\nThe MLIR operation involved:\n  %56 = \"vector.extract\"(%55) <{static_position = array<i64: 0>}> : (vector<1xbf16>) -> bf16\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "gpt_oss_20b_prefill_4096": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_attention_kernel` HLO name `run.1`: Only 32-bit scalar vector.extracts supported. Cast your input to a 32-bit type first.\n\nThe MLIR operation involved:\n  %116 = \"vector.extract\"(%115) <{static_position = array<i64: 0>}> : (vector<1xbf16>) -> bf16\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "gpt_oss_20b_prefill_8192": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_attention_kernel` HLO name `run.1`: Only 32-bit scalar vector.extracts supported. Cast your input to a 32-bit type first.\n\nThe MLIR operation involved:\n  %116 = \"vector.extract\"(%115) <{static_position = array<i64: 0>}> : (vector<1xbf16>) -> bf16\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

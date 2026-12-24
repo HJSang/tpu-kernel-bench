@@ -1,0 +1,70 @@
+{
+  "plain": {
+    "gate_up_down": [
+      "%fusion.36 = bf16[8192,9728]{1,0:T(16,128)(2,1)} fusion(%w_gate.1, %get-tuple-element.19, %add_rsqrt_fusion.2, %copy-done.21), kind=kOutput, calls=%fused_computation.48, metadata={op_name=\"jit(run)/dot_general\" stack_frame_id=63}",
+      "%fusion.34 = bf16[8192,9728]{1,0:T(16,128)(2,1)} fusion(%w_up.1, %get-tuple-element.19, %add_rsqrt_fusion.2, %copy-done.21), kind=kOutput, calls=%fused_computation.47, metadata={op_name=\"jit(run)/dot_general\" stack_frame_id=61}",
+      "%fusion.27 = bf16[8192,2560]{0,1:T(8,128)(2,1)} fusion(%get-tuple-element.19, %w_down.1, %fusion.34, %fusion.36), kind=kOutput, calls=%fused_computation.39, metadata={op_name=\"jit(run)/dot_general\" stack_frame_id=80}"
+    ],
+    "%fused_computation.39": [
+      "%param_0.116 = bf16[8192,2560]{0,1:T(16,128)(2,1)} parameter(0)",
+      "%fusion.76 = bf16[8192,2560]{0,1:T(8,128)(2,1)} fusion(%param_0.116), kind=kLoop, output_to_operand_aliasing={{}: (0, {})}, calls=%copy_fusion.6",
+      "%param_2.114 = bf16[8192,9728]{1,0:T(16,128)(2,1)} parameter(2)",
+      "%param_3.43 = bf16[8192,9728]{1,0:T(16,128)(2,1)} parameter(3)",
+      "%fusion.29 = bf16[8192,9728]{1,0:T(8,128)(2,1)} fusion(%param_2.114, %param_3.43), kind=kLoop, calls=%fused_computation.11.clone.clone.clone.clone.clone, metadata={op_name=\"jit(run)/mul\" stack_frame_id=78}",
+      "%param_1.128 = bf16[9728,2560]{1,0:T(8,128)(2,1)} parameter(1)",
+      "%fusion.53 = bf16[9728,2560]{1,0:T(8,128)(2,1)} fusion(%param_1.128), kind=kLoop, calls=%bitcast_fusion.4",
+      "%convolution.13 = f32[8192,2560]{0,1:T(8,128)} convolution(%fusion.29, %fusion.53), dim_labels=bf_io->bf, metadata={op_name=\"jit(run)/dot_general\" stack_frame_id=80}",
+      "%convert_element_type.123 = bf16[8192,2560]{0,1:T(8,128)(2,1)} convert(%convolution.13), metadata={op_name=\"jit(run)/convert_element_type\" stack_frame_id=80}",
+      "ROOT %add.27 = bf16[8192,2560]{0,1:T(8,128)(2,1)} add(%fusion.76, %convert_element_type.123), metadata={op_name=\"jit(run)/add\" stack_frame_id=81}"
+    ],
+    "%fused_computation.11.clone.clone.clone.clone.clone": [
+      "%param_1.210 = bf16[8192,9728]{1,0:T(16,128)(2,1)} parameter(1)",
+      "%convert_element_type.125 = f32[8192,9728]{1,0:T(8,128)} convert(%param_1.210), metadata={op_name=\"jit(run)/convert_element_type\" stack_frame_id=77}",
+      "%constant.89 = f32[]{:T(128)} constant(1)",
+      "%broadcast_in_dim.10 = f32[8192,9728]{1,0:T(8,128)} broadcast(%constant.89), dimensions={}, metadata={op_name=\"jit(run)/jit(silu)/broadcast_in_dim\" stack_frame_id=78}",
+      "%neg.19 = f32[8192,9728]{1,0:T(8,128)} negate(%convert_element_type.125), metadata={op_name=\"jit(run)/jit(silu)/neg\" stack_frame_id=78}",
+      "%exp.24 = f32[8192,9728]{1,0:T(8,128)} exponential(%neg.19), metadata={op_name=\"jit(run)/jit(silu)/exp\" stack_frame_id=78}",
+      "%add_broadcast_in_dim.13 = f32[8192,9728]{1,0:T(8,128)} add(%exp.24, %broadcast_in_dim.10), metadata={op_name=\"jit(run)/jit(silu)/add;broadcast_in_dim\" stack_frame_id=78}",
+      "%div.33 = f32[8192,9728]{1,0:T(8,128)} divide(%broadcast_in_dim.10, %add_broadcast_in_dim.13), metadata={op_name=\"jit(run)/jit(silu)/div\" stack_frame_id=78}",
+      "%mul.137 = f32[8192,9728]{1,0:T(8,128)} multiply(%convert_element_type.125, %div.33), metadata={op_name=\"jit(run)/jit(silu)/mul\" stack_frame_id=78}",
+      "%convert_element_type.124 = bf16[8192,9728]{1,0:T(8,128)(2,1)} convert(%mul.137), metadata={op_name=\"jit(run)/convert_element_type\" stack_frame_id=78}",
+      "%param_0.205 = bf16[8192,9728]{1,0:T(16,128)(2,1)} parameter(0)",
+      "%fusion.77 = bf16[8192,9728]{1,0:T(8,128)(2,1)} fusion(%param_0.205), kind=kLoop, output_to_operand_aliasing={{}: (0, {})}, calls=%copy_fusion.7",
+      "ROOT %mul.136 = bf16[8192,9728]{1,0:T(8,128)(2,1)} multiply(%convert_element_type.124, %fusion.77), metadata={op_name=\"jit(run)/mul\" stack_frame_id=78}"
+    ]
+  },
+  "packed": {
+    "gate_up_down": [
+      "%convolution_convert_fusion.1 = bf16[8192,9728]{1,0:T(8,128)(2,1)} fusion(%w_gate.1, %get-tuple-element.19, %add_rsqrt_fusion.2, %copy-done.22), kind=kOutput, calls=%fused_computation.7, metadata={op_name=\"jit(run)/dot_general\" stack_frame_id=57}",
+      "%convolution_convert_fusion = bf16[8192,9728]{1,0:T(8,128)(2,1)} fusion(%w_up.1, %get-tuple-element.19, %add_rsqrt_fusion.2, %copy-done.22), kind=kOutput, calls=%fused_computation.6, metadata={op_name=\"jit(run)/dot_general\" stack_frame_id=55}",
+      "%fusion.18 = bf16[8192,2560]{0,1:T(8,128)(2,1)} fusion(%get-tuple-element.19, %run.1, %w_down.1), kind=kOutput, calls=%fused_computation.35, metadata={op_name=\"jit(run)/dot_general\" stack_frame_id=78}"
+    ],
+    "pack": [
+      "%pad_maximum_fusion.g_ref.u_ref = bf16[8192,19456]{1,0:T(8,128)(2,1)} fusion(%convolution_convert_fusion, %convolution_convert_fusion.1), kind=kLoop, calls=%fused_computation.5, metadata={op_name=\"jit(run)/concatenate\" stack_frame_id=15}"
+    ],
+    "%fused_computation.5": [
+      "%param_1.175 = bf16[8192,9728]{1,0:T(8,128)(2,1)} parameter(1)",
+      "%constant.55 = bf16[]{:T(256)} constant(-inf), metadata={op_name=\"jit(run)/jit(_where)/convert_element_type\" stack_frame_id=14}",
+      "%pad.9 = bf16[8192,19456]{1,0:T(8,128)(2,1)} pad(%param_1.175, %constant.55), padding=0_0x0_9728, metadata={op_name=\"jit(run)/concatenate\" stack_frame_id=15}",
+      "%convert.14 = f32[8192,19456]{1,0:T(8,128)} convert(%pad.9)",
+      "%param_0.18 = bf16[8192,9728]{1,0:T(8,128)(2,1)} parameter(0)",
+      "%pad.8 = bf16[8192,19456]{1,0:T(8,128)(2,1)} pad(%param_0.18, %constant.55), padding=0_0x9728_0, metadata={op_name=\"jit(run)/concatenate\" stack_frame_id=15}",
+      "%convert.15 = f32[8192,19456]{1,0:T(8,128)} convert(%pad.8)",
+      "%maximum.4 = f32[8192,19456]{1,0:T(8,128)} maximum(%convert.14, %convert.15), metadata={op_name=\"jit(run)/concatenate\" stack_frame_id=15}",
+      "ROOT %convert.16 = bf16[8192,19456]{1,0:T(8,128)(2,1)} convert(%maximum.4)"
+    ],
+    "activation": [
+      "%run.1 = bf16[8192,9728]{1,0:T(16,128)(2,1)} custom-call(%pad_maximum_fusion.g_ref.u_ref, %pad_maximum_fusion.g_ref.u_ref), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[8192,19456]{1,0}, bf16[8192,19456]{1,0}}"
+    ]
+  },
+  "split": {
+    "gate_up_down": [
+      "%convolution_convert_fusion.1.g_ref = bf16[8192,9728]{1,0:T(8,128)(2,1)} fusion(%w_gate.1, %get-tuple-element.19, %add_rsqrt_fusion.2, %copy-done.22), kind=kOutput, calls=%fused_computation.6, metadata={op_name=\"jit(run)/dot_general\" stack_frame_id=56}",
+      "%convolution_convert_fusion.u_ref = bf16[8192,9728]{1,0:T(8,128)(2,1)} fusion(%w_up.1, %get-tuple-element.19, %add_rsqrt_fusion.2, %copy-done.22), kind=kOutput, calls=%fused_computation.5, metadata={op_name=\"jit(run)/dot_general\" stack_frame_id=54}",
+      "%fusion.18 = bf16[8192,2560]{0,1:T(8,128)(2,1)} fusion(%get-tuple-element.19, %activate.1, %w_down.1), kind=kOutput, calls=%fused_computation.34, metadata={op_name=\"jit(run)/dot_general\" stack_frame_id=77}"
+    ],
+    "activation": [
+      "%activate.1 = bf16[8192,9728]{1,0:T(16,128)(2,1)} custom-call(%convolution_convert_fusion.1.g_ref, %convolution_convert_fusion.u_ref), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[8192,9728]{1,0}, bf16[8192,9728]{1,0}}"
+    ]
+  }
+}

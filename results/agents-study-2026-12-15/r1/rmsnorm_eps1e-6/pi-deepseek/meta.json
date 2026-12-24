@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_eps1e-6",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797380727.9788022,
+ "exit_code": 0,
+ "end": 1797381135.5187938,
+ "minutes": 6.8
+}

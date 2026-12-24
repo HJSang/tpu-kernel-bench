@@ -1,0 +1,11 @@
+{
+ "task": "moe_layer_gptoss",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797379704.164951,
+ "exit_code": 0,
+ "end": 1797380583.4701858,
+ "minutes": 14.7
+}

@@ -1,0 +1,26 @@
+{
+ "task": "linear_softmax_cross_entropy_fwd_bwd",
+ "impl": "<study>/linear_softmax_cross_entropy_fwd_bwd/pi-kimi__r3/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "tiny": {
+   "error": null
+  },
+  "non_tile_small": {
+   "error": null
+  },
+  "large_logits": {
+   "error": null
+  },
+  "tokamax_small": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `kernel` HLO name `run.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %10260 = \"xir.dynamic_gather\"(%7380, %10259) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<256x2048xf32>, vector<256x1xi32>) -> vector<256x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "public_medium_smoke": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `kernel` HLO name `run.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %33604 = \"xir.dynamic_gather\"(%28164, %33603) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<256x4096xf32>, vector<256x1xi32>) -> vector<256x1xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

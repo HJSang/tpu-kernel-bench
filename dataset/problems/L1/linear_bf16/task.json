@@ -1,0 +1,44 @@
+{
+  "name": "linear_bf16",
+  "level": 1,
+  "op": "linear",
+  "phase": "prefill+decode",
+  "models": ["llama31_8b", "gemma3_27b", "deepseek_v3", "qwen3_4b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["mxu_alignment", "weight_streaming", "vmem_tiling"],
+  "inputs": {
+    "x": {"shape": ["rows", "in_features"], "dtype": "bfloat16"},
+    "w": {"shape": ["in_features", "out_features"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["rows", "out_features"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/linear_bf16/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.26x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_projection", "timed": false, "axes": {"rows": 7, "in_features": 383, "out_features": 999},
+     "provenance": "correctness-only: rows and projection dimensions not multiples of 8 or 128 lanes"},
+    {"id": "llama31_8b_fused_qkv_prefill_8192", "timed": true, "axes": {"rows": 8192, "in_features": 4096, "out_features": 6144},
+     "provenance": "Llama-3.1-8B fused QKV projection, 4096 -> 4096+1024+1024, 8192-token prefill"},
+    {"id": "llama31_8b_o_proj_decode_b64", "timed": true, "axes": {"rows": 64, "in_features": 4096, "out_features": 4096},
+     "provenance": "Llama-3.1-8B attention o_proj at decode batch 64"},
+    {"id": "gemma3_27b_down_prefill_2048", "timed": true, "axes": {"rows": 2048, "in_features": 21504, "out_features": 5376},
+     "provenance": "Gemma-3-27B MLP down_proj, 21504 -> 5376, 2048-token prefill"},
+    {"id": "deepseek_v3_q_b_proj_prefill_2048", "timed": true, "axes": {"rows": 2048, "in_features": 1536, "out_features": 24576},
+     "provenance": "DeepSeek-V3 q_b_proj, 1536 -> 128 heads x 192 = 24576, 2048-token prefill"},
+    {"id": "qwen3_4b_lm_head_decode_b64", "timed": true, "axes": {"rows": 64, "in_features": 2560, "out_features": 151936},
+     "provenance": "Qwen3-4B tied LM head, 2560 -> 151936, decode batch 64"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/llama/modeling_llama.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gemma3/modeling_gemma3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3/modeling_qwen3.py",
+    "https://huggingface.co/unsloth/Meta-Llama-3.1-8B/blob/main/config.json",
+    "https://huggingface.co/google/gemma-3-27b-it/blob/main/config.json",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json",
+    "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json"
+  ]
+}

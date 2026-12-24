@@ -1,0 +1,11 @@
+{
+ "task": "moe_layer_gptoss",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797379718.110282,
+ "exit_code": 0,
+ "end": 1797380041.9708662,
+ "minutes": 5.4
+}

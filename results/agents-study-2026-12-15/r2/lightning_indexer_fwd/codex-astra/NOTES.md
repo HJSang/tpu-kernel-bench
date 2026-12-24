@@ -1,0 +1,5 @@
+One Pallas call keeps the 12 MiB cache in VMEM. Strided word loads separate FP8 keys and E8M0 scales. Four-query blocks share keys, with single queries for tails and decode. BF16 dots accumulate in float32. The kernel masks scores causally, extracts 16 maxima for eight queries at once, breaks ties by lowest position, and bitonically sorts the indices. Double-buffered inputs and outputs plus score scratch total under 27 MiB before compiler temporaries.
+
+The scanner passed. Both small workloads matched all four CPU input sets, and all four workloads lowered for TPU7x. I also tested short prefixes, ties, signed weights, and the 32-page selector separately. The CPU interpreter needs the packed word view constructed outside Pallas.
+
+My unmeasured estimates against shipped are **1.4× on decode_h64** from eliminating scheduling passes and the separate top-k handoff, and **1.6× on mixed_h64** from also scoring about 153k query–key pairs versus 299k with the default 16-query prefill blocks. TPU compilation, timing, and full-size correctness remain unverified. Register spills and near-ties after float32 rounding are the main uncertainties.

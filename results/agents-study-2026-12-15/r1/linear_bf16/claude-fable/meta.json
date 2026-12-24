@@ -1,0 +1,11 @@
+{
+ "task": "linear_bf16",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797379013.364373,
+ "exit_code": 0,
+ "end": 1797379600.5366588,
+ "minutes": 9.8
+}

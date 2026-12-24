@@ -1,0 +1,12 @@
+{
+ "task": "moe_experts_deepseek_ep_shard",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797379928.382218,
+ "exit_code": 0,
+ "check_error": "CommandExitException: Command exited with code 137 and error:\n/bin/bash: line 1:   931 Killed                  timeout 1200 python -m tkb.harness dataset/problems/L2/moe_experts_deepseek_ep_shard --impl /work/solution.py --no-time --untimed-only --out /work/check.json > /work/check.log 2>&1\n",
+ "end": 1797380435.4421225,
+ "minutes": 8.5
+}

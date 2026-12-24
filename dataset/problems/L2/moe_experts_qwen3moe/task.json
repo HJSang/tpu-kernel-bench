@@ -1,0 +1,44 @@
+{
+  "name": "moe_experts_qwen3moe",
+  "level": 2,
+  "op": "moe_experts",
+  "phase": "prefill+decode",
+  "models": ["qwen3_30b_a3b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["data_dependent_weight_streaming", "operator_fusion", "mxu_alignment", "weight_streaming"],
+  "inputs": {
+    "x": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"},
+    "topk_ids": {"shape": ["tokens", "top_k"], "dtype": "int32"},
+    "topk_weights": {"shape": ["tokens", "top_k"], "dtype": "float32"},
+    "w_gate_up": {"shape": ["experts", "hidden", "gate_up"], "dtype": "bfloat16"},
+    "w_down": {"shape": ["experts", "intermediate", "hidden"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/moe_experts_qwen3moe/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.52x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false,
+     "axes": {"tokens": 37, "hidden": 2048, "intermediate": 768, "gate_up": 1536, "experts": 128, "top_k": 8, "skewed": false},
+     "provenance": "correctness-only: 37 tokens, 128 Qwen3-30B-A3B experts of width 768, top-8"},
+    {"id": "qwen3_30b_a3b_prefill_2048_uniform", "timed": true,
+     "axes": {"tokens": 2048, "hidden": 2048, "intermediate": 768, "gate_up": 1536, "experts": 128, "top_k": 8, "skewed": false},
+     "provenance": "Qwen3MoeExperts over a 2048-token prefill with uniform routing"},
+    {"id": "qwen3_30b_a3b_prefill_8192_uniform", "timed": true,
+     "axes": {"tokens": 8192, "hidden": 2048, "intermediate": 768, "gate_up": 1536, "experts": 128, "top_k": 8, "skewed": false},
+     "provenance": "Qwen3MoeExperts over an 8192-token prefill with uniform routing"},
+    {"id": "qwen3_30b_a3b_prefill_2048_skewed", "timed": true,
+     "axes": {"tokens": 2048, "hidden": 2048, "intermediate": 768, "gate_up": 1536, "experts": 128, "top_k": 8, "skewed": true},
+     "provenance": "Qwen3MoeExperts, 2048 tokens; half route to experts 0 through 7"},
+    {"id": "qwen3_30b_a3b_decode_b64", "timed": true,
+     "axes": {"tokens": 64, "hidden": 2048, "intermediate": 768, "gate_up": 1536, "experts": 128, "top_k": 8, "skewed": false},
+     "provenance": "Qwen3MoeExperts at decode batch 64 with uniform routing"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
+    "https://huggingface.co/Qwen/Qwen3-30B-A3B/blob/main/config.json"
+  ]
+}

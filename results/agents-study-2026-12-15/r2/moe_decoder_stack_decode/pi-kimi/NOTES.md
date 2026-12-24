@@ -1,0 +1,5 @@
+Approach: replaced per-token expert-weight gathers with `jax.lax.ragged_dot`. Top-k selections are sorted by expert, activations and routing weights are permuted accordingly, and gate/up/down execute as grouped float32-accumulating HIGHEST-precision GEMMs. Thus each active expert slab can be streamed once rather than once per selecting token, without computing inactive experts. Routing normalization is performed on selected logits, algebraically equivalent to the contract. Attention now scores the new K/V separately instead of concatenating and copying both complete KV caches per layer. Routing weights are applied at intermediate width.
+
+Checked: the solution scanner passes; tiny and boundary CPU checks pass against the float64 reference; TPU v7x export lowering succeeds for all five workloads. No Pallas scratch or VMEM is used.
+
+Expected speedup: approximately 1.2–1.6x for batch 1 (eliminating gathered-weight copies), 1.4–2x for batch 8, and 2–3x for batch 32 (substantial expert deduplication plus larger grouped GEMM rows). KV-copy elimination should help every workload, especially batches 8 and 32. Actual TPU timing was unavailable in the sandbox.

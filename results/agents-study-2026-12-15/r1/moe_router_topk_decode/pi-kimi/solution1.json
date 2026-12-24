@@ -1,0 +1,93 @@
+{
+ "task": "moe_router_topk_decode",
+ "impl": "<study>/moe_router_topk_decode/pi-kimi__r1/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "exact_cutoff_tie_t1": {
+   "error": null
+  },
+  "exact_cutoff_tie_t8": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_argmax` HLO name `router_argmax.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %1339 = \"xir.dynamic_gather\"(%87, %1338) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<8x896xf32>, vector<8x16xi32>) -> vector<8x16xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "glm288_t4": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_argmax` HLO name `router_argmax.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %467 = \"xir.dynamic_gather\"(%466, %459) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<4x288xf32>, vector<4x8xi32>) -> vector<4x8xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "kimi896_decode_t1": {
+   "error": null,
+   "samples_ms": [
+    0.5423239999799989,
+    0.32381699566030875,
+    0.30189399694791064,
+    0.2936410019174218,
+    0.34405799669912085,
+    0.3987219970440492,
+    0.3009020001627505,
+    0.2917010060627945,
+    0.2863710033125244,
+    0.269911004579626,
+    0.2615729972603731,
+    0.24709299759706482,
+    0.24833300267346203,
+    0.24808600574033335,
+    0.2455020003253594,
+    0.2394539988017641,
+    0.23584200243931264,
+    0.22863099729875103,
+    0.255626997386571,
+    0.22967500262893736,
+    0.22918800095794722,
+    0.2274490034324117,
+    0.2529050034354441,
+    0.22936700406717137,
+    0.22345300385495648,
+    0.22653199994238093,
+    0.3167649992974475,
+    0.2948460023617372,
+    0.2509279947844334,
+    0.25082700449274853
+   ],
+   "device_samples_ms": [
+    0.003277,
+    0.003446,
+    0.003637,
+    0.00361,
+    0.003354,
+    0.003542,
+    0.003439,
+    0.003456,
+    0.00341,
+    0.003225,
+    0.003326,
+    0.003573,
+    0.003468,
+    0.003407,
+    0.003231,
+    0.0034,
+    0.003336,
+    0.003523,
+    0.00358,
+    0.003354,
+    0.003688,
+    0.003259,
+    0.003311,
+    0.003553,
+    0.003443,
+    0.003266,
+    0.003166,
+    0.003474,
+    0.003555,
+    0.003522
+   ]
+  },
+  "kimi896_decode_t16": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_argmax` HLO name `router_argmax.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %2815 = \"xir.dynamic_gather\"(%144, %2814) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<16x896xf32>, vector<16x16xi32>) -> vector<16x16xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "kimi896_decode_t64": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `router_argmax` HLO name `router_argmax.1`: Not implemented: Multiple source vregs along gather dimension\n\nThe MLIR operation involved:\n  %10330 = \"xir.dynamic_gather\"(%489, %10329) <{dimensions = array<i32: 1>}> {in_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">, #xir_tc.vpad<\"32,{0,0},(8,128)\">], out_layout = [#xir_tc.vpad<\"32,{0,0},(8,128)\">]} : (vector<64x896xf32>, vector<64x16xi32>) -> vector<64x16xf32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

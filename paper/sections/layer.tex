@@ -1,0 +1,139 @@
+\section{What changes inside a decoder layer?}
+\label{sec:layer}
+
+What happens to that prefill gain when the benchmark stops supplying the input?
+We compiled two versions of a Qwen3-4B decoder layer that differ only in the activation implementation.
+Both versions first concatenate the gate and up projections in the JAX source.
+One then uses plain JAX throughout. The other calls the original submitted Pallas kernel.
+We use the unmodified submission here, independently of the wrapper experiment.
+We organize the layer tests around three distinct integration outcomes: interface and fusion reversal (\texttt{silu\_and\_mul}), tolerance-masked decode loss paired with prefill amplification (\texttt{qkv\_proj\_qknorm\_rope}), and unseen-shape regression (Gemma~3 RMSNorm).
+Setup, numerical tolerances, decode timings and HLO excerpts appear in Appendix~\ref{app:layer}.
+
+At 8,192 tokens the plain layer took 9.123 ms and the modified layer 9.470 ms.
+Repeating the comparison on the other host with new inputs gave 9.084 and 9.430 ms.
+With unrounded times the penalty was $346\,\mu$s on both hosts.
+A small saving could have become hard to detect inside a much larger computation.
+That explanation cannot account for a loss more than twenty times the size of the saving.
+
+\subsection{Accounting for the reversal}
+
+The source contains a concatenation in both arms, so counting source operations suggests that both should pay for packing.
+The compiled graphs tell a different story.
+In plain JAX, XLA fuses the activation into the down projection.
+In the submitted version, the Pallas call reads the two halves of a single $8192\times19456$ tensor.
+XLA builds it by padding the two inputs and taking an elementwise maximum in one fusion.
+A search for a concatenation instruction would miss it.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{The packing operation disappears when the kernel accepts two inputs.}
+XLA event durations during prefill, in microseconds.
+Ranges span six chip medians of 30 calls each, with variants rotated across chips (all device-timed).
+A dash indicates no separate event.
+The down projection includes SiLU only in plain JAX.
+Whole-layer times come from the same traces (a separate run from the ABBA comparisons above). Events may overlap; paired per-chip deltas appear in Appendix~\ref{app:layer}.}
+\label{tab:trace}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Layer variant & Packing & SiLU call & Down projection & Whole layer \\
+\midrule
+Plain JAX & -- & -- & 571.8--576.7 & 9,084--9,125 \\
+Packed Pallas & 236.7--237.6 & 157.2--157.9 & 564.2--567.3 & 9,431--9,473 \\
+Two inputs & -- & 156.0--156.4 & 563.9--567.4 & 9,191--9,232 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+This explanation makes a testable prediction.
+If the extra fusion accounts for much of the slowdown, passing the projections separately should remove an operation whose duration is close to the time recovered by the layer.
+We kept the Pallas kernel body, tile sizes, grid and compiler parameters, and changed how it reads the two inputs.
+The packing fusion disappeared.
+Across six chips its original median duration ranged from 236.7 to 237.6\,$\mu$s (Table~\ref{tab:trace}).
+Independent comparisons of the two layers measured a saving of $238\,\mu$s on each host.
+
+The two-input layer still cost 104--108\,$\mu$s more than plain JAX on prefill (and even with a pre-fused $[2560,19456]$ \texttt{gate\_up} GEMM in our follow-up TPU v7x session, Pallas \texttt{silu\_and\_mul} stays $+107.7\,\mu$s slower on dense attention and $+150.3\,\mu$s slower on SplashAttention, while raising Splash temporaries from 517.0\,MB to 684.7\,MB pre-fused/split and 844.1\,MB unfused packed; Appendix~\ref{app:layer}).
+Reading $8192\times19456$ and writing $8192\times9728$ bfloat16 elements moves 478.2\,MB.
+Replacing the original $2.83$\,TB/s copy reading, a follow-up bf16 read+write sweep on TPU v7x (Chip~3) sustains $3.22$--$3.23$\,TB/s across 318.8\,MB--2.55\,GB ($87.4\%$ of XLA's $3.69$\,TB/s modeled peak; Appendix~\ref{app:layer}, Table~\ref{tab:hbm_bw}), so isolated Pallas ($158.7\,\mu$s, $3.01$\,TB/s) runs at 93.5\% of sustained HBM bandwidth (vs.\ plain \texttt{silu\_and\_mul} $171.9\,\mu$s, $2.78$\,TB/s, and \texttt{jnp.concatenate} $237.3\,\mu$s vs.\ $197.9\,\mu$s for a plain copy of the same 637.5\,MB).
+Inside the layer, plain JAX fuses SiLU into the down projection; across the six paired chips (Appendix~\ref{app:layer}), the down-projection event drops by $6.4$--$12.9\,\mu$s (two-input) or $5.3$--$11.3\,\mu$s (packed) when SiLU is extracted (unpaired pooled ranges give $4.5$--$12.9\,\mu$s), and gate/up tiles simultaneously change from $16\times128$ to $8\times128$, confounding pure fusion cost with tiling.
+The separate Pallas call materializes the activation output and adds $156\,\mu$s, leaving unattributed paired residuals of $-13.8$ to $-71.4\,\mu$s (mean $-41.5\,\mu$s two-input) and $-11.9$ to $-71.4\,\mu$s (mean $-40.7\,\mu$s packed; packed minus split layer gap $208.9$--$266.7\,\mu$s, mean $239.4\,\mu$s) from overlap with unrecorded events and layout changes.
+On decode, follow-up single-chip XLA traces (Chip~2) show plain JAX fuses \texttt{w\_gate}+SiLU into VMEM ($21.02\,\mu$s) and \texttt{w\_up}+mul+\texttt{w\_down} into one fusion ($34.82\,\mu$s; total $55.84\,\mu$s), Both Pallas arms split them into separate ops ($56.69\,\mu$s packed, $57.71\,\mu$s split, where \texttt{w\_gate} stretches from $18.19$ packed to $19.87\,\mu$s split despite a faster custom call, $0.65$ vs.\ $0.85\,\mu$s).
+However, whole-layer Chip-2 \texttt{packed} ($1{,}345.79\,\mu$s) was slightly faster than \texttt{plain} ($1{,}346.07\,\mu$s; \texttt{split} $1{,}347.03\,\mu$s, $+0.96\,\mu$s) because attention fusions shifted by $-1.55$/$-0.48\,\mu$s, and \texttt{copy-done}/\texttt{copy-done.3} reflects \texttt{\%wq.1} prefetch DMA rather than MLP activations; summed MLP op deltas ($+0.85$/$+1.87\,\mu$s) thus cover under half of the ABBA decode shift ($+1.91$--$3.59\,\mu$s vs.\ $0.375\,\mu$s isolated), suggesting fusion breakup contributes to amplification without accounting for all of it.
+The same packing penalty reproduces in \texttt{llama31\_8b\_layer\_prefill} at 4,096 tokens ($4{,}221.8\to4{,}374.8\,\mu$s, $+153.0\,\mu$s, $+3.62\%$; separate inputs $+3.0\,\mu$s, $+0.07\%$; single draw, \texttt{bf16} plain SiLU vs.\ \texttt{f32}-tanh Pallas, no saved HLO).
+\emph{Lesson:} isolating a fusible elementwise operator hides both producer-side packing costs (when gate/up are unfused) and consumer-side fusion opportunities, so a standalone win need not survive inside the layer even with a matched signature.
+
+\subsection{When a real slowdown is too small to change the decision}
+
+The projection in Figure~\ref{fig:example} presents the converse problem.
+The Opus implementation increased isolated decode time by 21.54\% on retest.
+That sounds decisive until we express it in the units of the caller.
+The baseline projection took $20.10\,\mu$s and the layer took $1,346\,\mu$s.
+Even if the full $4.33\,\mu$s loss carried over, it would add only 0.32\% to the layer.
+
+We tested all four Qwen3-4B projections selected by the mean rule and the second example in Figure~\ref{fig:example}.
+Each replaced the plain projection alone, with the activation held fixed at plain JAX.
+We fixed these five submissions before retesting.
+We added the second host, the activation experiments and the normalization experiments after seeing the initial results.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Two rejected projections save prefill time inside the layer.}
+P and D denote prefill and decode. The isolated columns give fresh speedups, with isolated prefill savings ($\Delta$P) in microseconds where retimed in the main retest.
+The last four columns give percentage changes in whole-layer latency relative to plain JAX (negative is faster), with prefill savings in microseconds shown in Appendix~\ref{app:layer}.
+Bold entries mark isolated slowdowns above 5\%.
+The repeat uses new inputs on the other host. The 2\% layer band can hide a small decode loss.}
+\label{tab:layer}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Isolated} & \multicolumn{2}{c}{Layer (\%)} & \multicolumn{2}{c}{Repeat (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Projection & P ($\times$) & $\Delta$P ($\mu$s) & D ($\times$) & P & D & P & D \\
+\midrule
+Plain self-comparison & -- & -- & -- & $-0.01$ & $-0.06$ & $-0.01$ & $+0.05$ \\
+CC/Opus, round 2 & 2.302 & $-526$ & \textbf{0.823} & $-9.04$ & $-0.10$ & $-9.07$ & $+0.12$ \\
+pi/Kimi, round 1 & 1.515 & $-316$ & \textbf{0.838} & $-6.95$ & $-0.11$ & $-7.07$ & $-0.01$ \\
+CC/Fable, round 1 & 2.131 & $-494$ & 1.001 & $-9.00$ & $-0.06$ & $-9.09$ & $-0.01$ \\
+Codex/Astra, round 3 & 2.088 & $-485$ & 1.001 & $-5.03$ & $+0.00$ & $-5.00$ & $+0.05$ \\
+Codex/Astra, round 2 & 1.891 & $-439$ & 0.997 & $-4.72$ & $-0.06$ & $-4.77$ & $+0.12$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Both projections rejected by the floor reduced layer prefill time by 6.95--9.07\% across the two hosts (Table~\ref{tab:layer}).
+Back-to-back tracing on one chip explains the $\sim$144\,$\mu$s baseline gap between the QKV ($9{,}244.8\,\mu$s) and SiLU ($9{,}100.6\,\mu$s) plain-JAX blocks: every non-MLP op agrees within $0.32\,\mu$s except \texttt{mlp\_down} ($717.5$ vs.\ $573.5\,\mu$s, $144.0\,\mu$s), associated with writing \texttt{bf16} \texttt{jax.nn.silu(mm)*mm} (zero \texttt{concatenate} ops in \texttt{exp1\_plain/hlo.txt}) versus \texttt{f32} \texttt{silu\_and\_mul/baseline.py} (precision and phrasing remain confounded without a $2\times2$ control; Appendix~\ref{app:layer}).
+Follow-up chip-matched XLA traces also localize the $+310$--$347\,\mu$s super-additive gains: plain JAX's dense $P@V$ matmul (\texttt{kgts,skd->tkgd/dot\_general}) takes $2{,}273.2\,\mu$s on Chip~0 and $2{,}267.2\,\mu$s on Chip~1 (unchanged under Codex/Astra r2/r3 at $-0.19$/$+0.20\,\mu$s), whereas CC/Opus r2 ($1{,}829.9\,\mu$s, $-443.2$), CC/Fable r1 ($1{,}828.8\,\mu$s, $-444.4$) and pi/Kimi r1 ($1{,}825.9\,\mu$s, $-441.4\,\mu$s) cut it by $441.4$--$444.4\,\mu$s (offset by a $\sim$99--$101\,\mu$s reshape), alongside $QK^T$ drops ($72.4\,\mu$s Fable vs.\ $10.2\,\mu$s Opus) explaining both pi/Kimi overtaking Astra r3 and Fable edging Opus.
+Replacing dense $O(S^2)$ attention ($4{,}834$\,MB temporaries, $9{,}243.6\,\mu$s) with causal SplashAttention ($517.0$\,MB, $7{,}421.3\,\mu$s; Table~\ref{tab:splash_fused}) turns these gains \emph{sub-additive} (35.6--74.6\% below isolated Res-2 savings): CC/Opus r2 saves $315.6\,\mu$s ($-4.25\%$), CC/Fable r1 saves $272.5\,\mu$s ($-3.67\%$), pi/Kimi r1 saves $80.5\,\mu$s ($-1.08\%$), and Codex/Astra r3 ($312.6\,\mu$s, $-4.21\%$) ties CC/Opus r2.
+Compiled static shape wrappers placed \emph{inside} the Qwen3-4B layer preserve QKV ID~481's prefill win ($-838.2\,\mu$s, $-9.06\%$) with $+0.55\,\mu$s decode, while wrapped SiLU ID~722 routes decode to plain JAX ($-1.01\,\mu$s) yet still triggers the $+346.6\,\mu$s ($+3.81\%$, \texttt{pad\_max=True}) prefill reversal (Appendix~\ref{app:layer}).
+No decode change among the five QKV submissions exceeded 0.13\% in magnitude.
+For Opus the change even switched sign across hosts ($-1.28\,\mu$s on Host~1, $+1.65\,\mu$s on Host~2; at the Host~2 median, the dense prefill--decode crossover is $d^*=839.5/1.65\approx509$ decode calls per prefill, vs.\ $122$ isolated).
+The layer's 2\% noise band spans $26.9\,\mu$s (not a deployment latency budget), so a passing grade cannot tell us whether the local loss disappeared or simply became small relative to the layer.
+\emph{Lesson:} percentage regressions on tiny decode operations can matter far less to a layer than large prefill savings, and dense-attention scaffolding can both create super-additive layout wins ($37$--$52\%$ of layer savings) and reverse rank orders relative to SplashAttention.
+
+\subsection{What if the input length changes?}
+
+The other two rejected programs we could test in a layer implement RMSNorm for Gemma 3 27B.
+Both stayed within tolerance at the profiled prefill length, but crossed it at a shorter length absent from the isolated task (Table~\ref{tab:gemma}).
+Because exact-shape dispatch (Section~\ref{sec:experiments}) only selects submitted code on profiled tuples, it would safely fall back to plain JAX at 4,096 tokens.
+Follow-up isolated RMSNorm measurements (Appendix~\ref{app:layer}, Table~\ref{tab:gemma_iso}) expose a second sign reversal: at 4,096 tokens, CC/Opus ID~585 is \emph{11.77\% faster} in isolation ($44.29\to39.08\,\mu$s, $-20.9\,\mu$s across four norms) yet reverses to $+2.03\%$ ($+127.4\,\mu$s) in the layer---and even at the profiled 8,192 length ($-12.75\%$, $-43.7\,\mu$s isolated across four norms), it turns slightly slower ($+0.06\%$, $+10.2\,\mu$s) inside the layer.
+pi/Kimi ID~597 is $+9.22\%$ slower isolated at 4,096 ($+16.3\,\mu$s across four norms), amplified $\sim$10$\times$ to $+166\,\mu$s in the layer.
+In a Gemma~3~27B decode layer ($b=64$, context $1{,}024$), ID~585 adds $+0.83\,\mu$s ($+0.102\%$, vs.\ $+1.65\,\mu$s isolated across four norms) and ID~597 is $-0.02\,\mu$s ($-0.002\%$).
+\emph{Lesson:} adopting a kernel by phase rather than by exact profiled shape tuple exposes unseen sequence lengths to regressions---and RMSNorm fusions can reverse isolated wins even at profiled lengths.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{A new prefill length exposes two exploratory regressions.}
+Change in Gemma~3~27B layer latency relative to plain JAX on the \emph{same} inputs across both hosts (all device-timed; Q/K norms stay plain JAX; decode omitted). Process spreads at 4,096 tokens are $0.02$--$0.04\%$.}
+\label{tab:gemma}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{8,192 tokens (profiled)} & \multicolumn{2}{c}{4,096 tokens (new)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Implementation & Host 1 & Host 2 & Host 1 & Host 2 \\
+\midrule
+CC/Opus & $+0.06\%$ & $+0.06\%$ & $+2.03\%$ & $+2.03\%$ \\
+pi/Kimi & $+0.55\%$ & $+0.44\%$ & $+2.63\%$ & $+2.66\%$ \\
+\bottomrule
+\end{tabular*}
+\end{table}

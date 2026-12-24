@@ -1,0 +1,13 @@
+{
+ "task": "gemma3_27b_layer_prefill_sliding",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "odd_tokens_window": {
+   "error": null
+  }
+ }
+}

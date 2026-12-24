@@ -1,0 +1,11 @@
+{
+ "task": "swiglu_mlp",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797381784.8394156,
+ "exit_code": 0,
+ "end": 1797382082.9447708,
+ "minutes": 5.0
+}

@@ -1,0 +1,11 @@
+{
+ "task": "swiglu_mlp",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797382000.9577506,
+ "exit_code": 0,
+ "end": 1797382565.0013297,
+ "minutes": 9.4
+}

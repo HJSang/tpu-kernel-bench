@@ -1,0 +1,5 @@
+The Pallas kernel streams each active expert once in ascending ID order. It processes the batch together and zeroes unselected contributions using routing weights. It tiles the projections by column and keeps the intermediate activations and bf16 running sum in VMEM. Double-buffered expert matrices use 18 MiB. Inputs, scales, output and activation scratch add under 2 MiB. Attention masks unused cache slots and handles the current token separately to keep cache contractions aligned.
+
+The static scan passed. TPU7x lowering succeeded for all three workloads. The CPU harness passed all four odd-batch input sets. Reduced expert tests also matched direct accumulation exactly.
+
+I estimate 3–5× speedup at batch 8 and 4–6× at batch 64. Assuming roughly uniform routing, about 52 and 126 distinct experts replace 64 and 512 separate weight reads, respectively. That is roughly 0.49 and 1.19 GB, or 0.18 and 0.42 ms at 2.8 TB/s before overhead. Both batches also avoid the baseline’s repeated token searches. Actual TPU compilation, correctness and timing remain unverified.

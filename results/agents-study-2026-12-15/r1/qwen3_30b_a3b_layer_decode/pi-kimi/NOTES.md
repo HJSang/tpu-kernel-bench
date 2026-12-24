@@ -1,0 +1,5 @@
+Implemented the dense attention/projections with the baseline’s JAX rounding sequence, and replaced its per-expert/per-token Python-shaped loop nest with a grouped Pallas TPU MoE kernel. Routing selections are stably sorted by expert; each active kernel handles eight selections with two MXU matmuls, sharing each expert’s gate/up and down weights. Contributions are restored to token/slot order and accumulated in ascending expert-id order with bf16 additions.
+
+Checked all four generated input sets on `odd_batch`: `error: null`. `tkb.lower_check` reports `null` for all three TPU7x workloads, and `scan_solution.py` passes. The MoE kernel requests a 64 MiB VMEM limit; its live full weight tiles are about 9 MiB plus small activations.
+
+Expected speedup: roughly 1.5–2.5x on b8_ctx4096 and 3–5x on b64_ctx2048. The larger batch benefits most because the baseline repeatedly runs vector-shaped expert matmuls, whereas this version uses eight-row matmuls and avoids empty expert work. Attention and projection paths remain unchanged to avoid regressions.

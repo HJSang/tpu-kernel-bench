@@ -1,0 +1,11 @@
+{
+ "task": "qkv_proj_qknorm_rope",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797380078.272686,
+ "exit_code": 0,
+ "end": 1797380384.3715653,
+ "minutes": 5.1
+}

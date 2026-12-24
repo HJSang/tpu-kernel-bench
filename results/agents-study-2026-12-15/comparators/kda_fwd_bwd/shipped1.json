@@ -1,0 +1,20 @@
+{
+ "task": "kda_fwd_bwd",
+ "impl": "shipped",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "tiny_varlen": {
+   "error": "dinitial_state: 37 of 16384 elements outside rtol=0.05 atol=0.05; worst error 0.0779 where the reference is -0.0779"
+  },
+  "non_tile_varlen": {
+   "error": null
+  },
+  "public_training_smoke": {
+   "error": "ddelta_time_bias: 1 of 512 elements outside rtol=0.1 atol=0.1; worst error 0.122 where the reference is 0.0577"
+  }
+ }
+}

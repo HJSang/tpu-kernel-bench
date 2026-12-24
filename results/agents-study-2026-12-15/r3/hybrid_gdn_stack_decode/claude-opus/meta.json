@@ -1,0 +1,11 @@
+{
+ "task": "hybrid_gdn_stack_decode",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797379150.1743193,
+ "exit_code": 0,
+ "end": 1797379527.4099233,
+ "minutes": 6.3
+}

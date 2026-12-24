@@ -1,0 +1,37 @@
+{
+  "name": "fp8_block_linear_deepseek",
+  "level": 1,
+  "op": "fp8_block_scaled_linear",
+  "phase": "prefill+decode",
+  "models": ["deepseek_v3"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["fp8", "block_scaling", "mxu_alignment", "operator_fusion", "weight_streaming"],
+  "inputs": {
+    "x": {"shape": ["tokens", "k"], "dtype": "bfloat16"},
+    "w": {"shape": ["k", "n"], "dtype": "float8_e4m3fn"},
+    "w_scale": {"shape": ["k_blocks", "n_blocks"], "dtype": "float32"}
+  },
+  "outputs": {
+    "out": {"shape": ["tokens", "n"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": false,
+    "coverage": "provisional: power-of-two activation scales make the quantization exact for every implementation, so the remaining error is float32 accumulation order and the bf16 output; a kernel that skips the activation quantization fails (about 1.7% of the output scale)"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false, "axes": {"tokens": 37, "k": 384, "n": 256, "k_blocks": 3, "n_blocks": 2},
+     "provenance": "correctness-only: 3 x 2 scale blocks, odd token count, one token with a 50x outlier"},
+    {"id": "deepseek_v3_o_proj_decode_b64", "timed": true,
+     "axes": {"tokens": 64, "k": 16384, "n": 7168, "k_blocks": 128, "n_blocks": 56},
+     "provenance": "DeepSeek-V3 o_proj (128 heads x 128 -> 7168) at decode batch 64: 117 MB of FP8 weight"},
+    {"id": "deepseek_v3_q_b_proj_prefill_2048", "timed": true,
+     "axes": {"tokens": 2048, "k": 1536, "n": 24576, "k_blocks": 12, "n_blocks": 192},
+     "provenance": "DeepSeek-V3 q_b_proj (q LoRA 1536 -> 128 heads x 192) over a 2048-token prefill"},
+    {"id": "deepseek_v3_shared_expert_up_prefill_2048", "timed": true,
+     "axes": {"tokens": 2048, "k": 7168, "n": 4096, "k_blocks": 56, "n_blocks": 32},
+     "provenance": "DeepSeek-V3 shared expert gate+up (7168 -> 2 x 2048) over a 2048-token prefill"}
+  ],
+  "sources": [
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json",
+    "https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/layers/quantization/fp8_kernel.py"
+  ]
+}

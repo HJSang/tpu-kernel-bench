@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "decode_8_h2_v8": "shipped",
+  "decode_64_h8_v24": "shipped",
+  "mixed_8_decode_3_prefill": "shipped"
+ },
+ "fastest_baseline_ms": {
+  "decode_8_h2_v8": 0.0335215,
+  "decode_64_h8_v24": 0.16656525,
+  "mixed_8_decode_3_prefill": 0.060942500000000004
+ },
+ "error": "decode_8_h2_v8: JaxRuntimeError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `gdn_decode` HLO name `gdn_decode.1`: infer-vector-layout: non-noop i1 reshape is unsupported\n\nat location: loc(\"broadcast_in_dim:\"(\"ep_run_kernel/broadcast_in_dim/ep_run_kernel/broadcast_in_dim\"(callsite(callsite(\"_decode_batch_math\"(\"<study>/gdn_decode_conv_state/pi-kimi__r3/solution.py\":57:24 to :44) at \"_decode.<locals>.outer.<locals>.body\"(\"<study>/gdn_decode_conv_state/pi-kimi__r3/solution.py\":139:12 to 142:35)) at callsite(\"_decode_batch_math\"(\"<study>/gdn_decode_conv_state/pi-kimi__r3/solution.py\":57:24 to :44) at \"_decode.<locals>.outer.<locals>.body\"(\"<study>/gdn_decode_conv_state/pi-kimi__r3/solution.py\":139:12 to 142:35))))))\n\nThe MLIR operation involved:\n  %621 = \"xir.reshape\"(%607) : (vector<4xi1>) -> vector<4x1xi1>\n\nfailed to infer layout with initial layouts for body in scf.for op\n\nat location: loc(\"scan:\"(\"scan\"))\n\nThe MLIR operation involved:\n  \n%219:65 = \"scf.for\"(%20, %18, %19, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %19, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20, %20) ({\n^bb0(%arg17: i32, %arg18: i32, %arg19: i32, %arg20: i32, %arg21: i32, %arg22: i32, %arg23: i32, %arg24: i32, %arg25: i32, %arg26: i32, %arg27: i32, %arg28: i32, %arg29: i32, %arg30: i32, %arg31: i32, %arg32: i32, %arg33: i32, %arg34: i32, %arg35: i32, %arg36: i32, %arg37: i32, %arg38: i32, %arg39: i32, %arg40: i32, %arg41: i32, %arg42: i32, %arg43: i32, %arg44: i32, %arg45: i32, %arg46: i32, %arg47: i32, %arg48: i32, %arg49: i32, %arg50: i32, %arg51: i32, %arg52: i32, %arg53: i32, %arg54: i32, %arg55: i32, %arg56: i32, %arg57: i32, %arg58",
+ "rung": 0
+}

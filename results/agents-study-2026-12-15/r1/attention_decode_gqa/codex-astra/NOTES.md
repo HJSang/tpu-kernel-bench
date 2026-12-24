@@ -1,0 +1,5 @@
+The timed shapes use one Pallas program per request. Double-buffered DMA fetches only valid K and V prefixes in blocks of 256 tokens. Strided loads unpack adjacent BF16 heads in VMEM. Each KV head serves four queries together. The kernel rounds both raw and scaled scores to BF16, normalizes the full prefix in FP32, then multiplies BF16 probabilities by V with FP32 accumulation. The buffers and scores together take at most 2 MiB of explicit scratch. The odd cache uses grouped JAX with clipped gather indices.
+
+The scanner and untimed CPU harness passed. All three shapes passed TPU7x lowering and offline compilation with libtpu 0.0.53.1. Small TPU-interpreter tests covered partial and exact block boundaries, including reduced block sizes. The interpreter bitcasts loaded tiles because it cannot reshape references.
+
+I estimate roughly 8× for batch 8 and 10× for batch 64. Grouping and skipping padding reduce K/V transfers to about 94.5 and 512 MiB respectively, with no HBM score temporary. The larger batch also avoids more sequential head iterations. No TPU was available to measure speed or verify on-device numerics.

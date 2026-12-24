@@ -1,0 +1,14 @@
+{
+ "task": "rmsnorm_one_plus_w_qwen35",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797381269.1233165,
+ "exit_code": 0,
+ "pull_errors": {
+  "check.json": "RemoteProtocolError: Request failed: error sending request for url (<sandbox-control-plane>/files?path=%2Fwork%2Fcheck.json): client error (SendRequest): connection closed before message completed"
+ },
+ "end": 1797381905.2005663,
+ "minutes": 10.6
+}

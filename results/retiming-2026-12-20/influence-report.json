@@ -1,0 +1,111 @@
+{
+  "bootstrap_seed": 20261220,
+  "draws": 10000,
+  "speedup": {
+    "all": {
+      "n": 250,
+      "families": 12,
+      "floor_over_mean": 0.9929916730120976,
+      "descriptive95": [
+        0.9859644588150805,
+        0.9984542673572978
+      ]
+    },
+    "changed": {
+      "n": 10,
+      "families": 6,
+      "floor_over_mean": 0.8387647404899612,
+      "descriptive95": [
+        0.7696259905566971,
+        0.9240592783987791
+      ]
+    }
+  },
+  "normalized_latency": {
+    "16": {
+      "all": {
+        "n": 75,
+        "families": 7,
+        "floor_over_mean": 1.0219300796429622,
+        "descriptive95": [
+          1.0,
+          1.0513351633198902
+        ]
+      },
+      "changed": {
+        "n": 4,
+        "families": 2,
+        "floor_over_mean": 1.5019212796340915,
+        "descriptive95": [
+          1.4059322696771188,
+          1.604463869895922
+        ]
+      }
+    },
+    "1024": {
+      "all": {
+        "n": 75,
+        "families": 7,
+        "floor_over_mean": 0.993121375085655,
+        "descriptive95": [
+          0.9807229316899285,
+          1.0
+        ]
+      },
+      "changed": {
+        "n": 4,
+        "families": 2,
+        "floor_over_mean": 0.8786050106292672,
+        "descriptive95": [
+          0.8502619654796355,
+          0.9078928566061369
+        ]
+      }
+    }
+  },
+  "sign_diagnostic": "Exploratory independent family signs, unadjusted",
+  "severe_mean_minus_floor": {
+    "by_family": {
+      "attention": 2.0,
+      "experts": 0.0,
+      "gather": 2.0,
+      "gating": 1.0,
+      "layer": 1.0,
+      "matrix_product": 0.0,
+      "normalization": 2.0,
+      "output_head": 0.0,
+      "recurrent": 0.0,
+      "rotary": 2.0,
+      "routing": 0.0,
+      "stack": 0.0
+    },
+    "observed_sum": 10.0,
+    "families": 12,
+    "nonzero": 6,
+    "assignments": 4096,
+    "extreme": 128,
+    "raw_two_sided": 0.03125
+  },
+  "log_speed_floor_minus_mean": {
+    "by_family": {
+      "attention": -0.43862613452327087,
+      "experts": 0.0,
+      "gather": -0.4591358132325008,
+      "gating": -0.003029897468786409,
+      "layer": -0.013122235720513416,
+      "matrix_product": 0.0,
+      "normalization": -0.17099437964591335,
+      "output_head": 0.0,
+      "recurrent": 0.0,
+      "rotary": -0.67334170436926,
+      "routing": 0.0,
+      "stack": 0.0
+    },
+    "observed_sum": -1.7582501649602449,
+    "families": 12,
+    "nonzero": 6,
+    "assignments": 4096,
+    "extreme": 128,
+    "raw_two_sided": 0.03125
+  }
+}

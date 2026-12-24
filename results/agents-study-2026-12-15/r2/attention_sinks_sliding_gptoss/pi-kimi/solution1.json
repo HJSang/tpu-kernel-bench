@@ -1,0 +1,20 @@
+{
+ "task": "attention_sinks_sliding_gptoss",
+ "impl": "<study>/attention_sinks_sliding_gptoss/pi-kimi__r2/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "odd_window_crossing": {
+   "error": null
+  },
+  "gpt_oss_20b_prefill_4096": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `sliding_gqa_sinks` HLO name `sliding_gqa_sinks.1`: infer-vector-layout: unsupported shape cast\n\nThe MLIR operation involved:\n  %41 = \"xir.reshape\"(%40) : (vector<128x8xi32>) -> vector<1024xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "gpt_oss_20b_prefill_8192": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `sliding_gqa_sinks` HLO name `sliding_gqa_sinks.1`: infer-vector-layout: unsupported shape cast\n\nThe MLIR operation involved:\n  %41 = \"xir.reshape\"(%40) : (vector<128x8xi32>) -> vector<1024xi32>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

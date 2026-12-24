@@ -1,0 +1,19 @@
+{
+ "task": "grouped_matmul_fwd",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "tiny_empty_groups": {
+   "error": null
+  },
+  "shared_tiles_irregular_kn": {
+   "error": null
+  },
+  "five_group_boundaries": {
+   "error": null
+  }
+ }
+}

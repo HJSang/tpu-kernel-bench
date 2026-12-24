@@ -1,0 +1,438 @@
+{
+ "task": "flash_attention_fwd",
+ "platform": "cpu",
+ "devices": [
+  "cpu:0"
+ ],
+ "jax": "0.12.1",
+ "sha256": {
+  "task.json": "2ac349a0138061d3c217005acef44b9589578752dac39a9e2c03e77043da411d",
+  "baseline.py": "c27cadd276cbfbf15116dae1e29198b9440c673ca404817a85f6dea5064c1cf5",
+  "mutants.py": "8b4041d4484cb36512748cbd711aab9df0e7d4efd065c24eaa03a6b0e7d9f159",
+  "reference.py": "4fee2887ce2bd269f830e4949f4927bf14ee67e8ed382c5dcca02bb8cb377c01",
+  "shipped.py": "50447b9abbf1e6d1095d378b1d38ce97a4edf98ece376a86ebdc6ff554d7209f"
+ },
+ "records": [
+  {
+   "impl": "baseline",
+   "workload": "tiny",
+   "input_set": 0,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.28199429613124366,
+     "max_abs_err": 0.010270501523177877,
+     "p999_abs_err": 0.004436189423519523,
+     "worst_ratio_to_tolerance": 0.33358720794680147,
+     "fraction_outside": 0.0,
+     "mismatches": 32512
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "tiny",
+   "input_set": 1,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.27763296015226135,
+     "max_abs_err": 0.012347085274284186,
+     "p999_abs_err": 0.0041353001780028925,
+     "worst_ratio_to_tolerance": 0.36450605631646993,
+     "fraction_outside": 0.0,
+     "mismatches": 32512
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "tiny",
+   "input_set": 2,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.27529002426984306,
+     "max_abs_err": 0.00898421053555909,
+     "p999_abs_err": 0.004357863803363462,
+     "worst_ratio_to_tolerance": 0.35012251662635796,
+     "fraction_outside": 0.0,
+     "mismatches": 32512
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "tiny",
+   "input_set": 3,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.2819681558168021,
+     "max_abs_err": 0.010638801404839526,
+     "p999_abs_err": 0.005023082817266353,
+     "worst_ratio_to_tolerance": 0.33113237146032126,
+     "fraction_outside": 0.0,
+     "mismatches": 32511
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "small_multi_batch",
+   "input_set": 0,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.18314888379764818,
+     "max_abs_err": 0.010758179318183458,
+     "p999_abs_err": 0.0031855933632745073,
+     "worst_ratio_to_tolerance": 0.34653409483192876,
+     "fraction_outside": 0.0,
+     "mismatches": 392192
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "small_multi_batch",
+   "input_set": 1,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.18228577470707882,
+     "max_abs_err": 0.012159636852912215,
+     "p999_abs_err": 0.003213035447540858,
+     "worst_ratio_to_tolerance": 0.45058353460940265,
+     "fraction_outside": 0.0,
+     "mismatches": 392191
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "small_multi_batch",
+   "input_set": 2,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.18151104338953136,
+     "max_abs_err": 0.011849489304849747,
+     "p999_abs_err": 0.0032743447922555092,
+     "worst_ratio_to_tolerance": 0.3869493361282951,
+     "fraction_outside": 0.0,
+     "mismatches": 392191
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "small_multi_batch",
+   "input_set": 3,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.17737788068888108,
+     "max_abs_err": 0.012538211645220176,
+     "p999_abs_err": 0.0030961590126128875,
+     "worst_ratio_to_tolerance": 0.401619481235119,
+     "fraction_outside": 0.0,
+     "mismatches": 392192
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b4_s1024",
+   "input_set": 0,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.12248270783986434,
+     "max_abs_err": 0.013032564262545954,
+     "p999_abs_err": 0.002427749341979259,
+     "worst_ratio_to_tolerance": 0.3986911067886892,
+     "fraction_outside": 0.0,
+     "mismatches": 8380408
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b4_s1024",
+   "input_set": 1,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.12283339739571664,
+     "max_abs_err": 0.013066448276449982,
+     "p999_abs_err": 0.002398948728997216,
+     "worst_ratio_to_tolerance": 0.39875865070470645,
+     "fraction_outside": 0.0,
+     "mismatches": 8380410
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b4_s1024",
+   "input_set": 2,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.12278575497288695,
+     "max_abs_err": 0.012974414106686094,
+     "p999_abs_err": 0.002416666306348023,
+     "worst_ratio_to_tolerance": 0.4883945713541321,
+     "fraction_outside": 0.0,
+     "mismatches": 8380412
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b4_s1024",
+   "input_set": 3,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.12289868070312766,
+     "max_abs_err": 0.013116116593292482,
+     "p999_abs_err": 0.00240478827036291,
+     "worst_ratio_to_tolerance": 0.42160319047338823,
+     "fraction_outside": 0.0,
+     "mismatches": 8380407
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b2_s2048",
+   "input_set": 0,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.09239069728128145,
+     "max_abs_err": 0.013706020704669974,
+     "p999_abs_err": 0.0019135139744944922,
+     "worst_ratio_to_tolerance": 0.44477764258460367,
+     "fraction_outside": 0.0,
+     "mismatches": 8384510
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b2_s2048",
+   "input_set": 1,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.09189464057202615,
+     "max_abs_err": 0.011638522137943141,
+     "p999_abs_err": 0.0018960423447736496,
+     "worst_ratio_to_tolerance": 0.4505366808469029,
+     "fraction_outside": 0.0,
+     "mismatches": 8384507
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b2_s2048",
+   "input_set": 2,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.09239132476269482,
+     "max_abs_err": 0.012527373775536699,
+     "p999_abs_err": 0.001921176108464907,
+     "worst_ratio_to_tolerance": 0.3806833944758647,
+     "fraction_outside": 0.0,
+     "mismatches": 8384508
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b2_s2048",
+   "input_set": 3,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.09152874598627338,
+     "max_abs_err": 0.01227851330983798,
+     "p999_abs_err": 0.0018786960353649193,
+     "worst_ratio_to_tolerance": 0.3924921156297118,
+     "fraction_outside": 0.0,
+     "mismatches": 8384510
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b1_s4096",
+   "input_set": 0,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.06763262386447658,
+     "max_abs_err": 0.00934295008132624,
+     "p999_abs_err": 0.001439445778116299,
+     "worst_ratio_to_tolerance": 0.3763839916310378,
+     "fraction_outside": 0.0,
+     "mismatches": 8386560
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b1_s4096",
+   "input_set": 1,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.06877040275636505,
+     "max_abs_err": 0.011199711799362078,
+     "p999_abs_err": 0.0014495501489640138,
+     "worst_ratio_to_tolerance": 0.3741023201649629,
+     "fraction_outside": 0.0,
+     "mismatches": 8386559
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b1_s4096",
+   "input_set": 2,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.06762849097068176,
+     "max_abs_err": 0.012163089831174645,
+     "p999_abs_err": 0.00139078075193439,
+     "worst_ratio_to_tolerance": 0.40432550985043864,
+     "fraction_outside": 0.0,
+     "mismatches": 8386560
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp2_b1_s4096",
+   "input_set": 3,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.06871425207515301,
+     "max_abs_err": 0.010114989856504053,
+     "p999_abs_err": 0.0014660523846857726,
+     "worst_ratio_to_tolerance": 0.38142767350786805,
+     "fraction_outside": 0.0,
+     "mismatches": 8386560
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp1_b1_s4096",
+   "input_set": 0,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.06889410235827215,
+     "max_abs_err": 0.011851821790688,
+     "p999_abs_err": 0.0014599630943239977,
+     "worst_ratio_to_tolerance": 0.3935061381486401,
+     "fraction_outside": 0.0,
+     "mismatches": 16773115
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp1_b1_s4096",
+   "input_set": 1,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.06844454334560232,
+     "max_abs_err": 0.01424618715602266,
+     "p999_abs_err": 0.001450187945261214,
+     "worst_ratio_to_tolerance": 0.46033977234682233,
+     "fraction_outside": 0.0,
+     "mismatches": 16773116
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp1_b1_s4096",
+   "input_set": 2,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.06827062653488582,
+     "max_abs_err": 0.01060221977672482,
+     "p999_abs_err": 0.0014430894127544134,
+     "worst_ratio_to_tolerance": 0.4065157780974189,
+     "fraction_outside": 0.0,
+     "mismatches": 16773115
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "llama2_7b_tp1_b1_s4096",
+   "input_set": 3,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.06841697954634447,
+     "max_abs_err": 0.011578985467590286,
+     "p999_abs_err": 0.0014578845716556714,
+     "worst_ratio_to_tolerance": 0.37952426209778184,
+     "fraction_outside": 0.0,
+     "mismatches": 16773117
+    }
+   }
+  }
+ ],
+ "rejected": {
+  "unmasked": [
+   [
+    "tiny",
+    0
+   ],
+   [
+    "tiny",
+    1
+   ],
+   [
+    "tiny",
+    2
+   ],
+   [
+    "tiny",
+    3
+   ],
+   [
+    "small_multi_batch",
+    0
+   ],
+   [
+    "small_multi_batch",
+    1
+   ],
+   [
+    "small_multi_batch",
+    2
+   ],
+   [
+    "small_multi_batch",
+    3
+   ]
+  ]
+ },
+ "passed": true
+}

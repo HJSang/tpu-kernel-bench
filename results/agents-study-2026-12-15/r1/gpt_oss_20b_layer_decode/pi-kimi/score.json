@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "decode_b8_ctx8192": "baseline",
+  "decode_b64_ctx4096": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "decode_b8_ctx8192": 0.7290157500000001,
+  "decode_b64_ctx4096": 1.1457312499999999
+ },
+ "error": "decode_b8_ctx8192: hidden: 2072 of 23040 elements outside rtol=0.03 atol=0.03; worst error 0.594 where the reference is 0.984",
+ "rung": 0
+}

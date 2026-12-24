@@ -1,0 +1,32 @@
+{
+  "name": "rmsnorm_eps1e-5",
+  "level": 1,
+  "op": "rmsnorm",
+  "phase": "prefill+decode",
+  "models": ["llama31_8b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["memory_bound", "vector_reduction"],
+  "inputs": {
+    "x": {"shape": ["rows", "hidden"], "dtype": "bfloat16"},
+    "weight": {"shape": ["hidden"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["rows", "hidden"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/rmsnorm_eps1e-5/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.36x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_rows", "timed": false, "axes": {"rows": 37, "hidden": 384},
+     "provenance": "correctness-only: rows and hidden not multiples of 8 or 128 lanes"},
+    {"id": "llama31_8b_decode_b64", "timed": true, "axes": {"rows": 64, "hidden": 4096},
+     "provenance": "Llama-3.1-8B LlamaRMSNorm at decode batch 64 (hidden_size 4096)"},
+    {"id": "llama31_8b_prefill_8192", "timed": true, "axes": {"rows": 8192, "hidden": 4096},
+     "provenance": "Llama-3.1-8B LlamaRMSNorm over an 8192-token prefill"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/llama/modeling_llama.py",
+    "https://huggingface.co/unsloth/Meta-Llama-3.1-8B/blob/main/config.json"
+  ]
+}

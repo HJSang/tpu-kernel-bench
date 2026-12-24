@@ -1,0 +1,39 @@
+{
+  "name": "gdn_prefill",
+  "level": 2,
+  "op": "gated_delta_rule_forward",
+  "phase": "prefill",
+  "models": ["qwen35_27b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["recurrent_state", "mxu_alignment", "vmem_tiling", "operator_fusion"],
+  "inputs": {
+    "q": {"shape": ["batch", "tokens", 16, 128], "dtype": "bfloat16"},
+    "k": {"shape": ["batch", "tokens", 16, 128], "dtype": "bfloat16"},
+    "v": {"shape": ["batch", "tokens", 48, 128], "dtype": "bfloat16"},
+    "beta": {"shape": ["batch", "tokens", 48], "dtype": "float32"},
+    "g": {"shape": ["batch", "tokens", 48], "dtype": "float32"},
+    "initial_state": {"shape": ["batch", 48, 128, 128], "dtype": "float32"}
+  },
+  "outputs": {
+    "out": {"shape": ["batch", "tokens", 48, 128], "dtype": "bfloat16",
+      "tolerance": {"rtol": 0.02, "atol": 0.002}},
+    "final_state": {"shape": ["batch", 48, 128, 128], "dtype": "float32",
+      "tolerance": {"rtol": 0.02, "atol": 0.005}}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/gdn_prefill/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.092x; final_state worst 1.3e-05x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false, "axes": {"batch": 3, "tokens": 5},
+     "provenance": "correctness-only: odd batch, five tokens, nonzero initial recurrent state"},
+    {"id": "qwen35_27b_b1_4096", "timed": true, "axes": {"batch": 1, "tokens": 4096},
+     "provenance": "Qwen3.5-27B one-layer Gated DeltaNet recurrence, batch 1 x 4096 tokens"},
+    {"id": "qwen35_27b_b4_1024", "timed": true, "axes": {"batch": 4, "tokens": 1024},
+     "provenance": "Qwen3.5-27B one-layer Gated DeltaNet recurrence, batch 4 x 1024 tokens"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+    "https://huggingface.co/Qwen/Qwen3.5-27B/blob/main/config.json"
+  ]
+}

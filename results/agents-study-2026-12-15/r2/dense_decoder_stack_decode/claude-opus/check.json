@@ -1,0 +1,16 @@
+{
+ "task": "dense_decoder_stack_decode",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "tiny": {
+   "error": null
+  },
+  "boundary": {
+   "error": null
+  }
+ }
+}

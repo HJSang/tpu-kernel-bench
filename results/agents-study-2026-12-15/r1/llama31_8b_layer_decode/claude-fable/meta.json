@@ -1,0 +1,11 @@
+{
+ "task": "llama31_8b_layer_decode",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797379223.6067631,
+ "exit_code": 0,
+ "end": 1797379588.798567,
+ "minutes": 6.1
+}

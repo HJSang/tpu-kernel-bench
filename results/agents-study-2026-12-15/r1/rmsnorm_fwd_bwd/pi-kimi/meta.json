@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_fwd_bwd",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797380822.1533732,
+ "exit_code": 0,
+ "end": 1797380945.572672,
+ "minutes": 2.1
+}

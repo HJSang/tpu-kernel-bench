@@ -1,0 +1,11 @@
+{
+ "task": "sparse_mla_fwd",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797381857.088927,
+ "exit_code": 0,
+ "end": 1797382429.0906446,
+ "minutes": 9.5
+}

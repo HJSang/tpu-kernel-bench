@@ -1,0 +1,11 @@
+{
+ "task": "swiglu_mlp",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797381783.7390077,
+ "exit_code": 0,
+ "end": 1797382110.4809847,
+ "minutes": 5.4
+}

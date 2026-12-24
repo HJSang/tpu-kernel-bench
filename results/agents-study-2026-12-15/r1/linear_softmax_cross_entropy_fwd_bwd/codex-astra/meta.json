@@ -1,0 +1,11 @@
+{
+ "task": "linear_softmax_cross_entropy_fwd_bwd",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797379088.05724,
+ "exit_code": 0,
+ "end": 1797379376.9137037,
+ "minutes": 4.8
+}

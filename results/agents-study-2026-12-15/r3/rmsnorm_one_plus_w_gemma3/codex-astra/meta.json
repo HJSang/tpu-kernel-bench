@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_one_plus_w_gemma3",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797381123.8767014,
+ "exit_code": 0,
+ "end": 1797381556.0829208,
+ "minutes": 7.2
+}

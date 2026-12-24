@@ -1,0 +1,5 @@
+The forward and analytic reverse Pallas kernels process 16 tokens per block. Each of the 128 lanes tracks one head, batch item and value channel. Both sweeps keep segment states in VMEM and select slots by the supplied IDs. The forward sweep saves decayed states and residuals. XLA handles normalization, gate activation, their derivatives and the final sums across lanes. All recurrence and gradient arithmetic uses float32.
+
+The source scan passed. Both untimed workloads passed the CPU harness on four input sets each. A separate CPU test with 16 lanes also passed both cases, exercising the eight-group gradient sums. All three workloads lowered for TPU v7x. Double-buffering every block, including both state buffers, takes 16.25 MiB forward and 19.375 MiB backward at the timed shape.
+
+I expect roughly 2–4× over the 2.99 ms baseline on public_training_smoke. Packing all 16 streams together enables contiguous vector operations and avoids chunk matrix construction and differentiation. The main costs are the sequential key reductions and streaming the 64 MiB state history twice. TPU compilation and runtime remain unverified.

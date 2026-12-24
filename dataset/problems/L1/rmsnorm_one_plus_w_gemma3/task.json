@@ -1,0 +1,34 @@
+{
+  "name": "rmsnorm_one_plus_w_gemma3",
+  "level": 1,
+  "op": "rmsnorm",
+  "phase": "prefill+decode",
+  "models": ["gemma3_27b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["memory_bound", "vector_reduction"],
+  "inputs": {
+    "x": {"shape": ["rows", "hidden"], "dtype": "bfloat16"},
+    "weight": {"shape": ["hidden"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["rows", "hidden"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/rmsnorm_one_plus_w_gemma3/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.26x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_rows", "timed": false, "axes": {"rows": 37, "hidden": 384},
+     "provenance": "correctness-only: rows and hidden not multiples of 8 or 128 lanes"},
+    {"id": "gemma3_27b_decode_b64", "timed": true, "axes": {"rows": 64, "hidden": 5376},
+     "provenance": "Gemma-3-27B decoder RMSNorm at decode batch 64 (hidden_size 5376)"},
+    {"id": "gemma3_27b_prefill_8192", "timed": true, "axes": {"rows": 8192, "hidden": 5376},
+     "provenance": "Gemma-3-27B decoder RMSNorm over an 8192-token prefill"},
+    {"id": "gemma3_27b_qk_norm_prefill_2048", "timed": true, "axes": {"rows": 65536, "hidden": 128},
+     "provenance": "Gemma-3-27B q_norm: 2048 tokens x 32 query heads, over head_dim 128"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gemma3/modeling_gemma3.py",
+    "https://huggingface.co/google/gemma-3-27b-it/blob/main/config.json"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "router_softmax_topk_renorm",
+  "level": 1,
+  "op": "router_softmax_topk_renorm",
+  "phase": "prefill+decode",
+  "models": ["qwen3_30b_a3b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["routing", "softmax", "top_k"],
+  "inputs": {
+    "logits": {"shape": ["tokens", "experts"], "dtype": "float32"}
+  },
+  "outputs": {
+    "ids": {"shape": ["tokens", "top_k"], "dtype": "int32",
+      "tolerance": {"rtol": 0.0, "atol": 0.0, "fraction": 1.0}},
+    "weights": {"shape": ["tokens", "top_k"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/router_softmax_topk_renorm/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: ids worst 0x, 89240 tie-marked elements not compared; weights worst 0.012x, 89240 tie-marked elements not compared. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false,
+     "axes": {"tokens": 37, "experts": 128, "top_k": 8},
+     "provenance": "correctness-only: 37 tokens through the Qwen3-30B-A3B 128-expert top-8 router"},
+    {"id": "qwen3_30b_a3b_decode_b64", "timed": true,
+     "axes": {"tokens": 64, "experts": 128, "top_k": 8},
+     "provenance": "Qwen3MoeTopKRouter at decode batch 64"},
+    {"id": "qwen3_30b_a3b_prefill_8192", "timed": true,
+     "axes": {"tokens": 8192, "experts": 128, "top_k": 8},
+     "provenance": "Qwen3MoeTopKRouter over an 8192-token prefill"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
+    "https://huggingface.co/Qwen/Qwen3-30B-A3B/blob/main/config.json"
+  ]
+}

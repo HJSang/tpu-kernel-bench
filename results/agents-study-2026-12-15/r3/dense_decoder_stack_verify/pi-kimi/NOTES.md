@@ -1,0 +1,5 @@
+Implemented resident-activation, double-buffered Pallas weight-streaming pipelines for QKV, SwiGLU, output/down projections, and LM head. QKV also fuses RMSNorm, RoPE, and K/V bf16 rounding; FFN fuses RMSNorm and SwiGLU; projections fuse residual adds. LM head reduces each 128-column tile directly to maxima/indices, avoiding materialized vocab logits. Attention reads cached and new K/V separately, avoiding full-cache concatenation copies. All matmuls retain float32 activations and `Precision.HIGHEST`.
+
+Checked: scanner passes; tiny and boundary CPU correctness pass; TPU7x lowering returns null errors for every workload. Pipeline VMEM use is a few MiB, below budget. CPU uses the plain-JAX fallback because `emit_pipeline` interpretation is unsupported there.
+
+Expected speedup: roughly 1.3–1.6x on llama1b_q4_b1 and llama1b_q8_b1, and 1.4–1.8x on llama1b_q8_b4. Weight streams should approach HBM bandwidth, while activation residency and cache-copy elimination especially help the four-request case. No TPU timing was available locally.

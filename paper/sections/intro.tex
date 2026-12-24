@@ -1,0 +1,47 @@
+\section{Introduction}
+
+A kernel benchmark starts the clock with the inputs ready, whereas a decoder layer has to produce them.
+Consider the gated activation in Qwen3-4B, which applies SiLU to the output of one projection and multiplies the result by the output of another.
+The benchmark places the two outputs side by side in a single tensor.
+Given that tensor for an 8,192-token prompt, a generated TPU kernel (CC/Opus round~3, isolated retest) finishes in $159\,\mu$s, compared with $172\,\mu$s for plain JAX (Appendix~\ref{app:layer}; Res~2 $158.74$ vs.\ $171.55\,\mu$s; Exp~3 Table~\ref{tab:hbm_bw} $158.70$ vs.\ $171.94\,\mu$s).
+
+Inside the decoder layer, the two projections produce separate tensors.
+The benchmark contract hands the kernel a packed tensor, whereas the layer does not naturally produce one.
+The compiler can fuse the plain JAX activation into the next matrix multiplication, whereas the generated kernel reads the two halves of a packed input.
+That interface mismatch puts an additional operation on the path through the layer (Figure~\ref{fig:boundary}).
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\linewidth}{!}{\activationpaths}
+\caption{\textbf{Who packs the input?}
+The isolated test starts with a packed input. The original submitted kernel (orig.) requires that input even when our layer produces two separate tensors; the modified variant (mod.) reads both tensors directly, removing the packing fusion but still losing XLA's fusion of SiLU into the down projection (unfused).
+Each row compares against its own plain-JAX control on Qwen3-4B prefill (Row~1 isolated Res~2; Rows~2--3 in-layer Host~1; pre-fused \texttt{gate\_up} controls appear in Table~\ref{tab:splash_fused}).}
+\label{fig:boundary}
+\end{figure}
+
+Benchmarks such as KernelBench, JAXBench and FlashInfer-Bench have established shared targets for evaluating generated GPU and TPU kernels \citep{ouyang2025kernelbench,tschand2026jaxbench,xing2026flashinferbench}.
+Follow-up studies have tightened verification, baseline quality and metric design \citep{zhang2026verified,lin2026solexecbench,nayak2026beyond,budanaz2026hpcagentbench,du2026dragstrip}, introduced per-workload floors \citep{huang2026ascendarena} and exposed gaps between isolated sandboxes and production serving \citep{younesian2026agentkernelarena,oliaro2026fastkernels}.
+Yet a library author still faces a narrower adoption question: once an offline profiling pass selects a candidate across multiple shapes, do those timings predict what happens after re-measurement, shape dispatch and compiler fusion inside a caller?
+A single kernel often serves both prefill prompts and decode batches, so an aggregate speedup can hide a regression on one shape while a strict floor can discard a large win on another.
+
+We trace these failures across three connected evaluation layers using a fixed pool of 780 attempts on 52 primary TPU Kernel Bench tasks across five harness--model configurations on TPU v7x (defining outcome grades R0--R3 in Table~\ref{tab:grades}, where R3 requires a gain beyond tolerance without a regression on any timed workload):
+\begin{enumerate}
+\item \textbf{Metric and agent behavior layer (Section~\ref{sec:agents}):} Do saturated pass rates and geometric mean speedups hide different winning strategies, failure modes and clock sensitivity across agents?
+\item \textbf{Selection and dispatch layer (Section~\ref{sec:results}):} Do hidden regressions persist on fresh inputs and a new reservation, and can compile-time shape dispatch keep the fast paths without inheriting the slow ones?
+\item \textbf{Caller integration layer (Section~\ref{sec:layer}):} Do surviving isolated timings hold once XLA compiles the kernel inside a surrounding decoder layer?
+\end{enumerate}
+
+The three layers test distinct links from isolated scoring to layer deployment.
+At the metric layer, three frontier configurations saturate correctness (94.2\% to 98.1\%), and CC/Fable and CC/Opus have nearly identical geometric mean speedups on Reservation~2 ($2.078\times$ including fallbacks), yet their outcome profiles diverge: CC/Opus incurs 24/115 hidden regressions versus 2/115 for CC/Fable on Reservation~1 (12$\times$) and 5 versus 1 $>5\%$ slowdowns on Reservation~2 (5$\times$), while partial-workload (``selective'') wins are 47 versus 7.
+Host timing alone flips 145 of 780 attempts (24.3\% of device-timed passes).
+At the selection layer, ten of 250 mean-selected decisions reproduce $>5\%$ slowdowns on a fresh reservation (five from CC/Opus, none from Codex/Astra), all eliminated by a 0.95 floor at a 0.7\% overall cost (0.95\% across the 185 active replacements).
+Compiled exact-shape wrappers earn R3 with zero $>5\%$ slowdowns on all ten disputed decisions ($1.297\times$ versus $1.232\times$ for the original winner; max $+0.78\%$ on ID~536) and produce zero $>5\%$ slowdowns across all 28 remaining single-process mixed wrappers (27/28 exceed $1\times$; ID~724 is $0.9992\times$; ID~606 retains a $0.6$--$0.8\%$ replay gap).
+In a separate stress test on realistic amended shapes, 3 of 18 selections fail, including a compile-time vector-memory OOM from Codex/Astra (Appendix~\ref{app:stress}).
+At the integration layer, isolated outcomes diverge in both directions in our Qwen3-4B case study: the activation reverses from a $13\,\mu$s win to a $346\,\mu$s layer slowdown (still $108\,\mu$s slower with separate inputs), whereas two rejected attention projections save 7--9\% of prefill time while staying within the layer's 2\% decode band.
+
+\paragraph{Contributions.}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\topsep}{3pt}
+\item \textbf{Agent outcome profiles, failure taxonomy and clock audit (Sections~\ref{sec:design}--\ref{sec:agents}):} Using TPU Kernel Bench with bracketed device timing (596/623 passing attempts in Reservation~1; 196/196 valid retests in Reservation~2) and references numerically cross-checked on 17/52 primary tasks (Appendix~\ref{app:details}), we contrast partial-workload versus all-workload R3 outcomes, separate failure modes into truncation, compilation and wrong-output regimes, and show host timing flips 145 of 780 attempts (24.3\% of device-timed passes).
+\item \textbf{Frozen selection-to-retest and static shape dispatch study (Section~\ref{sec:results}):} On an internally frozen Reservation~2 retest, we confirm all ten mean-selected $>5\%$ regressions persist, quantify the floor's 0.7\% overall (0.95\% active, 16.1\% local) cost, compare against stricter mean cutoffs and verify static JAX shape-keyed wrappers across 38 mixed decisions (10 ABBA disputed + 28 single-process remaining; zero $>5\%$ slowdowns; 3/18 failures on realistic amended shapes in Appendix~\ref{app:stress}).
+\item \textbf{Mechanistic decoder-layer case studies (Section~\ref{sec:layer}):} Inside Qwen3-4B, Llama-3.1-8B and Gemma~3~27B layers (plus SplashAttention and pre-fused \texttt{gate\_up} controls on a follow-up TPU v7x session), we trace packing/fusion reversals (including \texttt{silu\_and\_mul} and Gemma~3 RMSNorm at 4,096 tokens), show dense-attention QKV super-additivity turns sub-additive under SplashAttention (36--75\% below isolated savings), localize the $5.1$--$9.6\times$ decode amplification and verify two static wrappers directly inside Qwen3-4B.
+\end{itemize}

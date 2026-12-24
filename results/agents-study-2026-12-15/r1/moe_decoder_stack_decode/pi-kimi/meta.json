@@ -1,0 +1,11 @@
+{
+ "task": "moe_decoder_stack_decode",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797379575.6860242,
+ "exit_code": 0,
+ "end": 1797379616.8614159,
+ "minutes": 0.7
+}

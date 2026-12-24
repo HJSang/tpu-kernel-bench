@@ -1,0 +1,37 @@
+{
+  "name": "grouped_matmul_fwd",
+  "family": "mixture_of_experts",
+  "direction": "forward",
+  "mechanisms": ["mxu_alignment", "vmem_tiling", "static_shape_buckets"],
+  "sources": [
+    "https://huggingface.co/Qwen/Qwen3-30B-A3B/blob/ad44e777bcd18fa416d9da3bd8f70d33ebb85d39/config.json",
+    "https://github.com/jax-ml/jax/blob/main/jax/experimental/pallas/ops/tpu/megablox/gmm.py",
+    "https://github.com/jax-ml/jax/blob/main/jax/experimental/pallas/ops/tpu/megablox/ops.py"
+  ],
+  "inputs": {
+    "lhs": {"shape": ["m", "k"], "dtype": "bfloat16"},
+    "rhs": {"shape": ["num_groups", "k", "n"], "dtype": "bfloat16"},
+    "group_sizes": {"shape": ["num_groups"], "dtype": "int32"}
+  },
+  "outputs": {
+    "out": {"shape": ["m", "n"], "dtype": "float32"}
+  },
+  "tolerance": {"rtol": 0.01, "atol": 0.01, "calibrated": false,
+    "coverage": "Model-derived shapes with synthetic batches. Check all four input sets on the target TPU before admission."},
+  "workloads": [
+    {"id": "tiny_empty_groups", "axes": {"m": 128, "k": 128, "n": 128, "num_groups": 4}, "timed": false,
+     "provenance": "correctness-only boundary case, not from a profile: two empty groups and two non-empty groups share one m tile"},
+    {"id": "shared_tiles_irregular_kn", "axes": {"m": 256, "k": 192, "n": 160, "num_groups": 3}, "timed": false,
+     "provenance": "correctness-only boundary case, not from a profile: three groups cross m-tile boundaries and k/n have partial tiles"},
+    {"id": "five_group_boundaries", "axes": {"m": 384, "k": 256, "n": 256, "num_groups": 5}, "timed": false,
+     "provenance": "correctness-only boundary case, not from a profile: five unequal groups with several unaligned offsets"},
+    {"id": "qwen3_30b_a3b_ep8_up_m128", "axes": {"m": 128, "k": 2048, "n": 768, "num_groups": 16}, "timed": true,
+     "provenance": "Qwen3-30B-A3B expert up projection, 128/8 local experts. 128 tokens x top-8 / 8 ranks gives 128 rows under balanced rank load. Within-rank skew is synthetic."},
+    {"id": "qwen3_30b_a3b_ep8_down_m128", "axes": {"m": 128, "k": 768, "n": 2048, "num_groups": 16}, "timed": true,
+     "provenance": "Qwen3-30B-A3B expert down projection, 128/8 local experts. 128 tokens x top-8 / 8 ranks gives 128 rows under balanced rank load. Within-rank skew is synthetic."},
+    {"id": "qwen3_30b_a3b_ep8_up_m1024", "axes": {"m": 1024, "k": 2048, "n": 768, "num_groups": 16}, "timed": true,
+     "provenance": "Qwen3-30B-A3B expert up projection, 128/8 local experts. 1024 tokens x top-8 / 8 ranks gives 1024 rows under balanced rank load. Within-rank skew is synthetic."},
+    {"id": "qwen3_30b_a3b_ep8_down_m1024", "axes": {"m": 1024, "k": 768, "n": 2048, "num_groups": 16}, "timed": true,
+     "provenance": "Qwen3-30B-A3B expert down projection, 128/8 local experts. 1024 tokens x top-8 / 8 ranks gives 1024 rows under balanced rank load. Within-rank skew is synthetic."}
+  ]
+}

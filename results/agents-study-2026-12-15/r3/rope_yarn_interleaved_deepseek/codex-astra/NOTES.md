@@ -1,0 +1,5 @@
+Prefill uses a Pallas query kernel with 16 tokens per block. A bitcast pairs adjacent heads in 32-bit words. Two lane gathers form [even, odd] and [odd, even] in output order. The kernel converts the layouts back by bitcast and rotates in bf16 using [cos, cos] and [−sin, sin] shared across heads. JAX handles float32 angles, bf16 trigonometric casts, and the shared key. Double buffering uses about 2.02 MiB of VMEM assuming 128-wide padding.
+
+The solution scanner, untimed CPU harness, and TPU7x lowering passed for all applicable shapes. Four additional 80-token tests in TPU interpret mode matched plain JAX bit for bit and passed the NumPy reference tolerance, including positions up to 160000.
+
+I estimate 2–4× speedup for 8192-token prefill. The kernel reads and writes queries once, avoiding separate strided slices and output concatenation. Even with 128-wide padding, that traffic would take about 0.19 ms at 2.8 TB/s before gather and pipeline costs. I expect 1× for 64-token decode because its StableHLO matches the baseline exactly. TPU compilation and timing remain unverified.

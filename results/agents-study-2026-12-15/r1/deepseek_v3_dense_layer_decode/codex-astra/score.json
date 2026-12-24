@@ -1,0 +1,30 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "decode_b8_ctx4096": "baseline",
+  "decode_b32_ctx4096": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "decode_b8_ctx4096": 5.177926749999999,
+  "decode_b32_ctx4096": 18.3613955
+ },
+ "error": null,
+ "rung": 3,
+ "solution_ms": {
+  "decode_b8_ctx4096": 2.05542725,
+  "decode_b32_ctx4096": 6.04099575
+ },
+ "noise_threshold": {
+  "decode_b8_ctx4096": 1.02,
+  "decode_b32_ctx4096": 1.02
+ },
+ "faster_threshold": {
+  "decode_b8_ctx4096": 1.02,
+  "decode_b32_ctx4096": 1.02
+ },
+ "speedup": {
+  "decode_b8_ctx4096": 2.5191486344262484,
+  "decode_b32_ctx4096": 3.0394650583887595
+ },
+ "faster_on_every_workload": true
+}

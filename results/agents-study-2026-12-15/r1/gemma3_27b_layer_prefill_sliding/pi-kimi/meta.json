@@ -1,0 +1,11 @@
+{
+ "task": "gemma3_27b_layer_prefill_sliding",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797378506.9970534,
+ "exit_code": 0,
+ "end": 1797378809.471359,
+ "minutes": 5.0
+}

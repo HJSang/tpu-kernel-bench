@@ -1,0 +1,20 @@
+{
+ "task": "clamped_swiglu_gptoss",
+ "impl": "<study>/clamped_swiglu_gptoss/pi-kimi__r2/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "odd_rows": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: infer-vector-layout: unsupported shape cast\n\nThe MLIR operation involved:\n  %6 = \"xir.reshape\"(%5) : (vector<262144xbf16>) -> vector<131072x2xbf16>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "gpt_oss_20b_expert_rows_8192": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: infer-vector-layout: unsupported shape cast\n\nThe MLIR operation involved:\n  %6 = \"xir.reshape\"(%5) : (vector<262144xbf16>) -> vector<131072x2xbf16>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "gpt_oss_20b_expert_rows_32768": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_kernel` HLO name `run.1`: infer-vector-layout: unsupported shape cast\n\nThe MLIR operation involved:\n  %6 = \"xir.reshape\"(%5) : (vector<262144xbf16>) -> vector<131072x2xbf16>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

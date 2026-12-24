@@ -1,0 +1,5 @@
+I kept the XLA projections with float32 accumulation and bf16 output. For prefill, one Pallas pass per Q or K projection fuses RMSNorm and split-half RoPE. Each 128×128 tile is transposed in VMEM so a lane holds one token’s head. The reduction runs across rows, and each rotary half occupies whole registers. Four heads are unrolled together. All heads reuse the same 64 frequency pairs per token. The largest double-buffered blocks total 4.125 MiB.
+
+The scanner and four-set CPU check passed. All three shapes lowered for TPU7x. I also compared the interpreted Pallas pass with the oracle’s norm and rotation on synthetic 128-token Q and 256-token K samples. Every element was within tolerance.
+
+I estimate **1.1–1.3× for prefill** from reducing across rows, reusing the tables, and keeping normalized values on chip. Transpose and output layout costs are the main uncertainty. I expect **1.0× for decode** because its StableHLO matches the baseline. No TPU was available for final compilation or timing.

@@ -1,0 +1,11 @@
+{
+ "task": "silu_and_mul",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797381821.889338,
+ "exit_code": 0,
+ "end": 1797382256.371043,
+ "minutes": 7.2
+}

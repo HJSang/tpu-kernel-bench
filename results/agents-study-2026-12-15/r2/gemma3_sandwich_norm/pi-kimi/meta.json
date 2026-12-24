@@ -1,0 +1,11 @@
+{
+ "task": "gemma3_sandwich_norm",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797378955.5498557,
+ "exit_code": 0,
+ "end": 1797379120.2443202,
+ "minutes": 2.7
+}

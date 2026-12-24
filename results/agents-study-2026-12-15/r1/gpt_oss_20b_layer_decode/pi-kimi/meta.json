@@ -1,0 +1,11 @@
+{
+ "task": "gpt_oss_20b_layer_decode",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797378706.2964694,
+ "exit_code": 0,
+ "end": 1797379604.2951057,
+ "minutes": 15.0
+}

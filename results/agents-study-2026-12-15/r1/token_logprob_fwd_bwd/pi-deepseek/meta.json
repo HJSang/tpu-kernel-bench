@@ -1,0 +1,11 @@
+{
+ "task": "token_logprob_fwd_bwd",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797381965.3492782,
+ "exit_code": 0,
+ "end": 1797382116.3049297,
+ "minutes": 2.5
+}

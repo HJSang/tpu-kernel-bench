@@ -1,0 +1,308 @@
+{
+  "expected_jax": "0.12.1",
+  "median_order": [
+    "baseline1",
+    "solution1",
+    "solution2",
+    "baseline2"
+  ],
+  "samples_per_process": 30,
+  "blocks": {
+    "0-gemma-585": {
+      "control": false,
+      "failed_legs": [],
+      "status": "verified",
+      "grade": 1,
+      "clock": "device",
+      "phases": {
+        "prefill_4096": {
+          "medians_us": [
+            6284.6165,
+            6411.7300000000005,
+            6410.9400000000005,
+            6282.8495
+          ],
+          "baseline_us": 6283.733,
+          "selected_us": 6411.335,
+          "speedup": 0.980097436805283,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 2.0306718951935254
+        },
+        "prefill_8192": {
+          "medians_us": [
+            16601.5795,
+            16613.0605,
+            16612.035499999998,
+            16602.641
+          ],
+          "baseline_us": 16602.110249999998,
+          "selected_us": 16612.547999999995,
+          "speedup": 0.9993716948176765,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 0.06287001979159434
+        }
+      }
+    },
+    "0-gemma-597": {
+      "control": false,
+      "failed_legs": [],
+      "status": "verified",
+      "grade": 1,
+      "clock": "device",
+      "phases": {
+        "prefill_4096": {
+          "medians_us": [
+            6281.375000000001,
+            6446.9655,
+            6447.197,
+            6282.733500000001
+          ],
+          "baseline_us": 6282.054250000001,
+          "selected_us": 6447.08125,
+          "speedup": 0.9744028353915969,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 2.626959167059084
+        },
+        "prefill_8192": {
+          "medians_us": [
+            16603.333,
+            16694.1985,
+            16692.791,
+            16601.347
+          ],
+          "baseline_us": 16602.339999999997,
+          "selected_us": 16693.494749999998,
+          "speedup": 0.9945395046774133,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 0.549047604132924
+        }
+      }
+    },
+    "0-gemma-0": {
+      "control": true,
+      "failed_legs": [],
+      "status": "verified",
+      "grade": 2,
+      "clock": "device",
+      "phases": {
+        "prefill_4096": {
+          "medians_us": [
+            6276.08,
+            6273.8605,
+            6274.6449999999995,
+            6274.362
+          ],
+          "baseline_us": 6275.2210000000005,
+          "selected_us": 6274.25275,
+          "speedup": 1.0001543211659747,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": -0.01542973546271309
+        },
+        "prefill_8192": {
+          "medians_us": [
+            16564.5605,
+            16567.102,
+            16565.675499999998,
+            16565.4525
+          ],
+          "baseline_us": 16565.0065,
+          "selected_us": 16566.38875,
+          "speedup": 0.9999165629866075,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 0.008344397570869688
+        }
+      }
+    },
+    "0-qwen-722": {
+      "control": false,
+      "failed_legs": [],
+      "status": "verified",
+      "grade": 1,
+      "clock": "device",
+      "phases": {
+        "qwen3_4b_decode_b64_ctx4096": {
+          "medians_us": [
+            1344.0115,
+            1346.093,
+            1347.3685,
+            1345.6315000000002
+          ],
+          "baseline_us": 1344.8215,
+          "selected_us": 1346.73075,
+          "speedup": 0.9985823075622208,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 0.14197051430244745
+        },
+        "qwen3_4b_prefill_8192": {
+          "medians_us": [
+            9123.8,
+            9470.413,
+            9469.4425,
+            9123.168
+          ],
+          "baseline_us": 9123.484,
+          "selected_us": 9469.92775,
+          "speedup": 0.9634164315561964,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 3.7972747033918175
+        }
+      }
+    },
+    "1-gemma-585": {
+      "control": false,
+      "failed_legs": [],
+      "status": "verified",
+      "grade": 1,
+      "clock": "device",
+      "phases": {
+        "prefill_4096": {
+          "medians_us": [
+            6270.7075,
+            6398.8845,
+            6397.8205,
+            6271.6835
+          ],
+          "baseline_us": 6271.1955,
+          "selected_us": 6398.3525,
+          "speedup": 0.9801266029028567,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 2.0276357195370354
+        },
+        "prefill_8192": {
+          "medians_us": [
+            16560.251,
+            16570.161,
+            16570.919,
+            16560.874499999998
+          ],
+          "baseline_us": 16560.562749999997,
+          "selected_us": 16570.54,
+          "speedup": 0.9993978922835344,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 0.060247046858363795
+        }
+      }
+    },
+    "1-gemma-597": {
+      "control": false,
+      "failed_legs": [],
+      "status": "verified",
+      "grade": 1,
+      "clock": "device",
+      "phases": {
+        "prefill_4096": {
+          "medians_us": [
+            6287.259499999999,
+            6453.8855,
+            6452.767,
+            6284.778499999999
+          ],
+          "baseline_us": 6286.018999999999,
+          "selected_us": 6453.32625,
+          "speedup": 0.974074261316015,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 2.6615772239950264
+        },
+        "prefill_8192": {
+          "medians_us": [
+            16614.106999999996,
+            16687.3405,
+            16689.181999999997,
+            16615.6505
+          ],
+          "baseline_us": 16614.87875,
+          "selected_us": 16688.261249999996,
+          "speedup": 0.9956027474102493,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 0.44166738201443234
+        }
+      }
+    },
+    "1-qwen-722": {
+      "control": false,
+      "failed_legs": [],
+      "status": "verified",
+      "grade": 1,
+      "clock": "device",
+      "phases": {
+        "qwen3_4b_decode_b64_ctx4096": {
+          "medians_us": [
+            1344.906,
+            1346.5025,
+            1346.5265,
+            1343.4615000000001
+          ],
+          "baseline_us": 1344.18375,
+          "selected_us": 1346.5145,
+          "speedup": 0.9982690494606631,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 0.1733951924355548
+        },
+        "qwen3_4b_prefill_8192": {
+          "medians_us": [
+            9083.713,
+            9430.0545,
+            9430.191499999999,
+            9084.068000000001
+          ],
+          "baseline_us": 9083.8905,
+          "selected_us": 9430.123,
+          "speedup": 0.9632844131513448,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 3.811500149633029
+        }
+      }
+    },
+    "1-qwen-0": {
+      "control": true,
+      "failed_legs": [],
+      "status": "verified",
+      "grade": 2,
+      "clock": "device",
+      "phases": {
+        "qwen3_4b_decode_b64_ctx4096": {
+          "medians_us": [
+            1345.06,
+            1345.1200000000001,
+            1343.8274999999999,
+            1344.373
+          ],
+          "baseline_us": 1344.7165,
+          "selected_us": 1344.47375,
+          "speedup": 1.000180553915612,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": -0.01805213217804802
+        },
+        "qwen3_4b_prefill_8192": {
+          "medians_us": [
+            9067.484,
+            9067.525,
+            9069.965499999998,
+            9068.9555
+          ],
+          "baseline_us": 9068.21975,
+          "selected_us": 9068.74525,
+          "speedup": 0.9999420537256796,
+          "tau": 1.02,
+          "gamma": 1.02,
+          "latency_change_pct": 0.005794963228566985
+        }
+      }
+    }
+  }
+}

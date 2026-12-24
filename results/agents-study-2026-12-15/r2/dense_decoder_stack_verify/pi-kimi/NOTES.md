@@ -1,0 +1,5 @@
+Approach: retain the plain-JAX 16-layer dense stack and its full-float32/HIGHEST-precision arithmetic, but replace its two memory-heavy auxiliary operations. A Pallas online-softmax attention kernel reads cached and new K/V directly, applies prefix and causal masks, and avoids cache concatenation plus materialized score/probability tensors. A second Pallas kernel streams the LM head in 1024-column tiles, fusing each matmul with local max/argmax and reducing only small partial results, rather than materializing logits. New K/V are still rounded to bf16 before attention.
+
+Checked: both correctness-only workloads pass on CPU with four input sets; all five workloads lower without errors for TPU7x; the solution scanner passes. The attention VMEM working set is a few MiB and the LM-head tile is 4 MiB (bf16), leaving room for buffering below the scoped limit.
+
+Expected speedup: roughly 5–15% on llama1b_q4_b1 and llama1b_q8_b1, and 10–20% on llama1b_q8_b4. These are weight-streaming-dominated workloads; gains come from removing attention intermediates/copies and LM-logit traffic, with the largest absolute benefit for batch 4. No TPU timing was available locally.

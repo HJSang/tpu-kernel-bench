@@ -1,0 +1,5 @@
+Implemented one fused Pallas TPU kernel for YaRN angle generation and both query/key rotations. The query is loaded contiguously, four heads are packed into each native 128-wide vector, and a stack restores the required per-head concatenated-half output layout. Cosine/sine are computed once per token and shared by all 128 heads and the key. All rotation arithmetic and outputs remain bf16. Prefill uses 64-token blocks; decode uses 8-token blocks to expose memory/compute pipelining.
+
+Checked the solution scanner, CPU correctness on all four input sets for the 37-token workload and the 64-token decode shape, and TPU v7x lowering for every workload; all checks pass.
+
+Expected speedup is roughly 2–4x on prefill and 1.2–2x on decode. The baseline performs interleaved extraction and rotation in narrow 32-element slices, whereas this kernel fills native vector lanes and avoids separate elementwise/layout passes. Decode has less headroom because fixed kernel overhead is a larger fraction of its 10.43 us baseline.

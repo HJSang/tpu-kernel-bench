@@ -1,0 +1,35 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "llama31_8b_prefill_2048": "baseline",
+  "llama31_8b_prefill_8192": "baseline",
+  "qwen3_30b_a3b_prefill_b4_2048": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "llama31_8b_prefill_2048": 0.84274475,
+  "llama31_8b_prefill_8192": 7.36849975,
+  "qwen3_30b_a3b_prefill_b4_2048": 2.57004
+ },
+ "error": null,
+ "rung": 2,
+ "solution_ms": {
+  "llama31_8b_prefill_2048": 0.8419495,
+  "llama31_8b_prefill_8192": 7.3683585,
+  "qwen3_30b_a3b_prefill_b4_2048": 2.56814625
+ },
+ "noise_threshold": {
+  "llama31_8b_prefill_2048": 1.02,
+  "llama31_8b_prefill_8192": 1.02,
+  "qwen3_30b_a3b_prefill_b4_2048": 1.02
+ },
+ "faster_threshold": {
+  "llama31_8b_prefill_2048": 1.02,
+  "llama31_8b_prefill_8192": 1.02,
+  "qwen3_30b_a3b_prefill_b4_2048": 1.02
+ },
+ "speedup": {
+  "llama31_8b_prefill_2048": 1.0009445340842889,
+  "llama31_8b_prefill_8192": 1.0000191698055951,
+  "qwen3_30b_a3b_prefill_b4_2048": 1.0007373995931892
+ }
+}

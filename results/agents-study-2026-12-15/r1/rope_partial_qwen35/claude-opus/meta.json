@@ -1,0 +1,11 @@
+{
+ "task": "rope_partial_qwen35",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797381108.0215523,
+ "exit_code": 0,
+ "end": 1797381433.766465,
+ "minutes": 5.4
+}

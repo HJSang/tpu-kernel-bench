@@ -1,0 +1,47 @@
+\section{Versions and replication material}
+\label{app:repro}
+
+\paragraph{Original study.}
+We scored on one TPU v7x $2\times2\times2$ reservation across two hosts with four chips each.
+We assigned one worker per chip with \texttt{TPU\_VISIBLE\_CHIPS}.
+Each worker saw two local JAX devices.
+Both control sessions and scoring targeted four chip workers on each of the same two hosts, with serial processes within a block.
+The launcher waited 45 seconds between the second control session's two host launches.
+The launch records establish the same worker configuration, but the process files cannot establish simultaneous activity.
+We used JAX 0.12.1 and libtpu 0.0.53.1.
+The profiler counted XLA Modules events on local TPU~0. We matched total event and call counts.
+We timed each additional comparator in two processes per task.
+Eligible comparators were fixed by file hashes.
+The Tokamax Kimi Delta Attention backward kernel failed the tolerance check on 37 of 16,384 elements of one gradient on Reservation~1 (45 of 16,384 on a different seed in Reservation~2; Appendix~\ref{app:retest}) and was excluded for that task (chunked XLA wins the baseline comparison in all four valid retests).
+
+\paragraph{Changes during validation.}
+A self-comparison exposed a tie rule in the Qwen3-30B-A3B layer that used a fixed logit gap smaller than a bfloat16 step.
+We adopted a gap of two bfloat16 steps for that task, checked that the incorrect implementations still failed and rescored the task. (On Reservation~2, that strict boundary still saw 679/114,688 exceedances on one token sitting exactly two bfloat16 steps apart; Appendix~\ref{app:retest}.)
+
+\paragraph{Software and sources.}
+The main CPU sandbox used JAX 0.12.1, Claude Code 2.1.319, Codex 0.177.4 and pi 1.6.0.
+The original study ran on December 15--16, 2026, with up to 24 concurrent sandboxes.
+All five served harness--model configurations (listed in Table~\ref{tab:agentpol}) had 45 minutes and high reasoning effort without TPU feedback.
+Backend weights and a common measure of inference cost are unavailable.
+Our source snapshots include Transformers \texttt{8e094f8970a6}, Tokamax 0.0.18 (\texttt{9f1e8fb}), the SGLang TPU router \texttt{9836f74c7a}, and Tunix \texttt{06f9f30}.
+
+\paragraph{Replication material.}
+The supplement includes tasks, harness, prompt and 780 attempt records.
+A separately timed comparator (211 \texttt{shipped.py} and 10 \texttt{chunked\_xla.py} checks) wins 221 of 1,519 timed workload comparisons (summed across the 623 passing attempts) in the original study.
+The historical medians cannot establish numerical correctness or verify individual call times.
+New runs require model and TPU access. We provide all 706 submitted source files in a separate private review archive indexed by trial number and SHA-256 digest. The other 74 attempts produced no program (all from pi/DeepSeek V4.1 Flash). The private scoring seeds, tool logs and raw profiler traces are excluded.
+For the new measurements, \texttt{freeze\_choices.py} reconstructs the six policies from the original data.
+\texttt{analyze\_fresh.py} recomputes grades and decisions from the new process medians.
+\texttt{paired\_checks.py} reports task-weighted effects, and \texttt{policy\_sensitivity.py} separates fallback from substitution.
+\texttt{check\_calls.py} verifies 6,964 medians from 104,460 host and 104,460 device durations across 1,442 processes in the main retest.
+The event-count summary (\texttt{call-summary.json}) reports 3,482 timed records with 30 device samples each and no gaps.
+It cannot reconstruct raw profiler events or certify that each event was attributed correctly.
+The supplement includes amended specifications, stress-test records, layer code and per-process layer timings.
+The replay guide in \texttt{Start.html} identifies the frozen inputs, post hoc analyses and expected reports.
+The raw call replay covers the main retest and controls. The 14 additional trials for stricter floors are supplied as process medians.
+The layer checkers verify agreement of saved samples and scores. File order alone cannot certify provenance.
+For the dispatch experiment, \texttt{route\_report.py} pairs the original and wrapped programs and compares both with the arithmetic replay.
+\texttt{decision\_audit.py} checks the selection counts, absolute latency losses and remaining mixed choices.
+Note three archive omissions: \texttt{TKB-Replication.zip} bundles \texttt{analysis/decisions.py} (\texttt{decisions.pdf}) but omits scripts for \texttt{clock.pdf}, \texttt{optimization.pdf} and \texttt{paired\_example.pdf}; 54 standalone files reference external raw \texttt{results/} paths not included in the zip; and exit-code logs backing the 25 exit-137 kills, one timeout and one transfer failure (Appendix~\ref{app:integrity}) are absent.
+Follow-up TPU v7x scripts and summaries (Exp~1--Exp~8: QKV/SiLU traces, HBM sweep, pre-fused \texttt{gate\_up} and SplashAttention, Gemma~3 isolated/decode, wrapped Qwen3-4B / Llama-3.1-8B SiLU, all-15 \texttt{rope\_llama3} rescore and 28 mixed wrappers) are likewise maintained outside \texttt{TKB-Replication.zip}; across the 48 saved JSONs, 0/48 log \texttt{libtpu}/\texttt{clock}/\texttt{seed}/\texttt{n}, 17/48 (Exp~1--6) log \texttt{jax}/\texttt{chip}, and 12/48 log \texttt{device}.
+The review archives are private. No public release or redistribution license is implied.

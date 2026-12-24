@@ -1,0 +1,27 @@
+{
+  "deepseek": {
+    "base_url": "https://<inference-host>/v1",
+    "model": "<deepseek-model-id>",
+    "key_env": "DEEPSEEK_ENDPOINT_API_KEY"
+  },
+  "glm": {
+    "base_url": "http://<glm-host>:30003/v1",
+    "model": "glm-5.3-flash",
+    "key_env": null
+  },
+  "kimi": {
+    "base_url": "https://<inference-host>/v1",
+    "model": "<kimi-model-id>",
+    "key_env": "INFERENCE_ENDPOINT_API_KEY"
+  },
+  "qwen": {
+    "base_url": "https://<inference-host>/v1",
+    "model": "<qwen-model-id>",
+    "key_env": "INFERENCE_ENDPOINT_API_KEY"
+  },
+  "taurus": {
+    "base_url": "https://<inference-host>/v1",
+    "model": "<taurus-model-id>",
+    "key_env": "INFERENCE_ENDPOINT_API_KEY"
+  }
+}

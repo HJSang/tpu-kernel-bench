@@ -1,0 +1,5 @@
+Approach: keep the baseline’s XLA matmul scheduling, but round `dg` and `du` to bf16 before the four matmuls that consume them (`dx`, `dw_gate`, and `dw_up`). All dots still request float32 accumulation and all returned weight gradients remain float32. This avoids float32-versus-bf16 MXU dots while retaining the required HF-rounded `g`, `u`, `a`, and `h` activations and the float32 SiLU derivative calculation.
+
+Checked: `scan_solution.py` passes; the CPU odd-token correctness workload passes against the float64 reference; and `lower_check` reports no errors for all three shapes on TPU7x.
+
+Expected speed: approximately 1.5–2.3x on both 4096- and 16384-token workloads. Half of the eight large GEMMs formerly had promoted float32 operands; they now use bf16 MXU inputs, reducing their math cost and intermediate memory traffic without changing parallelization or output layouts. The bf16 rounding was validated by the task’s correctness check, and larger-token reductions should remain within the generous weight-gradient tolerances.

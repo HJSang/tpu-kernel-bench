@@ -1,0 +1,11 @@
+{
+ "task": "router_softmax_topk_renorm",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797381433.76692,
+ "exit_code": 0,
+ "end": 1797381550.810476,
+ "minutes": 2.0
+}

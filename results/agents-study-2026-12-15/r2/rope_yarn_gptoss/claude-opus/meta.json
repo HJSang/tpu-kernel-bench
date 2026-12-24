@@ -1,0 +1,11 @@
+{
+ "task": "rope_yarn_gptoss",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797381344.884836,
+ "exit_code": 0,
+ "end": 1797381573.9198031,
+ "minutes": 3.8
+}

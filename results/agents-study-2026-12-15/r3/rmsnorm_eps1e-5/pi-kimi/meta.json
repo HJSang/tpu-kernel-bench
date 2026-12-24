@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_eps1e-5",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797380954.200531,
+ "exit_code": 0,
+ "end": 1797381043.8895638,
+ "minutes": 1.5
+}

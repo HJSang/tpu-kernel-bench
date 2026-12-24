@@ -1,0 +1,7 @@
+# attention_prefill_gqa — Pallas flash kernel
+
+**Approach.** I wrote a single Pallas TPU kernel. The grid is (batch, kv_head, q_block). q, k and v are reshaped for free to `[B, T, heads*128]`, so one q block `(bq, G*128)` holds every query head of a GQA group. Inside the kernel those G heads are stacked into one `(G*bq, 128)` matrix (1024 rows), so each KV block goes through one large MXU matmul. Each KV head's whole K/V sequence (2 MiB each at 8192) stays in VMEM. An in-kernel `fori_loop` uses online softmax and stops at the causal diagonal. Blocks above the diagonal get no compute, no DMA and no grid steps, and only blocks crossing the diagonal are masked. The precision contract is kept: the score is rounded to bf16, multiplied by the scale in bf16, softmax runs in f32, p is cast to bf16 for the PV matmul with f32 accumulation, and the output is cast to bf16.
+
+**Checked.** The CPU harness passes on odd_gqa. lower_check gives no errors on any workload, and scan_solution passes. In interpret mode I compared against reference.py on multi-block shapes (T=1100 G=4, T=700 G=8): 0 elements out of tolerance, max error 0.016.
+
+**Expected.** The baseline computes the full T×T scores per head through XLA. This kernel does about half the FLOPs (causal skip), never writes scores to HBM, and reads q/k/v once. I expect a large speedup, roughly 5–15×, on all three timed workloads. The largest should be at 8192 tokens, where the baseline's T² memory traffic dominates.

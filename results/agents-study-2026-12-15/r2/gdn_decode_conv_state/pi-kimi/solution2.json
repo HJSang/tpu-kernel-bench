@@ -1,0 +1,26 @@
+{
+ "task": "gdn_decode_conv_state",
+ "impl": "<study>/gdn_decode_conv_state/pi-kimi__r2/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "continuing_mixed_tiny": {
+   "error": "VerificationError: Pallas encountered an internal verification error. Please file a bug at https://github.com/jax-ml/jax/issues/new/choose. Error details: 'tpu.logistic' op operand #0 must be vector of any non-token type values, but got 'f32'\n see current operation: %1011 = \"tpu.logistic\"(%1010) : (f32) -> f32"
+  },
+  "fresh_short_boundaries": {
+   "error": "VerificationError: Pallas encountered an internal verification error. Please file a bug at https://github.com/jax-ml/jax/issues/new/choose. Error details: 'tpu.logistic' op operand #0 must be vector of any non-token type values, but got 'f32'\n see current operation: %1011 = \"tpu.logistic\"(%1010) : (f32) -> f32"
+  },
+  "decode_8_h2_v8": {
+   "error": "VerificationError: Pallas encountered an internal verification error. Please file a bug at https://github.com/jax-ml/jax/issues/new/choose. Error details: 'tpu.logistic' op operand #0 must be vector of any non-token type values, but got 'f32'\n see current operation: %1011 = \"tpu.logistic\"(%1010) : (f32) -> f32"
+  },
+  "decode_64_h8_v24": {
+   "error": "VerificationError: Pallas encountered an internal verification error. Please file a bug at https://github.com/jax-ml/jax/issues/new/choose. Error details: 'tpu.logistic' op operand #0 must be vector of any non-token type values, but got 'f32'\n see current operation: %1011 = \"tpu.logistic\"(%1010) : (f32) -> f32"
+  },
+  "mixed_8_decode_3_prefill": {
+   "error": "VerificationError: Pallas encountered an internal verification error. Please file a bug at https://github.com/jax-ml/jax/issues/new/choose. Error details: 'tpu.logistic' op operand #0 must be vector of any non-token type values, but got 'f32'\n see current operation: %1011 = \"tpu.logistic\"(%1010) : (f32) -> f32"
+  }
+ }
+}

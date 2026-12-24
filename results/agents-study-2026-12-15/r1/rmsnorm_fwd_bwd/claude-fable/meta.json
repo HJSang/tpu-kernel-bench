@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_fwd_bwd",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797380784.4508991,
+ "exit_code": 0,
+ "end": 1797381704.655003,
+ "minutes": 15.3
+}

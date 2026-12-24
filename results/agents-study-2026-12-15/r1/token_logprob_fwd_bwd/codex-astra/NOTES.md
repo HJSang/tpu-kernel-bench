@@ -1,0 +1,5 @@
+A single Pallas kernel processes eight complete rows per program. It reduces the row maxima, computes shifted exponentials once into the gradient buffer, accumulates FP32 sums, and scales the buffer by the negative cotangent divided by the sum. Prefetched token IDs select one 8×128 tile per row for the logit gather and gradient correction. Double-buffered inputs and outputs use 18.56 MiB for Qwen3 and 30.33 MiB for Qwen3.5, with no separate scratch matrix.
+
+The solution scanner passed. Both untimed workloads passed the CPU harness in TPU interpret mode. Additional small tests covered tile boundaries, repeated IDs, uniform and saturated rows, and large offsets. All five shapes lowered for TPU v7x.
+
+I estimate **1.5× for qwen3_m64**, **1.6× for qwen3_m256**, and **1.4× for qwen35_relaxed_m64**. One dense HBM read and one write give bandwidth floors of 27.8, 111.1, and 45.4 microseconds respectively. I assume 60–65% of copy bandwidth after vector math and pipeline overhead. The 256-row case amortizes startup over more blocks. TPU compilation and timing remain unverified.

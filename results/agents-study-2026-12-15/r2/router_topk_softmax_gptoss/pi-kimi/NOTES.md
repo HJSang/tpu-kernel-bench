@@ -1,0 +1,5 @@
+Implemented a single fused Pallas TPU kernel for both timed shapes. It streams token blocks, performs the bf16 GEMM with float32 accumulation and bias, rounds logits to bf16, selects four descending maxima with stable argmax indices, and computes the selected-logit softmax before storing both outputs. Decode uses one 64-token block; prefill uses 1024-token blocks, limiting repeated weight traffic while retaining double-buffering headroom in VMEM. The 7-token correctness workload retains the plain JAX baseline path.
+
+Validated with the solution scanner, TPU v7x lowering at every workload shape (all errors null), and the CPU correctness harness on all three workloads and all four input sets (all errors null).
+
+Expected speedup: roughly 1.2–1.5x on decode by replacing the baseline’s separate GEMM/top-k/softmax device operations with one kernel; roughly 1.15–1.25x on prefill by eliminating materialized-logit traffic and separate selection/softmax passes while approaching the approximately 17–18 μs HBM streaming bound. No TPU was available for direct timing.

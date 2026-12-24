@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "deepseek_v3_prefill_8192": "baseline",
+  "deepseek_v3_decode_b64_long_context": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "deepseek_v3_prefill_8192": 1.45515025,
+  "deepseek_v3_decode_b64_long_context": 0.010360000000000001
+ },
+ "error": "deepseek_v3_prefill_8192: JaxRuntimeError: RESOURCE_EXHAUSTED: XLA:TPU compile permanent error. Ran out of memory in memory space vmem. Used 527.83M of 63.94M vmem. Exceeded vmem capacity by 463.89M.\n\nProgram vmem requirement 527.83M:\n    scoped          527.83M\n\n  Largest program allocations in vmem:\n\n  1. Size: 511.83M\n     XLA label: register allocator spill slots in HLO :: run.1\n     Allocation type: scoped\n     ==========================\n\n  2. Size: 8.00M\n     Operator: op_name=\"jit(run)/pallas_call\"\n     Shape: u8[8388608]{0}\n     Unpadded size: 8.00M\n     Tag: input window allocation for operator input 0. The window shape is bf16[128,128,64], while the full shape is bf16[8192,128,64]. The u8 shape/size shown above represents the raw byte size of this window in VMEM. This allocation has 2 buffering levels.\n     XLA label: run.1 = custom-call(copy.q_ref, copy.1.k_ref, copy-done, copy-done.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[8192,128,64]{2,1,0}, bf16[8192,64]{1,0}, s32[8192]{0}, f32[32]{0}}, frontend_attributes={kernel_metadata={}}\n     Allocation type: scoped\n     ==========================\n\n  3. Size: 8.00M\n     Operator: op_name=\"jit(run)/pallas_call\"\n     Shape: u8[8388608]{0}\n     Unpadded size: 8.00M\n     Tag: output window allocation for operator output 0. The window shape is bf16[128,128,64], while the full shape is bf16[8192,128,64]. The u8 shape/size shown above represents the raw byte size of this window in VMEM. This allocation has 2 buffering levels.\n     XLA label: run.1 = custom-call(copy.q_ref, copy.1.k_ref, copy-done, copy-done.1), custom_call_target=\"tpu_custom_call\", operand_layout_constraints={bf16[8192,128,64]{2,1,0}, bf16[8192,64]{1,0}, s32[8192]{0}, f32[32]{0}}, frontend_attributes={kernel_metadata={}}\n     Allocation type: scoped\n     ==========================\n\n [type.googleapis.com/tensorflow.tpu.CompilationResultProto='\\x08\\x08\\x12\\xe4\\rRan out of memory in memory space vmem. Used 527.83M of 63.94M vmem. Exceeded vmem capa",
+ "rung": 0
+}

@@ -1,0 +1,29 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "decode_h64": "baseline",
+  "mixed_h64": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "decode_h64": 0.09775775,
+  "mixed_h64": 0.166687
+ },
+ "error": null,
+ "rung": 2,
+ "solution_ms": {
+  "decode_h64": 0.09784975,
+  "mixed_h64": 0.16670025
+ },
+ "noise_threshold": {
+  "decode_h64": 1.02,
+  "mixed_h64": 1.02
+ },
+ "faster_threshold": {
+  "decode_h64": 1.02,
+  "mixed_h64": 1.02
+ },
+ "speedup": {
+  "decode_h64": 0.999059782983605,
+  "mixed_h64": 0.9999205160160228
+ }
+}

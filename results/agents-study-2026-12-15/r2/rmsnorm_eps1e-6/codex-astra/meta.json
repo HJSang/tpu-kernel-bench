@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_eps1e-6",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797380969.6022816,
+ "exit_code": 0,
+ "end": 1797381260.4930449,
+ "minutes": 4.8
+}

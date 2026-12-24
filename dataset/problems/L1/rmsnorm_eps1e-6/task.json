@@ -1,0 +1,45 @@
+{
+  "name": "rmsnorm_eps1e-6",
+  "level": 1,
+  "op": "rmsnorm",
+  "phase": "prefill+decode",
+  "models": ["qwen3_4b", "deepseek_v3"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["memory_bound", "vector_reduction"],
+  "inputs": {
+    "x": {"shape": ["rows", "hidden"], "dtype": "bfloat16"},
+    "weight": {"shape": ["hidden"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["rows", "hidden"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/rmsnorm_eps1e-6/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.36x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_rows", "timed": false, "axes": {"rows": 37, "hidden": 384},
+     "provenance": "correctness-only: rows not a multiple of 8 (hidden 384 is a multiple of 128)"},
+    {"id": "qwen3_4b_decode_b64", "timed": true, "axes": {"rows": 64, "hidden": 2560},
+     "provenance": "Qwen3-4B input_layernorm at decode batch 64 (hidden_size 2560)"},
+    {"id": "qwen3_4b_prefill_8192", "timed": true, "axes": {"rows": 8192, "hidden": 2560},
+     "provenance": "Qwen3-4B input_layernorm over an 8192-token prefill"},
+    {"id": "qwen3_4b_qk_norm_prefill_2048", "timed": true, "axes": {"rows": 65536, "hidden": 128},
+     "provenance": "Qwen3-4B q_norm: 2048 tokens x 32 query heads, over head_dim 128"},
+    {"id": "deepseek_v3_kv_a_norm_prefill_4096", "timed": true, "axes": {"rows": 4096, "hidden": 512},
+     "provenance": "DeepSeek-V3 kv_a_layernorm over the 512-wide compressed KV latent, 4096 tokens"},
+    {"id": "deepseek_v3_prefill_4096", "timed": true, "axes": {"rows": 4096, "hidden": 7168},
+     "provenance": "DeepSeek-V3 input_layernorm (hidden_size 7168), 4096 tokens"},
+    {"id": "qwen3_4b_real_residual_layer18", "timed": false,
+     "axes": {"rows": 64, "hidden": 2560, "fixture": "resid_18", "weight_fixture": "ln_w_18"},
+     "provenance": "real Qwen3-4B residual stream entering layer 18 input_layernorm, with its real weight (channel 4 reaches 4192 at row rms 5.5), from dataset/fixtures/qwen3_4b.npz"},
+    {"id": "qwen3_4b_real_q_heads_layer34", "timed": false,
+     "axes": {"rows": 512, "hidden": 128, "fixture": "q_34", "weight_fixture": "qn_w_34"},
+     "provenance": "real Qwen3-4B per-head queries entering layer 34 q_norm (values up to 92 at rms 8.1), with the real q_norm weight"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3/modeling_qwen3.py",
+    "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json"
+  ]
+}

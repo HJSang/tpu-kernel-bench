@@ -1,0 +1,50 @@
+{
+  "name": "qwen35_27b_gdn_layer_decode",
+  "level": 3,
+  "op": "gdn_decoder_layer",
+  "phase": "decode",
+  "models": ["qwen35_27b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["weight_streaming", "recurrent_state", "operator_fusion", "mxu_alignment", "vmem_tiling"],
+  "inputs": {
+    "hidden": {"shape": ["batch", 5120], "dtype": "bfloat16"},
+    "conv_state": {"shape": ["batch", 3, 10240], "dtype": "float32"},
+    "rec_state": {"shape": ["batch", 48, 128, 128], "dtype": "float32"},
+    "input_norm": {"shape": [5120], "dtype": "bfloat16"},
+    "post_norm": {"shape": [5120], "dtype": "bfloat16"},
+    "w_qkv": {"shape": [5120, 10240], "dtype": "bfloat16"},
+    "w_z": {"shape": [5120, 6144], "dtype": "bfloat16"},
+    "w_b": {"shape": [5120, 48], "dtype": "bfloat16"},
+    "w_a": {"shape": [5120, 48], "dtype": "bfloat16"},
+    "conv_w": {"shape": [10240, 4], "dtype": "bfloat16"},
+    "a_log": {"shape": [48], "dtype": "bfloat16"},
+    "dt_bias": {"shape": [48], "dtype": "bfloat16"},
+    "o_norm": {"shape": [128], "dtype": "bfloat16"},
+    "w_out": {"shape": [6144, 5120], "dtype": "bfloat16"},
+    "w_gate": {"shape": [5120, 17408], "dtype": "bfloat16"},
+    "w_up": {"shape": [5120, 17408], "dtype": "bfloat16"},
+    "w_down": {"shape": [17408, 5120], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "hidden_out": {"shape": ["batch", 5120], "dtype": "bfloat16"},
+    "new_conv_state": {"shape": ["batch", 3, 10240], "dtype": "float32"},
+    "new_rec_state": {"shape": ["batch", 48, 128, 128], "dtype": "float32",
+      "tolerance": {"rtol": 0.03, "atol": 0.003}}
+  },
+  "tolerance": {"rtol": 0.03, "atol": 0.03, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/qwen35_27b_gdn_layer_decode/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: hidden_out worst 0.94x; new_conv_state worst 0.17x; new_rec_state worst 0.66x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_batch", "timed": false, "axes": {"batch": 3},
+     "provenance": "correctness-only: three decode tokens with nonzero convolution and recurrent states"},
+    {"id": "qwen35_27b_decode_b8", "timed": true, "axes": {"batch": 8},
+     "provenance": "Qwen3.5-27B one linear-attention decoder layer at decode batch 8"},
+    {"id": "qwen35_27b_decode_b64", "timed": true, "axes": {"batch": 64},
+     "provenance": "Qwen3.5-27B one linear-attention decoder layer at decode batch 64"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+    "https://huggingface.co/Qwen/Qwen3.5-27B/blob/main/config.json"
+  ]
+}

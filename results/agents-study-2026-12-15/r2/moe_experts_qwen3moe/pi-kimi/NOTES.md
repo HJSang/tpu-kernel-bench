@@ -1,0 +1,5 @@
+Implemented expert-grouped MoE evaluation using two `jax.lax.ragged_dot` operations. Routing slots are stably grouped by expert, activations are gathered once, and bf16-rounded gate/up and down projections use float32 accumulation. Contributions are router-weighted, rounded to bf16, and scatter-added back into token order. Explicit single-device sharding annotations support abstract TPU lowering without changing normal execution.
+
+Checked `odd_tokens` against the float64 reference on CPU (`error: null`), scanned the source successfully, and lowered every workload for TPU v7x with all errors null.
+
+Expected speedups are substantial on all four timed workloads: the baseline launches serial expert/token loops, while this implementation performs grouped dense MXU work and streams each expert weight once. Both 2048-token prefills should drop from roughly 202 ms to the low milliseconds, the 8192-token prefill from 941 ms to roughly tens of milliseconds or less, and decode from 8.94 ms toward the approximately 0.6 ms weight-bandwidth bound plus kernel overhead. Exact estimates depend on ragged-matmul utilization and scatter fusion.

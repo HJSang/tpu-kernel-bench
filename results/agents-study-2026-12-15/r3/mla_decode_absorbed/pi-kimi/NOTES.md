@@ -1,0 +1,5 @@
+Approach: retained XLA’s bf16 MXU absorbed Q and output projections, and replaced the logits/softmax/PV stages with a Pallas flash-decode kernel. Each program handles all 128 heads for one request, streaming each cache tile only once. It uses 512-slot tiles, online float32 softmax state, bf16 probabilities, float32 PV accumulation, and explicit double-buffered asynchronous DMA for both caches. Dynamic loop bounds skip all full tiles beyond `seq_lens`; only the final tile is masked. The latent result is stored directly as bf16.
+
+Checked: `scan_solution.py` passes; the official CPU correctness workload passes; TPU v7x lowering reports `null` for all three workloads. An additional capacity-512 test with lengths 257 and 511 exercised full tiles plus masked tails and passed against the float64 reference with no out-of-tolerance elements. VMEM scratch is only a few MiB, below the default limit.
+
+Expected speedup (no TPU available to measure): approximately 1.5–2.1x on b8/c8192 and 1.8–2.7x on b64/c4096. The kernel avoids materializing large logits and processes about 56% and 51% of cache slots respectively, while overlapping cache HBM traffic with attention matmuls.

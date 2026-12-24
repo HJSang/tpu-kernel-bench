@@ -1,0 +1,51 @@
+{
+  "name": "ragged_gather_reduce",
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["sparsecore", "gather", "int32_indexing", "routing"],
+  "inputs": {
+    "x": {"shape": ["num_rows", "hidden_size"], "dtype": "bfloat16"},
+    "indices": {"shape": ["num_tokens", "routes_per_token"], "dtype": "int32"},
+    "topk_weights": {"shape": ["num_tokens", "routes_per_token"], "dtype": "bfloat16"},
+    "valid_rows_mask": {"shape": ["num_tokens", "routes_per_token"], "dtype": "bool"}
+  },
+  "outputs": {
+    "output": {"shape": ["num_tokens", "hidden_size"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "calibrated": true,
+    "environment": "TPU v7x, JAX 0.12.1, Tokamax 0.0.18, 2026-11-23",
+    "calibration_artifact": "results/validation-new-tasks-2026-11-23-r2/ragged_gather_reduce/error-calibration.json",
+    "coverage": "public workloads, four input sets each: worst error 0.17x of the bound (0.031 at output rms 1.44), identical for XLA and the SparseCore kernel; every element inside. Production route distributions not covered"},
+  "workloads": [
+    {"id": "duplicates_invalid_padding", "timed": false,
+     "axes": {"num_tokens": 65, "routes_per_token": 4, "hidden_size": 256,
+       "num_rows": 271, "addressable_rows": 257, "valid_mode": "mixed",
+       "force_duplicates": true},
+     "provenance": "correctness-only duplicate indices, invalid routes, an empty token, odd source-row count, unreferenced padding rows, and partial token block"},
+    {"id": "two_route_block", "timed": false,
+     "axes": {"num_tokens": 64, "routes_per_token": 2, "hidden_size": 512,
+       "num_rows": 128, "valid_mode": "all", "force_duplicates": true},
+     "provenance": "correctness-only full 64-token block with exactly two adjacent valid routes per token for the SparseCore fixed-pair path"},
+    {"id": "public_two_route_8192", "timed": true,
+     "axes": {"num_tokens": 8192, "routes_per_token": 2, "hidden_size": 2048,
+       "num_rows": 16384, "valid_mode": "all"},
+     "provenance": "Tokamax public correctness shape and all-valid route pattern, not a production profile"},
+    {"id": "public_generic_7168", "timed": true,
+     "axes": {"num_tokens": 2048, "routes_per_token": 8, "hidden_size": 7168,
+       "num_rows": 16384, "valid_mode": "uneven_pairs"},
+     "provenance": "Tokamax public 16384x7168 group-8 argument-spec shape with its uneven-pairs generic-path pattern, not a production profile"},
+    {"id": "qwen3_5_397b_tp8_prefill_8192", "timed": true,
+     "axes": {"num_tokens": 8192, "routes_per_token": 10, "hidden_size": 4096,
+       "num_rows": 81920, "valid_mode": "random"},
+     "provenance": "Tokamax Qwen3.5-397B DP1 TP8 with expert parallelism prefill-8192 argument spec; synthetic values and route masks, not a production profile"}
+  ],
+  "sources": [
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/ragged_gather_reduce/api.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/ragged_gather_reduce/base.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/ragged_gather_reduce/reference.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/ragged_gather_reduce/pallas_mosaic_tpu.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/ragged_gather_reduce/pallas_mosaic_tpu_kernel.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/ragged_gather_reduce/test_base.py",
+    "https://github.com/openxla/tokamax/blob/9f1e8fb69d5d59a2235e7c80e01e1db34cb26928/tokamax/_src/ops/ragged_gather_reduce/arg_specs.py"
+  ]
+}

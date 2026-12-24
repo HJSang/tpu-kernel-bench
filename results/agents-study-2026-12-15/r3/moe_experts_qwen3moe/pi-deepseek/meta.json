@@ -1,0 +1,12 @@
+{
+ "task": "moe_experts_qwen3moe",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797380027.0514898,
+ "agent_error": "TimeoutException: Request timed out: This error is likely due to exceeding 'timeout' \u2014 the total time a long running request (like process or directory watch) can be active \u2014 or 'request_timeout'. You can modify these by passing 'timeout' or 'request_timeout' when making the request. Use '0' to disable the timeout.",
+ "check_error": "CommandExitException: Command exited with code 124 and error:\n",
+ "end": 1797383931.4671779,
+ "minutes": 65.1
+}

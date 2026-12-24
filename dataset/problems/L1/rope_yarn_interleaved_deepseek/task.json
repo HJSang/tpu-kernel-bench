@@ -1,0 +1,36 @@
+{
+  "name": "rope_yarn_interleaved_deepseek",
+  "level": 1,
+  "op": "rope_yarn_interleaved",
+  "phase": "prefill+decode",
+  "models": ["deepseek_v3"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["memory_bound", "operator_fusion"],
+  "inputs": {
+    "q_pe": {"shape": ["tokens", 128, 64], "dtype": "bfloat16"},
+    "k_pe": {"shape": ["tokens", 64], "dtype": "bfloat16"},
+    "positions": {"shape": ["tokens"], "dtype": "int32"}
+  },
+  "outputs": {
+    "q_pe": {"shape": ["tokens", 128, 64], "dtype": "bfloat16"},
+    "k_pe": {"shape": ["tokens", 64], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/rope_yarn_interleaved_deepseek/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: q_pe worst 2.5x, 8.2e-05 outside; k_pe worst 1.2x, 2.4e-04 outside. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens_long_positions", "timed": false, "axes": {"tokens": 37},
+     "provenance": "correctness-only: 37 tokens with positions above the original 4096-token context"},
+    {"id": "deepseek_v3_prefill_8192", "timed": true, "axes": {"tokens": 8192},
+     "provenance": "DeepSeek-V3 apply_rotary_pos_emb_interleave over an 8192-token prefill"},
+    {"id": "deepseek_v3_decode_b64_long_context", "timed": true, "axes": {"tokens": 64},
+     "provenance": "DeepSeek-V3 shared-K RoPE at decode batch 64, positions through 160000"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/deepseek_v3/configuration_deepseek_v3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/modeling_rope_utils.py",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json"
+  ]
+}

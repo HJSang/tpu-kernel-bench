@@ -1,0 +1,11 @@
+{
+ "task": "rope_partial_qwen35",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797381336.1016269,
+ "exit_code": 0,
+ "end": 1797381502.062916,
+ "minutes": 2.8
+}

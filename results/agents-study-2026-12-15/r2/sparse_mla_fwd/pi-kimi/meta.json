@@ -1,0 +1,11 @@
+{
+ "task": "sparse_mla_fwd",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797381905.2009811,
+ "exit_code": 0,
+ "end": 1797382617.4113235,
+ "minutes": 11.9
+}

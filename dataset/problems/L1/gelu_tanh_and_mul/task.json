@@ -1,0 +1,32 @@
+{
+  "name": "gelu_tanh_and_mul",
+  "level": 1,
+  "op": "gelu_tanh_and_mul",
+  "phase": "prefill+decode",
+  "models": ["gemma3_27b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["memory_bound", "operator_fusion", "vector_special_functions"],
+  "inputs": {
+    "gate_up": {"shape": ["tokens", 43008], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["tokens", 21504], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/gelu_tanh_and_mul/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 0.35x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false, "axes": {"tokens": 7},
+     "provenance": "correctness-only: token count not a multiple of 8 or 128 lanes"},
+    {"id": "gemma3_27b_decode_b64", "timed": true, "axes": {"tokens": 64},
+     "provenance": "Gemma-3-27B gated GELU MLP activation at decode batch 64 (intermediate_size 21504)"},
+    {"id": "gemma3_27b_prefill_4096", "timed": true, "axes": {"tokens": 4096},
+     "provenance": "Gemma-3-27B gated GELU MLP activation over a 4096-token prefill"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gemma3/modeling_gemma3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/activations.py",
+    "https://huggingface.co/google/gemma-3-27b-it/blob/main/config.json"
+  ]
+}

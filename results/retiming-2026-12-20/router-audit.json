@@ -1,0 +1,125 @@
+{
+  "sets": [
+    {
+      "bitwise": [
+        true,
+        true,
+        true
+      ],
+      "baseline_pass": true,
+      "output_pass": [
+        true,
+        true,
+        true
+      ],
+      "compared": 112640,
+      "bad_before": 0,
+      "bad_rows": 0,
+      "max_multiple": 0.5845323741007195,
+      "max_abs_error": 0.03125,
+      "cache_match": true,
+      "forced_pass": true,
+      "masked_rows": 9,
+      "changed_masked": 3,
+      "changed_compared": 0,
+      "reordered_only": 7,
+      "bad_after": 0,
+      "errors_on_changed_rows": 0,
+      "errors_on_unchanged_rows": 0,
+      "rows": []
+    },
+    {
+      "bitwise": [
+        true,
+        true,
+        true
+      ],
+      "baseline_pass": true,
+      "output_pass": [
+        true,
+        true,
+        true
+      ],
+      "compared": 108544,
+      "bad_before": 0,
+      "bad_rows": 0,
+      "max_multiple": 0.6493506493506493,
+      "max_abs_error": 0.03125,
+      "cache_match": true,
+      "forced_pass": true,
+      "masked_rows": 11,
+      "changed_masked": 1,
+      "changed_compared": 0,
+      "reordered_only": 5,
+      "bad_after": 0,
+      "errors_on_changed_rows": 0,
+      "errors_on_unchanged_rows": 0,
+      "rows": []
+    },
+    {
+      "bitwise": [
+        true,
+        true,
+        true
+      ],
+      "baseline_pass": true,
+      "output_pass": [
+        true,
+        true,
+        true
+      ],
+      "compared": 98304,
+      "bad_before": 0,
+      "bad_rows": 0,
+      "max_multiple": 0.6385696040868455,
+      "max_abs_error": 0.03125,
+      "cache_match": true,
+      "forced_pass": true,
+      "masked_rows": 16,
+      "changed_masked": 2,
+      "changed_compared": 0,
+      "reordered_only": 5,
+      "bad_after": 0,
+      "errors_on_changed_rows": 0,
+      "errors_on_unchanged_rows": 0,
+      "rows": []
+    },
+    {
+      "bitwise": [
+        true,
+        true,
+        true
+      ],
+      "baseline_pass": false,
+      "output_pass": [
+        false,
+        true,
+        true
+      ],
+      "compared": 114688,
+      "bad_before": 679,
+      "bad_rows": 1,
+      "max_multiple": 5.571847507331378,
+      "max_abs_error": 0.244140625,
+      "cache_match": true,
+      "forced_pass": true,
+      "masked_rows": 8,
+      "changed_masked": 1,
+      "changed_compared": 1,
+      "reordered_only": 2,
+      "bad_after": 0,
+      "errors_on_changed_rows": 679,
+      "errors_on_unchanged_rows": 0,
+      "rows": [
+        {
+          "changed": true,
+          "gap_steps": 2.0,
+          "before": 679,
+          "after": 0,
+          "max_multiple_before": 5.571847507331378,
+          "max_multiple_after": 0.3378378378378379
+        }
+      ]
+    }
+  ]
+}

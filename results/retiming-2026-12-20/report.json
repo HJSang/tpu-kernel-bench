@@ -1,0 +1,6745 @@
+{
+  "controls": {
+    "add_rmsnorm/baseline": "R2",
+    "attention_prefill_gqa/baseline": "R2",
+    "attention_prefill_sliding_gemma3/baseline": "R2",
+    "attention_sinks_sliding_gptoss/baseline": "R2",
+    "causal_conv1d_silu_prefill/baseline": "R2",
+    "clamped_swiglu_gptoss/baseline": "R2",
+    "deepseek_v3_dense_layer_decode/baseline": "R2",
+    "dense_decoder_stack_verify/baseline": "R2",
+    "flash_attention_bwd/baseline": "R2",
+    "flash_attention_bwd/shipped": "R2",
+    "flash_attention_fwd/baseline": "R2",
+    "flash_attention_fwd/shipped": "R2",
+    "gdn_decode_conv_state/baseline": "R2",
+    "gdn_decode_conv_state/shipped": "R2",
+    "gdn_prefill/baseline": "R2",
+    "gelu_tanh_and_mul/baseline": "R2",
+    "gemma3_27b_layer_prefill_sliding/baseline": "R2",
+    "gemma3_sandwich_norm/baseline": "R2",
+    "gpt_oss_20b_layer_decode/baseline": "R2",
+    "grouped_matmul_fwd/baseline": "R2",
+    "grouped_matmul_fwd/shipped": "R2",
+    "hybrid_gdn_stack_decode/baseline": "R2",
+    "kda_fwd_bwd/baseline": "R2",
+    "kda_fwd_bwd/shipped": "invalid_baseline",
+    "kda_fwd_bwd/chunked_xla": "R2",
+    "lightning_indexer_fwd/baseline": "R2",
+    "lightning_indexer_fwd/shipped": "R2",
+    "linear_bf16/baseline": "R2",
+    "linear_softmax_cross_entropy_fwd_bwd/baseline": "R2",
+    "linear_softmax_cross_entropy_fwd_bwd/shipped": "R2",
+    "linear_softmax_cross_entropy_fwd_bwd/chunked_xla": "R2",
+    "llama31_8b_layer_decode/baseline": "R2",
+    "llama31_8b_layer_prefill/baseline": "R2",
+    "lm_head_argmax/baseline": "R2",
+    "mla_decode_absorbed/baseline": "R2",
+    "moe_decoder_stack_decode/baseline": "invalid_baseline",
+    "moe_experts_deepseek_ep_shard/baseline": "R2",
+    "moe_experts_qwen3moe/baseline": "R2",
+    "moe_layer_gptoss/baseline": "R2",
+    "moe_router_topk_decode/baseline": "R2",
+    "moe_router_topk_decode/shipped": "R2",
+    "mxfp4_linear_gptoss/baseline": "R2",
+    "qkv_proj_qknorm_rope/baseline": "R2",
+    "qwen35_27b_gdn_layer_decode/baseline": "R2",
+    "qwen3_30b_a3b_layer_decode/baseline": "invalid_baseline",
+    "ragged_gather_reduce/baseline": "R2",
+    "ragged_gather_reduce/shipped": "R2",
+    "ragged_paged_attention/baseline": "R2",
+    "ragged_paged_attention/shipped": "R2",
+    "rmsnorm_eps1e-5/baseline": "R2",
+    "rmsnorm_fwd_bwd/baseline": "R2",
+    "rmsnorm_one_plus_w_gemma3/baseline": "R2",
+    "rmsnorm_one_plus_w_qwen35/baseline": "R2",
+    "rope_llama3/baseline": "R2",
+    "rope_partial_qwen35/baseline": "R2",
+    "rope_yarn_gptoss/baseline": "R2",
+    "rope_yarn_interleaved_deepseek/baseline": "R2",
+    "router_sigmoid_grouped_topk/baseline": "R2",
+    "router_topk_softmax_gptoss/baseline": "R2",
+    "scaled_embedding_gemma3/baseline": "R2",
+    "silu_and_mul/baseline": "R2",
+    "sparse_mla_fwd/baseline": "R2",
+    "sparse_mla_fwd/shipped": "R2",
+    "swiglu_mlp_bwd/baseline": "R2",
+    "token_logprob_fwd_bwd/baseline": "R2",
+    "token_logprob_fwd_bwd/shipped": "R2"
+  },
+  "trials": {
+    "R3": 182,
+    "R2": 3,
+    "R1": 11,
+    "invalid_baseline": 10
+  },
+  "incomplete_profiles": [],
+  "clocks": {
+    "device": 196
+  },
+  "masks": {
+    "moe_router_topk_decode": {
+      "exact_cutoff_tie_t1": [
+        [
+          0,
+          64
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "exact_cutoff_tie_t8": [
+        [
+          0,
+          512
+        ],
+        [
+          0,
+          512
+        ]
+      ],
+      "glm288_t4": [
+        [
+          0,
+          128
+        ],
+        [
+          0,
+          128
+        ]
+      ],
+      "kimi896_decode_t1": [
+        [
+          0,
+          64
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "kimi896_decode_t16": [
+        [
+          0,
+          1024
+        ],
+        [
+          0,
+          1024
+        ]
+      ],
+      "kimi896_decode_t64": [
+        [
+          0,
+          4096
+        ],
+        [
+          0,
+          4096
+        ]
+      ]
+    },
+    "router_sigmoid_grouped_topk": {
+      "odd_tokens": [
+        [
+          24,
+          1184
+        ],
+        [
+          24,
+          1184
+        ]
+      ],
+      "deepseek_v3_decode_b64": [
+        [
+          112,
+          2048
+        ],
+        [
+          112,
+          2048
+        ]
+      ],
+      "deepseek_v3_prefill_8192": [
+        [
+          12560,
+          262144
+        ],
+        [
+          12560,
+          262144
+        ]
+      ]
+    },
+    "router_topk_softmax_gptoss": {
+      "odd_tokens": [
+        [
+          20,
+          112
+        ],
+        [
+          20,
+          112
+        ]
+      ],
+      "gpt_oss_20b_decode_b64": [
+        [
+          252,
+          1024
+        ],
+        [
+          252,
+          1024
+        ]
+      ],
+      "gpt_oss_20b_prefill_8192": [
+        [
+          24816,
+          131072
+        ],
+        [
+          24816,
+          131072
+        ]
+      ]
+    }
+  },
+  "restricted": {
+    "retained": {
+      "n": 215,
+      "policies": {
+        "best": {
+          "fallback": 60,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 10,
+          "R2": 3,
+          "R3": 132,
+          "severe": 10,
+          "unknown_severe": 10,
+          "adverse": 10,
+          "unknown_adverse": 10
+        },
+        "gm5": {
+          "fallback": 74,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 7,
+          "R2": 0,
+          "R3": 124,
+          "severe": 7,
+          "unknown_severe": 10,
+          "adverse": 7,
+          "unknown_adverse": 10
+        },
+        "simple": {
+          "fallback": 67,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 1,
+          "R2": 3,
+          "R3": 134,
+          "severe": 0,
+          "unknown_severe": 10,
+          "adverse": 0,
+          "unknown_adverse": 10
+        },
+        "fixed": {
+          "fallback": 70,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 1,
+          "R2": 0,
+          "R3": 134,
+          "severe": 0,
+          "unknown_severe": 10,
+          "adverse": 0,
+          "unknown_adverse": 10
+        },
+        "r3": {
+          "fallback": 71,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 1,
+          "R2": 0,
+          "R3": 133,
+          "severe": 0,
+          "unknown_severe": 10,
+          "adverse": 0,
+          "unknown_adverse": 10
+        },
+        "agg": {
+          "fallback": 84,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 1,
+          "R2": 0,
+          "R3": 120,
+          "severe": 0,
+          "unknown_severe": 10,
+          "adverse": 0,
+          "unknown_adverse": 10
+        }
+      },
+      "best_minus_simple": {
+        "severe": {
+          "overall": {
+            "n": 215,
+            "changed": 10,
+            "evaluable": 205,
+            "best_only": 10,
+            "simple_only": 0,
+            "both": 0,
+            "net": 10,
+            "diff": 0.04878048780487805,
+            "best_rate": 0.04878048780487805,
+            "simple_rate": 0.0,
+            "lower": 10,
+            "upper": 10,
+            "all_bounds": [
+              0.046511627906976744,
+              0.046511627906976744
+            ]
+          },
+          "tasks": {
+            "add_rmsnorm": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_prefill_gqa": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_prefill_sliding_gemma3": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_sinks_sliding_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "causal_conv1d_silu_prefill": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "clamped_swiglu_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "deepseek_v3_dense_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "dense_decoder_stack_verify": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gdn_decode_conv_state": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gdn_prefill": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gelu_tanh_and_mul": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gemma3_27b_layer_prefill_sliding": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gemma3_sandwich_norm": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gpt_oss_20b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "hybrid_gdn_stack_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "lightning_indexer_fwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "linear_bf16": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "linear_softmax_cross_entropy_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "llama31_8b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "llama31_8b_layer_prefill": {
+              "n": 5,
+              "changed": 1,
+              "evaluable": 5,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.2,
+              "best_rate": 0.2,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.2,
+                0.2
+              ]
+            },
+            "lm_head_argmax": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "mla_decode_absorbed": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "moe_decoder_stack_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 0,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": null,
+              "best_rate": null,
+              "simple_rate": null,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "moe_layer_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "moe_router_topk_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "qkv_proj_qknorm_rope": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "qwen35_27b_gdn_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "qwen3_30b_a3b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 0,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": null,
+              "best_rate": null,
+              "simple_rate": null,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "ragged_gather_reduce": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "rmsnorm_eps1e-5": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rmsnorm_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rmsnorm_one_plus_w_gemma3": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "rmsnorm_one_plus_w_qwen35": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rope_partial_qwen35": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "rope_yarn_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rope_yarn_interleaved_deepseek": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "router_sigmoid_grouped_topk": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "router_topk_softmax_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "scaled_embedding_gemma3": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "silu_and_mul": {
+              "n": 5,
+              "changed": 1,
+              "evaluable": 5,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.2,
+              "best_rate": 0.2,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.2,
+                0.2
+              ]
+            },
+            "sparse_mla_fwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "swiglu_mlp_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "token_logprob_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "families": {
+            "attention": {
+              "n": 35,
+              "changed": 2,
+              "evaluable": 35,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.05714285714285714,
+              "best_rate": 0.05714285714285714,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.05714285714285714,
+                0.05714285714285714
+              ]
+            },
+            "experts": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gather": {
+              "n": 10,
+              "changed": 2,
+              "evaluable": 10,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.2,
+              "best_rate": 0.2,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.2,
+                0.2
+              ]
+            },
+            "gating": {
+              "n": 20,
+              "changed": 1,
+              "evaluable": 20,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.05,
+              "best_rate": 0.05,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.05,
+                0.05
+              ]
+            },
+            "layer": {
+              "n": 35,
+              "changed": 1,
+              "evaluable": 30,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.03333333333333333,
+              "best_rate": 0.03333333333333333,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.02857142857142857,
+                0.02857142857142857
+              ]
+            },
+            "matrix_product": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "normalization": {
+              "n": 30,
+              "changed": 2,
+              "evaluable": 30,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.06666666666666667,
+              "best_rate": 0.06666666666666667,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.06666666666666667,
+                0.06666666666666667
+              ]
+            },
+            "output_head": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 15,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "recurrent": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 15,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rotary": {
+              "n": 15,
+              "changed": 2,
+              "evaluable": 15,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.13333333333333333,
+              "best_rate": 0.13333333333333333,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.13333333333333333,
+                0.13333333333333333
+              ]
+            },
+            "routing": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 15,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "stack": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 10,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "draws": 10000,
+          "descriptive95": [
+            0.024390243902439025,
+            0.07555855855855856
+          ],
+          "all_descriptive_envelope": [
+            0.022727272727272728,
+            0.07368421052631578
+          ]
+        },
+        "adverse": {
+          "overall": {
+            "n": 215,
+            "changed": 10,
+            "evaluable": 205,
+            "best_only": 10,
+            "simple_only": 0,
+            "both": 0,
+            "net": 10,
+            "diff": 0.04878048780487805,
+            "best_rate": 0.04878048780487805,
+            "simple_rate": 0.0,
+            "lower": 10,
+            "upper": 10,
+            "all_bounds": [
+              0.046511627906976744,
+              0.046511627906976744
+            ]
+          },
+          "tasks": {
+            "add_rmsnorm": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_prefill_gqa": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_prefill_sliding_gemma3": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_sinks_sliding_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "causal_conv1d_silu_prefill": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "clamped_swiglu_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "deepseek_v3_dense_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "dense_decoder_stack_verify": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gdn_decode_conv_state": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gdn_prefill": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gelu_tanh_and_mul": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gemma3_27b_layer_prefill_sliding": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gemma3_sandwich_norm": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gpt_oss_20b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "hybrid_gdn_stack_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "lightning_indexer_fwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "linear_bf16": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "linear_softmax_cross_entropy_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "llama31_8b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "llama31_8b_layer_prefill": {
+              "n": 5,
+              "changed": 1,
+              "evaluable": 5,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.2,
+              "best_rate": 0.2,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.2,
+                0.2
+              ]
+            },
+            "lm_head_argmax": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "mla_decode_absorbed": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "moe_decoder_stack_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 0,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": null,
+              "best_rate": null,
+              "simple_rate": null,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "moe_layer_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "moe_router_topk_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "qkv_proj_qknorm_rope": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "qwen35_27b_gdn_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "qwen3_30b_a3b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 0,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": null,
+              "best_rate": null,
+              "simple_rate": null,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "ragged_gather_reduce": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "rmsnorm_eps1e-5": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rmsnorm_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rmsnorm_one_plus_w_gemma3": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "rmsnorm_one_plus_w_qwen35": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rope_partial_qwen35": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "rope_yarn_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rope_yarn_interleaved_deepseek": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "router_sigmoid_grouped_topk": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "router_topk_softmax_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "scaled_embedding_gemma3": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "silu_and_mul": {
+              "n": 5,
+              "changed": 1,
+              "evaluable": 5,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.2,
+              "best_rate": 0.2,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.2,
+                0.2
+              ]
+            },
+            "sparse_mla_fwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "swiglu_mlp_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "token_logprob_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "families": {
+            "attention": {
+              "n": 35,
+              "changed": 2,
+              "evaluable": 35,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.05714285714285714,
+              "best_rate": 0.05714285714285714,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.05714285714285714,
+                0.05714285714285714
+              ]
+            },
+            "experts": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gather": {
+              "n": 10,
+              "changed": 2,
+              "evaluable": 10,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.2,
+              "best_rate": 0.2,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.2,
+                0.2
+              ]
+            },
+            "gating": {
+              "n": 20,
+              "changed": 1,
+              "evaluable": 20,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.05,
+              "best_rate": 0.05,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.05,
+                0.05
+              ]
+            },
+            "layer": {
+              "n": 35,
+              "changed": 1,
+              "evaluable": 30,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.03333333333333333,
+              "best_rate": 0.03333333333333333,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.02857142857142857,
+                0.02857142857142857
+              ]
+            },
+            "matrix_product": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "normalization": {
+              "n": 30,
+              "changed": 2,
+              "evaluable": 30,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.06666666666666667,
+              "best_rate": 0.06666666666666667,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.06666666666666667,
+                0.06666666666666667
+              ]
+            },
+            "output_head": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 15,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "recurrent": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 15,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rotary": {
+              "n": 15,
+              "changed": 2,
+              "evaluable": 15,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.13333333333333333,
+              "best_rate": 0.13333333333333333,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.13333333333333333,
+                0.13333333333333333
+              ]
+            },
+            "routing": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 15,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "stack": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 10,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "draws": 10000,
+          "descriptive95": [
+            0.024390243902439025,
+            0.07555855855855856
+          ],
+          "all_descriptive_envelope": [
+            0.022727272727272728,
+            0.07368421052631578
+          ]
+        }
+      }
+    },
+    "retained_plain": {
+      "n": 190,
+      "policies": {
+        "best": {
+          "fallback": 50,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 8,
+          "R2": 3,
+          "R3": 119,
+          "severe": 8,
+          "unknown_severe": 10,
+          "adverse": 8,
+          "unknown_adverse": 10
+        },
+        "gm5": {
+          "fallback": 64,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 5,
+          "R2": 0,
+          "R3": 111,
+          "severe": 5,
+          "unknown_severe": 10,
+          "adverse": 5,
+          "unknown_adverse": 10
+        },
+        "simple": {
+          "fallback": 56,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 1,
+          "R2": 3,
+          "R3": 120,
+          "severe": 0,
+          "unknown_severe": 10,
+          "adverse": 0,
+          "unknown_adverse": 10
+        },
+        "fixed": {
+          "fallback": 59,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 1,
+          "R2": 0,
+          "R3": 120,
+          "severe": 0,
+          "unknown_severe": 10,
+          "adverse": 0,
+          "unknown_adverse": 10
+        },
+        "r3": {
+          "fallback": 60,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 1,
+          "R2": 0,
+          "R3": 119,
+          "severe": 0,
+          "unknown_severe": 10,
+          "adverse": 0,
+          "unknown_adverse": 10
+        },
+        "agg": {
+          "fallback": 72,
+          "missing": 0,
+          "invalid_baseline": 10,
+          "R0": 0,
+          "R1": 1,
+          "R2": 0,
+          "R3": 107,
+          "severe": 0,
+          "unknown_severe": 10,
+          "adverse": 0,
+          "unknown_adverse": 10
+        }
+      },
+      "best_minus_simple": {
+        "severe": {
+          "overall": {
+            "n": 190,
+            "changed": 8,
+            "evaluable": 180,
+            "best_only": 8,
+            "simple_only": 0,
+            "both": 0,
+            "net": 8,
+            "diff": 0.044444444444444446,
+            "best_rate": 0.044444444444444446,
+            "simple_rate": 0.0,
+            "lower": 8,
+            "upper": 8,
+            "all_bounds": [
+              0.042105263157894736,
+              0.042105263157894736
+            ]
+          },
+          "tasks": {
+            "add_rmsnorm": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_prefill_gqa": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_prefill_sliding_gemma3": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_sinks_sliding_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "causal_conv1d_silu_prefill": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "clamped_swiglu_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "deepseek_v3_dense_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "dense_decoder_stack_verify": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gdn_prefill": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gelu_tanh_and_mul": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gemma3_27b_layer_prefill_sliding": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gemma3_sandwich_norm": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gpt_oss_20b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "hybrid_gdn_stack_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "linear_bf16": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "linear_softmax_cross_entropy_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "llama31_8b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "llama31_8b_layer_prefill": {
+              "n": 5,
+              "changed": 1,
+              "evaluable": 5,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.2,
+              "best_rate": 0.2,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.2,
+                0.2
+              ]
+            },
+            "lm_head_argmax": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "mla_decode_absorbed": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "moe_decoder_stack_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 0,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": null,
+              "best_rate": null,
+              "simple_rate": null,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "moe_layer_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "qkv_proj_qknorm_rope": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "qwen35_27b_gdn_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "qwen3_30b_a3b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 0,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": null,
+              "best_rate": null,
+              "simple_rate": null,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rmsnorm_eps1e-5": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rmsnorm_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rmsnorm_one_plus_w_gemma3": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "rmsnorm_one_plus_w_qwen35": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rope_partial_qwen35": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "rope_yarn_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rope_yarn_interleaved_deepseek": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "router_sigmoid_grouped_topk": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "router_topk_softmax_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "scaled_embedding_gemma3": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "silu_and_mul": {
+              "n": 5,
+              "changed": 1,
+              "evaluable": 5,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.2,
+              "best_rate": 0.2,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.2,
+                0.2
+              ]
+            },
+            "swiglu_mlp_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "token_logprob_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "families": {
+            "attention": {
+              "n": 25,
+              "changed": 2,
+              "evaluable": 25,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.08,
+              "best_rate": 0.08,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.08,
+                0.08
+              ]
+            },
+            "experts": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gather": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gating": {
+              "n": 20,
+              "changed": 1,
+              "evaluable": 20,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.05,
+              "best_rate": 0.05,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.05,
+                0.05
+              ]
+            },
+            "layer": {
+              "n": 35,
+              "changed": 1,
+              "evaluable": 30,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.03333333333333333,
+              "best_rate": 0.03333333333333333,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.02857142857142857,
+                0.02857142857142857
+              ]
+            },
+            "matrix_product": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "normalization": {
+              "n": 30,
+              "changed": 2,
+              "evaluable": 30,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.06666666666666667,
+              "best_rate": 0.06666666666666667,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.06666666666666667,
+                0.06666666666666667
+              ]
+            },
+            "output_head": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 15,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "recurrent": {
+              "n": 10,
+              "changed": 0,
+              "evaluable": 10,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rotary": {
+              "n": 15,
+              "changed": 2,
+              "evaluable": 15,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.13333333333333333,
+              "best_rate": 0.13333333333333333,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.13333333333333333,
+                0.13333333333333333
+              ]
+            },
+            "routing": {
+              "n": 10,
+              "changed": 0,
+              "evaluable": 10,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "stack": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 10,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "draws": 10000,
+          "descriptive95": [
+            0.01875,
+            0.06666666666666667
+          ],
+          "all_descriptive_envelope": [
+            0.017142857142857144,
+            0.06511627906976744
+          ]
+        },
+        "adverse": {
+          "overall": {
+            "n": 190,
+            "changed": 8,
+            "evaluable": 180,
+            "best_only": 8,
+            "simple_only": 0,
+            "both": 0,
+            "net": 8,
+            "diff": 0.044444444444444446,
+            "best_rate": 0.044444444444444446,
+            "simple_rate": 0.0,
+            "lower": 8,
+            "upper": 8,
+            "all_bounds": [
+              0.042105263157894736,
+              0.042105263157894736
+            ]
+          },
+          "tasks": {
+            "add_rmsnorm": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_prefill_gqa": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_prefill_sliding_gemma3": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "attention_sinks_sliding_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "causal_conv1d_silu_prefill": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "clamped_swiglu_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "deepseek_v3_dense_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "dense_decoder_stack_verify": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gdn_prefill": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gelu_tanh_and_mul": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gemma3_27b_layer_prefill_sliding": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gemma3_sandwich_norm": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gpt_oss_20b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "hybrid_gdn_stack_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "linear_bf16": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "linear_softmax_cross_entropy_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "llama31_8b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "llama31_8b_layer_prefill": {
+              "n": 5,
+              "changed": 1,
+              "evaluable": 5,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.2,
+              "best_rate": 0.2,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.2,
+                0.2
+              ]
+            },
+            "lm_head_argmax": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "mla_decode_absorbed": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "moe_decoder_stack_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 0,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": null,
+              "best_rate": null,
+              "simple_rate": null,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "moe_layer_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "qkv_proj_qknorm_rope": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "qwen35_27b_gdn_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "qwen3_30b_a3b_layer_decode": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 0,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": null,
+              "best_rate": null,
+              "simple_rate": null,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rmsnorm_eps1e-5": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rmsnorm_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rmsnorm_one_plus_w_gemma3": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "rmsnorm_one_plus_w_qwen35": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rope_partial_qwen35": {
+              "n": 5,
+              "changed": 2,
+              "evaluable": 5,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.4,
+              "best_rate": 0.4,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.4,
+                0.4
+              ]
+            },
+            "rope_yarn_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rope_yarn_interleaved_deepseek": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "router_sigmoid_grouped_topk": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "router_topk_softmax_gptoss": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "scaled_embedding_gemma3": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "silu_and_mul": {
+              "n": 5,
+              "changed": 1,
+              "evaluable": 5,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.2,
+              "best_rate": 0.2,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.2,
+                0.2
+              ]
+            },
+            "swiglu_mlp_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "token_logprob_fwd_bwd": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "families": {
+            "attention": {
+              "n": 25,
+              "changed": 2,
+              "evaluable": 25,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.08,
+              "best_rate": 0.08,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.08,
+                0.08
+              ]
+            },
+            "experts": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gather": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "gating": {
+              "n": 20,
+              "changed": 1,
+              "evaluable": 20,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.05,
+              "best_rate": 0.05,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.05,
+                0.05
+              ]
+            },
+            "layer": {
+              "n": 35,
+              "changed": 1,
+              "evaluable": 30,
+              "best_only": 1,
+              "simple_only": 0,
+              "both": 0,
+              "net": 1,
+              "diff": 0.03333333333333333,
+              "best_rate": 0.03333333333333333,
+              "simple_rate": 0.0,
+              "lower": 1,
+              "upper": 1,
+              "all_bounds": [
+                0.02857142857142857,
+                0.02857142857142857
+              ]
+            },
+            "matrix_product": {
+              "n": 5,
+              "changed": 0,
+              "evaluable": 5,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "normalization": {
+              "n": 30,
+              "changed": 2,
+              "evaluable": 30,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.06666666666666667,
+              "best_rate": 0.06666666666666667,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.06666666666666667,
+                0.06666666666666667
+              ]
+            },
+            "output_head": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 15,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "recurrent": {
+              "n": 10,
+              "changed": 0,
+              "evaluable": 10,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "rotary": {
+              "n": 15,
+              "changed": 2,
+              "evaluable": 15,
+              "best_only": 2,
+              "simple_only": 0,
+              "both": 0,
+              "net": 2,
+              "diff": 0.13333333333333333,
+              "best_rate": 0.13333333333333333,
+              "simple_rate": 0.0,
+              "lower": 2,
+              "upper": 2,
+              "all_bounds": [
+                0.13333333333333333,
+                0.13333333333333333
+              ]
+            },
+            "routing": {
+              "n": 10,
+              "changed": 0,
+              "evaluable": 10,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "stack": {
+              "n": 15,
+              "changed": 0,
+              "evaluable": 10,
+              "best_only": 0,
+              "simple_only": 0,
+              "both": 0,
+              "net": 0,
+              "diff": 0.0,
+              "best_rate": 0.0,
+              "simple_rate": 0.0,
+              "lower": 0,
+              "upper": 0,
+              "all_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "draws": 10000,
+          "descriptive95": [
+            0.01875,
+            0.06666666666666667
+          ],
+          "all_descriptive_envelope": [
+            0.017142857142857144,
+            0.06511627906976744
+          ]
+        }
+      }
+    }
+  },
+  "n": 260,
+  "policies": {
+    "best": {
+      "fallback": 65,
+      "missing": 0,
+      "invalid_baseline": 10,
+      "R0": 0,
+      "R1": 10,
+      "R2": 3,
+      "R3": 172,
+      "severe": 10,
+      "unknown_severe": 10,
+      "adverse": 10,
+      "unknown_adverse": 10
+    },
+    "gm5": {
+      "fallback": 79,
+      "missing": 0,
+      "invalid_baseline": 10,
+      "R0": 0,
+      "R1": 7,
+      "R2": 0,
+      "R3": 164,
+      "severe": 7,
+      "unknown_severe": 10,
+      "adverse": 7,
+      "unknown_adverse": 10
+    },
+    "simple": {
+      "fallback": 72,
+      "missing": 0,
+      "invalid_baseline": 10,
+      "R0": 0,
+      "R1": 1,
+      "R2": 3,
+      "R3": 174,
+      "severe": 0,
+      "unknown_severe": 10,
+      "adverse": 0,
+      "unknown_adverse": 10
+    },
+    "fixed": {
+      "fallback": 75,
+      "missing": 0,
+      "invalid_baseline": 10,
+      "R0": 0,
+      "R1": 1,
+      "R2": 0,
+      "R3": 174,
+      "severe": 0,
+      "unknown_severe": 10,
+      "adverse": 0,
+      "unknown_adverse": 10
+    },
+    "r3": {
+      "fallback": 76,
+      "missing": 0,
+      "invalid_baseline": 10,
+      "R0": 0,
+      "R1": 1,
+      "R2": 0,
+      "R3": 173,
+      "severe": 0,
+      "unknown_severe": 10,
+      "adverse": 0,
+      "unknown_adverse": 10
+    },
+    "agg": {
+      "fallback": 89,
+      "missing": 0,
+      "invalid_baseline": 10,
+      "R0": 0,
+      "R1": 1,
+      "R2": 0,
+      "R3": 160,
+      "severe": 0,
+      "unknown_severe": 10,
+      "adverse": 0,
+      "unknown_adverse": 10
+    }
+  },
+  "best_minus_simple": {
+    "severe": {
+      "overall": {
+        "n": 260,
+        "changed": 10,
+        "evaluable": 250,
+        "best_only": 10,
+        "simple_only": 0,
+        "both": 0,
+        "net": 10,
+        "diff": 0.04,
+        "best_rate": 0.04,
+        "simple_rate": 0.0,
+        "lower": 10,
+        "upper": 10,
+        "all_bounds": [
+          0.038461538461538464,
+          0.038461538461538464
+        ]
+      },
+      "tasks": {
+        "add_rmsnorm": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "attention_prefill_gqa": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "attention_prefill_sliding_gemma3": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "attention_sinks_sliding_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "causal_conv1d_silu_prefill": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "clamped_swiglu_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "deepseek_v3_dense_layer_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "dense_decoder_stack_verify": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "flash_attention_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "flash_attention_fwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gdn_decode_conv_state": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gdn_prefill": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gelu_tanh_and_mul": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gemma3_27b_layer_prefill_sliding": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gemma3_sandwich_norm": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gpt_oss_20b_layer_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "grouped_matmul_fwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "hybrid_gdn_stack_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "kda_fwd_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "lightning_indexer_fwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear_bf16": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear_softmax_cross_entropy_fwd_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "llama31_8b_layer_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "llama31_8b_layer_prefill": {
+          "n": 5,
+          "changed": 1,
+          "evaluable": 5,
+          "best_only": 1,
+          "simple_only": 0,
+          "both": 0,
+          "net": 1,
+          "diff": 0.2,
+          "best_rate": 0.2,
+          "simple_rate": 0.0,
+          "lower": 1,
+          "upper": 1,
+          "all_bounds": [
+            0.2,
+            0.2
+          ]
+        },
+        "lm_head_argmax": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "mla_decode_absorbed": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "moe_decoder_stack_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 0,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": null,
+          "best_rate": null,
+          "simple_rate": null,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "moe_experts_deepseek_ep_shard": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "moe_experts_qwen3moe": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "moe_layer_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "moe_router_topk_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "mxfp4_linear_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "qkv_proj_qknorm_rope": {
+          "n": 5,
+          "changed": 2,
+          "evaluable": 5,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.4,
+          "best_rate": 0.4,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.4,
+            0.4
+          ]
+        },
+        "qwen35_27b_gdn_layer_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "qwen3_30b_a3b_layer_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 0,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": null,
+          "best_rate": null,
+          "simple_rate": null,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "ragged_gather_reduce": {
+          "n": 5,
+          "changed": 2,
+          "evaluable": 5,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.4,
+          "best_rate": 0.4,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.4,
+            0.4
+          ]
+        },
+        "ragged_paged_attention": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rmsnorm_eps1e-5": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rmsnorm_fwd_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rmsnorm_one_plus_w_gemma3": {
+          "n": 5,
+          "changed": 2,
+          "evaluable": 5,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.4,
+          "best_rate": 0.4,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.4,
+            0.4
+          ]
+        },
+        "rmsnorm_one_plus_w_qwen35": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rope_llama3": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rope_partial_qwen35": {
+          "n": 5,
+          "changed": 2,
+          "evaluable": 5,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.4,
+          "best_rate": 0.4,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.4,
+            0.4
+          ]
+        },
+        "rope_yarn_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rope_yarn_interleaved_deepseek": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "router_sigmoid_grouped_topk": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "router_topk_softmax_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "scaled_embedding_gemma3": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "silu_and_mul": {
+          "n": 5,
+          "changed": 1,
+          "evaluable": 5,
+          "best_only": 1,
+          "simple_only": 0,
+          "both": 0,
+          "net": 1,
+          "diff": 0.2,
+          "best_rate": 0.2,
+          "simple_rate": 0.0,
+          "lower": 1,
+          "upper": 1,
+          "all_bounds": [
+            0.2,
+            0.2
+          ]
+        },
+        "sparse_mla_fwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "swiglu_mlp_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "token_logprob_fwd_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "families": {
+        "attention": {
+          "n": 50,
+          "changed": 2,
+          "evaluable": 50,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.04,
+          "best_rate": 0.04,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.04,
+            0.04
+          ]
+        },
+        "experts": {
+          "n": 15,
+          "changed": 0,
+          "evaluable": 15,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gather": {
+          "n": 10,
+          "changed": 2,
+          "evaluable": 10,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.2,
+          "best_rate": 0.2,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.2,
+            0.2
+          ]
+        },
+        "gating": {
+          "n": 20,
+          "changed": 1,
+          "evaluable": 20,
+          "best_only": 1,
+          "simple_only": 0,
+          "both": 0,
+          "net": 1,
+          "diff": 0.05,
+          "best_rate": 0.05,
+          "simple_rate": 0.0,
+          "lower": 1,
+          "upper": 1,
+          "all_bounds": [
+            0.05,
+            0.05
+          ]
+        },
+        "layer": {
+          "n": 35,
+          "changed": 1,
+          "evaluable": 30,
+          "best_only": 1,
+          "simple_only": 0,
+          "both": 0,
+          "net": 1,
+          "diff": 0.03333333333333333,
+          "best_rate": 0.03333333333333333,
+          "simple_rate": 0.0,
+          "lower": 1,
+          "upper": 1,
+          "all_bounds": [
+            0.02857142857142857,
+            0.02857142857142857
+          ]
+        },
+        "matrix_product": {
+          "n": 15,
+          "changed": 0,
+          "evaluable": 15,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "normalization": {
+          "n": 30,
+          "changed": 2,
+          "evaluable": 30,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.06666666666666667,
+          "best_rate": 0.06666666666666667,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.06666666666666667,
+            0.06666666666666667
+          ]
+        },
+        "output_head": {
+          "n": 15,
+          "changed": 0,
+          "evaluable": 15,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "recurrent": {
+          "n": 20,
+          "changed": 0,
+          "evaluable": 20,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rotary": {
+          "n": 20,
+          "changed": 2,
+          "evaluable": 20,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.1,
+          "best_rate": 0.1,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.1,
+            0.1
+          ]
+        },
+        "routing": {
+          "n": 15,
+          "changed": 0,
+          "evaluable": 15,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "stack": {
+          "n": 15,
+          "changed": 0,
+          "evaluable": 10,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "draws": 10000,
+      "descriptive95": [
+        0.019047619047619046,
+        0.06315789473684211
+      ],
+      "all_descriptive_envelope": [
+        0.01818181818181818,
+        0.06153846153846154
+      ]
+    },
+    "adverse": {
+      "overall": {
+        "n": 260,
+        "changed": 10,
+        "evaluable": 250,
+        "best_only": 10,
+        "simple_only": 0,
+        "both": 0,
+        "net": 10,
+        "diff": 0.04,
+        "best_rate": 0.04,
+        "simple_rate": 0.0,
+        "lower": 10,
+        "upper": 10,
+        "all_bounds": [
+          0.038461538461538464,
+          0.038461538461538464
+        ]
+      },
+      "tasks": {
+        "add_rmsnorm": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "attention_prefill_gqa": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "attention_prefill_sliding_gemma3": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "attention_sinks_sliding_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "causal_conv1d_silu_prefill": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "clamped_swiglu_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "deepseek_v3_dense_layer_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "dense_decoder_stack_verify": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "flash_attention_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "flash_attention_fwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gdn_decode_conv_state": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gdn_prefill": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gelu_tanh_and_mul": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gemma3_27b_layer_prefill_sliding": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gemma3_sandwich_norm": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gpt_oss_20b_layer_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "grouped_matmul_fwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "hybrid_gdn_stack_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "kda_fwd_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "lightning_indexer_fwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear_bf16": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear_softmax_cross_entropy_fwd_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "llama31_8b_layer_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "llama31_8b_layer_prefill": {
+          "n": 5,
+          "changed": 1,
+          "evaluable": 5,
+          "best_only": 1,
+          "simple_only": 0,
+          "both": 0,
+          "net": 1,
+          "diff": 0.2,
+          "best_rate": 0.2,
+          "simple_rate": 0.0,
+          "lower": 1,
+          "upper": 1,
+          "all_bounds": [
+            0.2,
+            0.2
+          ]
+        },
+        "lm_head_argmax": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "mla_decode_absorbed": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "moe_decoder_stack_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 0,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": null,
+          "best_rate": null,
+          "simple_rate": null,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "moe_experts_deepseek_ep_shard": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "moe_experts_qwen3moe": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "moe_layer_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "moe_router_topk_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "mxfp4_linear_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "qkv_proj_qknorm_rope": {
+          "n": 5,
+          "changed": 2,
+          "evaluable": 5,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.4,
+          "best_rate": 0.4,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.4,
+            0.4
+          ]
+        },
+        "qwen35_27b_gdn_layer_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "qwen3_30b_a3b_layer_decode": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 0,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": null,
+          "best_rate": null,
+          "simple_rate": null,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "ragged_gather_reduce": {
+          "n": 5,
+          "changed": 2,
+          "evaluable": 5,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.4,
+          "best_rate": 0.4,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.4,
+            0.4
+          ]
+        },
+        "ragged_paged_attention": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rmsnorm_eps1e-5": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rmsnorm_fwd_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rmsnorm_one_plus_w_gemma3": {
+          "n": 5,
+          "changed": 2,
+          "evaluable": 5,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.4,
+          "best_rate": 0.4,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.4,
+            0.4
+          ]
+        },
+        "rmsnorm_one_plus_w_qwen35": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rope_llama3": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rope_partial_qwen35": {
+          "n": 5,
+          "changed": 2,
+          "evaluable": 5,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.4,
+          "best_rate": 0.4,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.4,
+            0.4
+          ]
+        },
+        "rope_yarn_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rope_yarn_interleaved_deepseek": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "router_sigmoid_grouped_topk": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "router_topk_softmax_gptoss": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "scaled_embedding_gemma3": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "silu_and_mul": {
+          "n": 5,
+          "changed": 1,
+          "evaluable": 5,
+          "best_only": 1,
+          "simple_only": 0,
+          "both": 0,
+          "net": 1,
+          "diff": 0.2,
+          "best_rate": 0.2,
+          "simple_rate": 0.0,
+          "lower": 1,
+          "upper": 1,
+          "all_bounds": [
+            0.2,
+            0.2
+          ]
+        },
+        "sparse_mla_fwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "swiglu_mlp_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "token_logprob_fwd_bwd": {
+          "n": 5,
+          "changed": 0,
+          "evaluable": 5,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "families": {
+        "attention": {
+          "n": 50,
+          "changed": 2,
+          "evaluable": 50,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.04,
+          "best_rate": 0.04,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.04,
+            0.04
+          ]
+        },
+        "experts": {
+          "n": 15,
+          "changed": 0,
+          "evaluable": 15,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "gather": {
+          "n": 10,
+          "changed": 2,
+          "evaluable": 10,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.2,
+          "best_rate": 0.2,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.2,
+            0.2
+          ]
+        },
+        "gating": {
+          "n": 20,
+          "changed": 1,
+          "evaluable": 20,
+          "best_only": 1,
+          "simple_only": 0,
+          "both": 0,
+          "net": 1,
+          "diff": 0.05,
+          "best_rate": 0.05,
+          "simple_rate": 0.0,
+          "lower": 1,
+          "upper": 1,
+          "all_bounds": [
+            0.05,
+            0.05
+          ]
+        },
+        "layer": {
+          "n": 35,
+          "changed": 1,
+          "evaluable": 30,
+          "best_only": 1,
+          "simple_only": 0,
+          "both": 0,
+          "net": 1,
+          "diff": 0.03333333333333333,
+          "best_rate": 0.03333333333333333,
+          "simple_rate": 0.0,
+          "lower": 1,
+          "upper": 1,
+          "all_bounds": [
+            0.02857142857142857,
+            0.02857142857142857
+          ]
+        },
+        "matrix_product": {
+          "n": 15,
+          "changed": 0,
+          "evaluable": 15,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "normalization": {
+          "n": 30,
+          "changed": 2,
+          "evaluable": 30,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.06666666666666667,
+          "best_rate": 0.06666666666666667,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.06666666666666667,
+            0.06666666666666667
+          ]
+        },
+        "output_head": {
+          "n": 15,
+          "changed": 0,
+          "evaluable": 15,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "recurrent": {
+          "n": 20,
+          "changed": 0,
+          "evaluable": 20,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rotary": {
+          "n": 20,
+          "changed": 2,
+          "evaluable": 20,
+          "best_only": 2,
+          "simple_only": 0,
+          "both": 0,
+          "net": 2,
+          "diff": 0.1,
+          "best_rate": 0.1,
+          "simple_rate": 0.0,
+          "lower": 2,
+          "upper": 2,
+          "all_bounds": [
+            0.1,
+            0.1
+          ]
+        },
+        "routing": {
+          "n": 15,
+          "changed": 0,
+          "evaluable": 15,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "stack": {
+          "n": 15,
+          "changed": 0,
+          "evaluable": 10,
+          "best_only": 0,
+          "simple_only": 0,
+          "both": 0,
+          "net": 0,
+          "diff": 0.0,
+          "best_rate": 0.0,
+          "simple_rate": 0.0,
+          "lower": 0,
+          "upper": 0,
+          "all_bounds": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "draws": 10000,
+      "descriptive95": [
+        0.019047619047619046,
+        0.06315789473684211
+      ],
+      "all_descriptive_envelope": [
+        0.01818181818181818,
+        0.06153846153846154
+      ]
+    }
+  }
+}

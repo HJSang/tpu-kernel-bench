@@ -1,0 +1,5 @@
+Batch 1 keeps the baseline path and produces identical StableHLO. For batches 8 and 64, two Pallas kernels stream 256-token cache blocks. They unpack neighboring KV heads together in VMEM for 256×256 MXU operands. Fully masked blocks reuse the last live cache index and skip the matmuls. The new token participates in the same float32 softmax without appending to either cache. Probabilities round to bf16 before float32 value accumulation. Double-buffered blocks total under 1.2 MiB per kernel.
+
+The scanner, CPU untimed harness, and TPU7x lowering for all four workloads passed. I also compared interpreted attention with dense JAX and tested the optimized full layer against NumPy on two small randomized inputs covering empty, partial and full caches. The CPU interpreter bitcasts loaded values because it lacks reference bitcasts.
+
+Estimated speedups are 1.0× at batch 1, 1.3× at batch 8 and 1.6× at batch 64. Active blocks cover 146/256 and 544/1024 respectively. I assume roughly 1 TB/s effective cache throughput including unpacking, plus weight streaming and softmax. TPU compilation and timing remain unverified.

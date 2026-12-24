@@ -1,0 +1,5 @@
+I used JAX with 128-token chunks and transposed float32 states. A shared matrix product computes key and query correlations plus incoming-state projections for three consecutive value heads. Within a chunk, the delta equation has a strictly triangular coefficient matrix P. Repeated squaring applies the finite inverse of I − P in seven rounds. Each round pairs the delta update and the next matrix power when both are needed. All dots use HIGHEST precision. Only token outputs are rounded to bf16.
+
+The static scanner passed, the CPU harness passed all four odd_tokens input sets, and TPU7x lowering passed every shape. I also compared a two-chunk, single-key-head CPU case with the float64 reference at four decay scales, including zero. Both outputs passed.
+
+I estimate 3–5× for qwen35_27b_b1_4096 and 2–3× for qwen35_27b_b4_1024. Both perform the same total chunk work, replacing thousands of sequential matrix-vector steps with 32 or 8 batched matrix-matrix steps. The first baseline spends more time in its longer scan. TPU execution was unavailable, so actual speed depends on XLA's high-precision dot throughput and intermediate memory traffic.

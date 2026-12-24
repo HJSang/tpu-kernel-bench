@@ -1,0 +1,16 @@
+{
+ "task": "ragged_paged_attention",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "tiny_decode": {
+   "error": null
+  },
+  "tiny_mixed_ragged": {
+   "error": null
+  }
+ }
+}

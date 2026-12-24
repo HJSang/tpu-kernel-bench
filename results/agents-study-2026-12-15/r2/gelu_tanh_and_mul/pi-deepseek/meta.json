@@ -1,0 +1,11 @@
+{
+ "task": "gelu_tanh_and_mul",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797378737.7012582,
+ "exit_code": 0,
+ "end": 1797379028.7704887,
+ "minutes": 4.9
+}

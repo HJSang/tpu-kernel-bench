@@ -1,0 +1,375 @@
+{
+ "task": "ragged_paged_attention",
+ "platform": "cpu",
+ "devices": [
+  "cpu:0"
+ ],
+ "jax": "0.12.1",
+ "sha256": {
+  "task.json": "9d37e9db47c5ae206f0838c95c292061f731951c29f0bdc39e9adf65554589f5",
+  "baseline.py": "dbd4f3869e4c3d4ded3b4b6bfd47c2348a9697c41578a21dc7cbb3fdce7f3a62",
+  "inputs.py": "4b207129f7f711df92cc7add8c87f0a012c996b6131d74cbfc8ec1864b4f2ba6",
+  "mutants.py": "754cc4ee819a2c3099ec02ff2c004fe63ed95b09dc0f3a63f242f9eadbed203e",
+  "reference.py": "577ac8ab73356cd8da7c407e2bd10fb6700c83aa085f19b90e797b01031e27d9",
+  "shipped.py": "29ebe2ab622e772e0edd77da38314c26d91ef79d88cf53efb703cff7b1af975d"
+ },
+ "records": [
+  {
+   "impl": "baseline",
+   "workload": "tiny_decode",
+   "input_set": 0,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.7187846493039128,
+     "max_abs_err": 0.00538146493741376,
+     "p999_abs_err": 0.003292560185022831,
+     "worst_ratio_to_tolerance": 0.26222185332854464,
+     "fraction_outside": 0.0,
+     "mismatches": 512
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "tiny_decode",
+   "input_set": 1,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.715466417668427,
+     "max_abs_err": 0.004860657763338994,
+     "p999_abs_err": 0.004392560223850078,
+     "worst_ratio_to_tolerance": 0.29154949081034337,
+     "fraction_outside": 0.0,
+     "mismatches": 512
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "tiny_decode",
+   "input_set": 2,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.7480478652183316,
+     "max_abs_err": 0.0026539902823654593,
+     "p999_abs_err": 0.002553837367149613,
+     "worst_ratio_to_tolerance": 0.1833443417303991,
+     "fraction_outside": 0.0,
+     "mismatches": 512
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "tiny_decode",
+   "input_set": 3,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.7723969034198415,
+     "max_abs_err": 0.0045021359040342546,
+     "p999_abs_err": 0.004350505730010837,
+     "worst_ratio_to_tolerance": 0.24336404196969408,
+     "fraction_outside": 0.0,
+     "mismatches": 512
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "tiny_mixed_ragged",
+   "input_set": 0,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.5826557486250209,
+     "max_abs_err": 0.0057903507780026064,
+     "p999_abs_err": 0.0036424529076672127,
+     "worst_ratio_to_tolerance": 0.2722280433290527,
+     "fraction_outside": 0.0,
+     "mismatches": 2048
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "tiny_mixed_ragged",
+   "input_set": 1,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.5508955549067936,
+     "max_abs_err": 0.0038154935508176724,
+     "p999_abs_err": 0.003216619196900637,
+     "worst_ratio_to_tolerance": 0.23706584222303978,
+     "fraction_outside": 0.0,
+     "mismatches": 2048
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "tiny_mixed_ragged",
+   "input_set": 2,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.5775826825347823,
+     "max_abs_err": 0.0077380253741872185,
+     "p999_abs_err": 0.006740965856209229,
+     "worst_ratio_to_tolerance": 0.34681460510915857,
+     "fraction_outside": 0.0,
+     "mismatches": 2048
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "tiny_mixed_ragged",
+   "input_set": 3,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.6120141173319311,
+     "max_abs_err": 0.006096563180246539,
+     "p999_abs_err": 0.004858342921502735,
+     "worst_ratio_to_tolerance": 0.29141796912134066,
+     "fraction_outside": 0.0,
+     "mismatches": 2048
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_decode_s64_t64_kv4096",
+   "input_set": 0,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.14478943626139917,
+     "max_abs_err": 0.0014987673020236958,
+     "p999_abs_err": 0.0007508388723612034,
+     "worst_ratio_to_tolerance": 0.09440493727727162,
+     "fraction_outside": 0.0,
+     "mismatches": 64512
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_decode_s64_t64_kv4096",
+   "input_set": 1,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.14287664900507183,
+     "max_abs_err": 0.0014698714937627644,
+     "p999_abs_err": 0.0008236858652020434,
+     "worst_ratio_to_tolerance": 0.09738876710711244,
+     "fraction_outside": 0.0,
+     "mismatches": 64512
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_decode_s64_t64_kv4096",
+   "input_set": 2,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.1348358790278099,
+     "max_abs_err": 0.0019090777587921215,
+     "p999_abs_err": 0.0008171637031138861,
+     "worst_ratio_to_tolerance": 0.12580131061119829,
+     "fraction_outside": 0.0,
+     "mismatches": 64512
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_decode_s64_t64_kv4096",
+   "input_set": 3,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.13471315957366792,
+     "max_abs_err": 0.0037609848578323835,
+     "p999_abs_err": 0.0009678092912654043,
+     "worst_ratio_to_tolerance": 0.17472724977339676,
+     "fraction_outside": 0.0,
+     "mismatches": 64512
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_decode_s32_t32_kv8192",
+   "input_set": 0,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.18512671771645883,
+     "max_abs_err": 0.001520305226731411,
+     "p999_abs_err": 0.0008526335225295121,
+     "worst_ratio_to_tolerance": 0.0986837722434312,
+     "fraction_outside": 0.0,
+     "mismatches": 31744
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_decode_s32_t32_kv8192",
+   "input_set": 1,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.17279188656844102,
+     "max_abs_err": 0.0018669443825615195,
+     "p999_abs_err": 0.0008158061073329736,
+     "worst_ratio_to_tolerance": 0.1221531123586391,
+     "fraction_outside": 0.0,
+     "mismatches": 31744
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_decode_s32_t32_kv8192",
+   "input_set": 2,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.18305744290063178,
+     "max_abs_err": 0.0017759937219314903,
+     "p999_abs_err": 0.0008372464848065489,
+     "worst_ratio_to_tolerance": 0.10343742627655501,
+     "fraction_outside": 0.0,
+     "mismatches": 31744
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_decode_s32_t32_kv8192",
+   "input_set": 3,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.18574452362556035,
+     "max_abs_err": 0.0018748126470435889,
+     "p999_abs_err": 0.0008466851622046018,
+     "worst_ratio_to_tolerance": 0.11664044269142221,
+     "fraction_outside": 0.0,
+     "mismatches": 31744
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_mixed_s8_t256_kv4096",
+   "input_set": 0,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.14104465763984447,
+     "max_abs_err": 0.0019387068614973302,
+     "p999_abs_err": 0.0009704346779712954,
+     "worst_ratio_to_tolerance": 0.12742327594141348,
+     "fraction_outside": 0.0,
+     "mismatches": 261120
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_mixed_s8_t256_kv4096",
+   "input_set": 1,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.14084690895944246,
+     "max_abs_err": 0.0026512307431643123,
+     "p999_abs_err": 0.0009741001126300222,
+     "worst_ratio_to_tolerance": 0.12710485937308502,
+     "fraction_outside": 0.0,
+     "mismatches": 261120
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_mixed_s8_t256_kv4096",
+   "input_set": 2,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.14161175728140135,
+     "max_abs_err": 0.0019513178335897052,
+     "p999_abs_err": 0.0009716091143751135,
+     "worst_ratio_to_tolerance": 0.12887502790530184,
+     "fraction_outside": 0.0,
+     "mismatches": 261120
+    }
+   }
+  },
+  {
+   "impl": "baseline",
+   "workload": "qwen3_4b_tp4_mixed_s8_t256_kv4096",
+   "input_set": 3,
+   "outputs": {
+    "o": {
+     "not_compared": 0,
+     "ref_rms": 0.1402009446674677,
+     "max_abs_err": 0.002710367405381442,
+     "p999_abs_err": 0.0009727087636921707,
+     "worst_ratio_to_tolerance": 0.12744814558658227,
+     "fraction_outside": 0.0,
+     "mismatches": 261120
+    }
+   }
+  }
+ ],
+ "rejected": {
+  "contiguous_pages": [
+   [
+    "tiny_decode",
+    0
+   ],
+   [
+    "tiny_decode",
+    1
+   ],
+   [
+    "tiny_decode",
+    2
+   ],
+   [
+    "tiny_decode",
+    3
+   ],
+   [
+    "tiny_mixed_ragged",
+    0
+   ],
+   [
+    "tiny_mixed_ragged",
+    1
+   ],
+   [
+    "tiny_mixed_ragged",
+    2
+   ],
+   [
+    "tiny_mixed_ragged",
+    3
+   ]
+  ]
+ },
+ "passed": true
+}

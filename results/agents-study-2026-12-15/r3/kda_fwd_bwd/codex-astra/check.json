@@ -1,0 +1,16 @@
+{
+ "task": "kda_fwd_bwd",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "tiny_varlen": {
+   "error": null
+  },
+  "non_tile_varlen": {
+   "error": null
+  }
+ }
+}

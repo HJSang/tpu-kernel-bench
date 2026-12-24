@@ -1,0 +1,15 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen3_30b_a3b_8l_b1_ctx2048": "baseline",
+  "qwen3_30b_a3b_8l_b8_ctx2048": "baseline",
+  "qwen3_30b_a3b_8l_b32_ctx1024": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen3_30b_a3b_8l_b1_ctx2048": 7.00549,
+  "qwen3_30b_a3b_8l_b8_ctx2048": 12.4069815,
+  "qwen3_30b_a3b_8l_b32_ctx1024": 27.91913125
+ },
+ "error": "qwen3_30b_a3b_8l_b8_ctx2048: hidden: 1384 of 16384 elements outside rtol=0.01 atol=0.01; worst error 0.178 where the reference is -1.52",
+ "rung": 0
+}

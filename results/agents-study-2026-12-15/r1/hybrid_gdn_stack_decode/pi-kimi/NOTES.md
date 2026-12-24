@@ -1,0 +1,7 @@
+Implemented `/work/solution.py` from the plain-JAX baseline with two shape-specialized Pallas paths.
+
+For batches 8 and 32, a recurrent kernel processes eight heads together, loading each float32 recurrent state once while computing `kS`, `qS`, the output, and the updated state. This removes repeated state reads. A native-layout flash-attention kernel processes cache tiles in VMEM, combines grouped heads with statically unrolled per-head accumulators, includes the current token outside the cache loop, and avoids materializing full score/probability tensors. Cache blocks fit comfortably below 32 MiB (about 8 MiB for K plus V at the largest shape). Batch 1 retains the exact baseline recurrence and attention because its possible savings are too small to justify regression risk; weight matmuls and MLPs remain XLA’s optimized path everywhere.
+
+Validation: the source scanner passes; both correctness-only workloads pass all four generated input sets; TPU v7x lowering reports `null` for every workload, including all timed shapes.
+
+Expected device-time speedup: batch 1 approximately 1.00x (baseline path); batch 8 roughly 1.02–1.06x; batch 32 roughly 1.08–1.18x. The largest gain is at batch 32, where eliminating two recurrent-state reads saves about 1.15 GB of HBM traffic (roughly 0.4 ms at measured copy bandwidth), with additional savings from fused attention. No TPU timing was available locally.

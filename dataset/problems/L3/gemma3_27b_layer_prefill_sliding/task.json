@@ -1,0 +1,48 @@
+{
+  "name": "gemma3_27b_layer_prefill_sliding",
+  "level": 3,
+  "op": "decoder_layer",
+  "phase": "prefill",
+  "models": ["gemma3_27b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["sliding_window_attention", "grouped_query_attention", "operator_fusion", "mxu_alignment", "weight_streaming"],
+  "inputs": {
+    "x": {"shape": ["batch", "tokens", 5376], "dtype": "bfloat16"},
+    "input_norm": {"shape": [5376], "dtype": "bfloat16"},
+    "post_attention_norm": {"shape": [5376], "dtype": "bfloat16"},
+    "pre_ffn_norm": {"shape": [5376], "dtype": "bfloat16"},
+    "post_ffn_norm": {"shape": [5376], "dtype": "bfloat16"},
+    "q_norm": {"shape": [128], "dtype": "bfloat16"},
+    "k_norm": {"shape": [128], "dtype": "bfloat16"},
+    "wq": {"shape": [5376, 4096], "dtype": "bfloat16"},
+    "wk": {"shape": [5376, 2048], "dtype": "bfloat16"},
+    "wv": {"shape": [5376, 2048], "dtype": "bfloat16"},
+    "wo": {"shape": [4096, 5376], "dtype": "bfloat16"},
+    "w_gate": {"shape": [5376, 21504], "dtype": "bfloat16"},
+    "w_up": {"shape": [5376, 21504], "dtype": "bfloat16"},
+    "w_down": {"shape": [21504, 5376], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "hidden": {"shape": ["batch", "tokens", 5376], "dtype": "bfloat16"},
+    "k": {"shape": ["batch", "tokens", 16, 128], "dtype": "bfloat16"},
+    "v": {"shape": ["batch", "tokens", 16, 128], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.03, "atol": 0.03, "fraction": 0.99, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/gemma3_27b_layer_prefill_sliding/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: hidden worst 2.5x, 2.4e-03 outside; k worst 0.95x; v worst 0.17x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens_window", "timed": false, "axes": {"batch": 1, "tokens": 1100},
+     "provenance": "correctness-only Gemma-3-27B sliding layer; 1100 tokens exceeds the 1024-token window"},
+    {"id": "prefill_4096", "timed": true, "axes": {"batch": 1, "tokens": 4096},
+     "provenance": "Gemma-3-27B sliding-attention decoder layer, 4096-token prefill"},
+    {"id": "prefill_8192", "timed": true, "axes": {"batch": 1, "tokens": 8192},
+     "provenance": "Gemma-3-27B sliding-attention decoder layer, 8192-token prefill"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gemma3/modeling_gemma3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/modeling_rope_utils.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/activations.py",
+    "https://huggingface.co/google/gemma-3-27b-it/blob/main/config.json"
+  ]
+}

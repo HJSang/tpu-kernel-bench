@@ -1,0 +1,16 @@
+{
+ "task": "gdn_decode_conv_state",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "continuing_mixed_tiny": {
+   "error": null
+  },
+  "fresh_short_boundaries": {
+   "error": null
+  }
+ }
+}

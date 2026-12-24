@@ -1,0 +1,13 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen3_4b_train_8192": "baseline",
+  "qwen3_4b_train_32768": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen3_4b_train_8192": 0.12294550000000001,
+  "qwen3_4b_train_32768": 0.460661
+ },
+ "error": "odd_rows: MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `rmsnorm_fwd_bwd` HLO name `rmsnorm_fwd_bwd.1`: infer-vector-layout: non-noop i1 reshape is unsupported\n\nThe MLIR operation involved:\n  %20 = \"xir.reshape\"(%19) : (vector<8xi1>) -> vector<8x1xi1>\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n",
+ "rung": 0
+}

@@ -1,0 +1,12 @@
+{
+ "task": "scaled_embedding_gemma3",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797381733.2628005,
+ "exit_code": 0,
+ "check_error": "CommandExitException: Command exited with code 137 and error:\n/bin/bash: line 1:   931 Killed                  timeout 1200 python -m tkb.harness dataset/problems/L1/scaled_embedding_gemma3 --impl /work/solution.py --no-time --untimed-only --out /work/check.json > /work/check.log 2>&1\n",
+ "end": 1797382339.7339635,
+ "minutes": 10.1
+}

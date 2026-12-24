@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_fwd_bwd",
+ "agent": "codex-astra",
+ "harness": "codex",
+ "model": "gpt-6.3-astra",
+ "budget_min": 45,
+ "start": 1797381084.0986838,
+ "exit_code": 0,
+ "end": 1797381448.8272464,
+ "minutes": 6.1
+}

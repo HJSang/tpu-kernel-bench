@@ -1,0 +1,11 @@
+{
+ "task": "flash_attention_fwd",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797378573.0371625,
+ "exit_code": 0,
+ "end": 1797378700.1694703,
+ "minutes": 2.1
+}

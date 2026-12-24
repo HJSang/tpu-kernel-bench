@@ -1,0 +1,42 @@
+{
+  "name": "qkv_proj_qknorm_rope",
+  "level": 2,
+  "op": "qkv_projection_qknorm_rope",
+  "phase": "prefill+decode",
+  "models": ["qwen3_4b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["mxu_alignment", "operator_fusion", "vector_reduction", "weight_streaming"],
+  "inputs": {
+    "x": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"},
+    "wq": {"shape": ["hidden", "q_width"], "dtype": "bfloat16"},
+    "wk": {"shape": ["hidden", "kv_width"], "dtype": "bfloat16"},
+    "wv": {"shape": ["hidden", "kv_width"], "dtype": "bfloat16"},
+    "q_norm": {"shape": ["head_dim"], "dtype": "bfloat16"},
+    "k_norm": {"shape": ["head_dim"], "dtype": "bfloat16"},
+    "positions": {"shape": ["tokens"], "dtype": "int32"}
+  },
+  "outputs": {
+    "q": {"shape": ["tokens", "q_heads", "head_dim"], "dtype": "bfloat16"},
+    "k": {"shape": ["tokens", "kv_heads", "head_dim"], "dtype": "bfloat16"},
+    "v": {"shape": ["tokens", "kv_heads", "head_dim"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/qkv_proj_qknorm_rope/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: q worst 1.3x, 7.6e-06 outside; k worst 1.1x, 1.5e-05 outside; v worst 0.26x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false,
+     "axes": {"tokens": 7, "hidden": 2560, "q_width": 4096, "kv_width": 1024, "q_heads": 32, "kv_heads": 8, "head_dim": 128},
+     "provenance": "correctness-only: odd token count with Qwen3-4B attention dimensions"},
+    {"id": "qwen3_4b_prefill_8192", "timed": true,
+     "axes": {"tokens": 8192, "hidden": 2560, "q_width": 4096, "kv_width": 1024, "q_heads": 32, "kv_heads": 8, "head_dim": 128},
+     "provenance": "Qwen3Attention QKV projection, per-head Q/K RMSNorm and RoPE, positions 0..8191"},
+    {"id": "qwen3_4b_decode_b64", "timed": true,
+     "axes": {"tokens": 64, "hidden": 2560, "q_width": 4096, "kv_width": 1024, "q_heads": 32, "kv_heads": 8, "head_dim": 128},
+     "provenance": "Qwen3Attention input path at decode batch 64, positions 39937..40000"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3/modeling_qwen3.py",
+    "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json"
+  ]
+}

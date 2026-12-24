@@ -1,0 +1,11 @@
+{
+ "task": "causal_conv1d_silu_prefill",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797377820.7852063,
+ "exit_code": 0,
+ "end": 1797378061.8984816,
+ "minutes": 4.0
+}

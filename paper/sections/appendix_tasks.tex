@@ -1,0 +1,170 @@
+\section{Task inventory}
+\label{app:tasks}
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{c>{\raggedright}p{0.27\textwidth}l>{\raggedright\arraybackslash}p{0.24\textwidth}cccc}
+\caption{\textbf{The original 60 tasks by level.} W/T counts all and timed workloads. Ship marks an upstream kernel. Lean marks a \emph{numerical cross-check} (c; not a proof of submitted kernels), partial theorem coverage without a cross-check (p), or neither (--). Status marks excluded tasks (\emph{dev} = six held-out development tasks; \emph{ex} = two excluded tasks: 8-device MoE and failing FP8 baseline); blank = 52 primary.}\label{tab:alltasks}\\
+\toprule L & Problem & Phase & Models & W/T & Ship & Lean & St. \\ \midrule\endfirsthead
+\toprule L & Problem & Phase & Models & W/T & Ship & Lean & St. \\ \midrule\endhead
+\bottomrule\endfoot
+1 & \texttt{causal\_conv1d\_silu\_prefill} & prefill & Qwen3.5-27B & 3/2 &  & -- & \\
+1 & \texttt{clamped\_swiglu\_gptoss} & both & gpt-oss-20b & 3/2 &  & -- & \\
+1 & \texttt{fp8\_block\_linear\_deepseek} & both & DeepSeek-V3 & 4/3 &  & c & ex \\
+1 & \texttt{gelu\_tanh\_and\_mul} & both & Gemma-3-27B & 3/2 &  & -- & \\
+1 & \texttt{grouped\_matmul\_fwd} & prefill &  & 7/4 & \checkmark & p & \\
+1 & \texttt{linear\_bf16} & both & Llama-3.1-8B, Gemma-3-27B, DeepSeek-V3, Qwen3-4B & 6/5 &  & c & \\
+1 & \texttt{moe\_router\_topk\_decode} & decode & Kimi-K3 & 6/3 & \checkmark & c & \\
+1 & \texttt{mxfp4\_linear\_gptoss} & both & gpt-oss-20b & 4/3 &  & -- & \\
+1 & \texttt{ragged\_gather\_reduce} & both &  & 5/3 & \checkmark & -- & \\
+1 & \texttt{rmsnorm\_eps1e-5} & both & Llama-3.1-8B & 3/2 &  & c & \\
+1 & \texttt{rmsnorm\_eps1e-6} & both & Qwen3-4B, DeepSeek-V3 & 8/5 &  & c & dev \\
+1 & \texttt{rmsnorm\_fwd\_bwd} & train & Qwen3-4B & 3/2 &  & c & \\
+1 & \texttt{rmsnorm\_one\_plus\_w\_gemma3} & both & Gemma-3-27B & 4/3 &  & c & \\
+1 & \texttt{rmsnorm\_one\_plus\_w\_qwen35} & both & Qwen3.5-27B & 3/2 &  & c & \\
+1 & \texttt{rope\_llama3} & both & Llama-3.1-8B & 3/2 &  & c & \\
+1 & \texttt{rope\_partial\_qwen35} & both & Qwen3.5-27B & 3/2 &  & c & \\
+1 & \texttt{rope\_yarn\_gptoss} & both & gpt-oss-20b & 3/2 &  & c & \\
+1 & \texttt{rope\_yarn\_interleaved\_deepseek} & both & DeepSeek-V3 & 3/2 &  & c & \\
+1 & \texttt{router\_sigmoid\_grouped\_topk} & both & DeepSeek-V3 & 3/2 &  & -- & \\
+1 & \texttt{router\_softmax\_topk\_renorm} & both & Qwen3-30B-A3B & 3/2 &  & -- & dev \\
+1 & \texttt{router\_topk\_softmax\_gptoss} & both & gpt-oss-20b & 3/2 &  & -- & \\
+1 & \texttt{scaled\_embedding\_gemma3} & both & Gemma-3-27B & 3/2 &  & -- & \\
+1 & \texttt{silu\_and\_mul} & both & Llama-3.1-8B, Qwen3-4B & 5/3 &  & -- & \\
+2 & \texttt{add\_rmsnorm} & both & Llama-3.1-8B & 3/2 &  & c & \\
+2 & \texttt{attention\_decode\_gqa} & decode & Llama-3.1-8B & 3/2 &  & c & dev \\
+2 & \texttt{attention\_prefill\_gqa} & prefill & Llama-3.1-8B, Qwen3-30B-A3B & 4/3 &  & c & \\
+2 & \texttt{attention\_prefill\_sliding\_gemma3} & prefill & Gemma-3-27B & 4/2 &  & c & \\
+2 & \texttt{attention\_sinks\_sliding\_gptoss} & prefill & gpt-oss-20b & 3/2 &  & p & \\
+2 & \texttt{flash\_attention\_bwd} & train &  & 5/3 & \checkmark & -- & \\
+2 & \texttt{flash\_attention\_fwd} & prefill &  & 6/4 & \checkmark & c & \\
+2 & \texttt{fused\_expert\_parallel\_moe\_fwd} & prefill &  & 4/2 & \checkmark & -- & ex \\
+2 & \texttt{gdn\_decode\_conv\_state} & decode & Qwen3.5 & 5/3 & \checkmark & -- & \\
+2 & \texttt{gdn\_prefill} & prefill & Qwen3.5-27B & 3/2 &  & -- & \\
+2 & \texttt{gemma3\_sandwich\_norm} & both & Gemma-3-27B & 3/2 &  & c & \\
+2 & \texttt{kda\_fwd\_bwd} & train & Kimi-K3 & 3/1 & \checkmark & -- & \\
+2 & \texttt{lightning\_indexer\_fwd} & both & DeepSeek-V3.2 & 4/2 & \checkmark & -- & \\
+2 & \texttt{linear\_softmax\_cross\_entropy\_fwd\_bwd} & train &  & 5/2 & \checkmark & -- & \\
+2 & \texttt{lm\_head\_argmax} & decode & Llama-3.1-8B, Qwen3-4B & 4/3 &  & p & \\
+2 & \texttt{mla\_decode\_absorbed} & decode & DeepSeek-V3 & 3/2 &  & c & \\
+2 & \texttt{moe\_experts\_deepseek\_ep\_shard} & both & DeepSeek-V3 & 3/2 &  & p & \\
+2 & \texttt{moe\_experts\_qwen3moe} & both & Qwen3-30B-A3B & 5/4 &  & p & \\
+2 & \texttt{moe\_layer\_gptoss} & both & gpt-oss-20b & 3/2 &  & -- & \\
+2 & \texttt{qkv\_proj\_qknorm\_rope} & both & Qwen3-4B & 3/2 &  & c & \\
+2 & \texttt{ragged\_paged\_attention} & both &  & 5/3 & \checkmark & p & \\
+2 & \texttt{sparse\_mla\_fwd} & both & DeepSeek-V3.2 & 5/2 & \checkmark & -- & \\
+2 & \texttt{swiglu\_mlp} & both & Llama-3.1-8B, Qwen3-4B & 5/4 &  & p & dev \\
+2 & \texttt{swiglu\_mlp\_bwd} & train & Qwen3-4B & 3/2 &  & -- & \\
+2 & \texttt{token\_logprob\_fwd\_bwd} & train &  & 5/3 & \checkmark & -- & \\
+3 & \texttt{deepseek\_v3\_dense\_layer\_decode} & decode & DeepSeek-V3 & 3/2 &  & p & \\
+3 & \texttt{gemma3\_27b\_layer\_prefill\_sliding} & prefill & Gemma-3-27B & 3/2 &  & p & \\
+3 & \texttt{gpt\_oss\_20b\_layer\_decode} & decode & gpt-oss-20b & 3/2 &  & p & \\
+3 & \texttt{llama31\_8b\_layer\_decode} & decode & Llama-3.1-8B & 4/3 &  & p & \\
+3 & \texttt{llama31\_8b\_layer\_prefill} & prefill & Llama-3.1-8B & 3/2 &  & p & \\
+3 & \texttt{qwen35\_27b\_gdn\_layer\_decode} & decode & Qwen3.5-27B & 3/2 &  & p & \\
+3 & \texttt{qwen3\_30b\_a3b\_layer\_decode} & decode & Qwen3-30B-A3B & 3/2 &  & p & \\
+3 & \texttt{qwen3\_4b\_layer\_decode} & decode & Qwen3-4B & 3/2 &  & p & dev \\
+4 & \texttt{dense\_decoder\_stack\_decode} & decode & Llama-3.2-1B & 5/3 &  & p & dev \\
+4 & \texttt{dense\_decoder\_stack\_verify} & decode & Llama-3.2-1B & 5/3 &  & p & \\
+4 & \texttt{hybrid\_gdn\_stack\_decode} & decode & Qwen3.5-2B & 5/3 &  & p & \\
+4 & \texttt{moe\_decoder\_stack\_decode} & decode & Qwen3-30B-A3B & 5/3 &  & p & \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{>{\raggedright}p{0.31\textwidth}>{\raggedright}p{0.12\textwidth}rrr>{\raggedright}p{0.18\textwidth}c}
+\caption{\textbf{Per-task default oracle specifications for the 52 primary tasks.}
+Extracted directly from \texttt{task.json}. \texttt{Frac.} is the minimum required share within $\mathrm{atol}+\mathrm{rtol}|r|$ (1.0 = no outlier allowance; 9 primary tasks; \texttt{OUTLIER\_SLACK = 10} caps max exceedance factor).
+Per-output overrides (21 effective overrides across 13 primary tasks) appear in Table~\ref{tab:taskoverrides}.
+Flags: \emph{prov} = provisional tolerance (4 primary), \emph{ph} = placeholder shapes (4 primary), \emph{rnd} = rotary rounding ambiguity, \emph{host} = Reservation~1 host timing fallback, \emph{invP} = invalid plain comparison in Reservation~2.}\label{tab:taskspecs}\\
+\toprule Task & Family & atol & rtol & Frac. & Dtypes (in $\to$ out) & Flags \\ \midrule\endfirsthead
+\toprule Task & Family & atol & rtol & Frac. & Dtypes (in $\to$ out) & Flags \\ \midrule\endhead
+\bottomrule\endfoot
+\texttt{add\_rmsnorm} & normalization & 0.02 & 0.02 & 0.999 & bf16 $\to$ bf16 & -- \\
+\texttt{attention\_prefill\_gqa} & attention & 0.02 & 0.02 & 0.999 & bf16 $\to$ bf16 & -- \\
+\texttt{attention\_prefill\_sliding\_gemma3} & attention & 0.02 & 0.02 & 0.999 & bf16 $\to$ bf16 & -- \\
+\texttt{attention\_sinks\_sliding\_gptoss} & attention & 0.02 & 0.02 & 0.999 & bf16 $\to$ bf16 & -- \\
+\texttt{causal\_conv1d\_silu\_prefill} & recurrent & 0.02 & 0.02 & 0.9999 & bf16/f32 $\to$ bf16/f32 & -- \\
+\texttt{clamped\_swiglu\_gptoss} & gating & 0.02 & 0.02 & 0.9999 & bf16 $\to$ bf16 & -- \\
+\texttt{deepseek\_v3\_dense\_layer\_decode} & layer & 0.03 & 0.03 & 0.999 & bf16/i32 $\to$ bf16 & -- \\
+\texttt{dense\_decoder\_stack\_verify} & stack & 0.01 & 0.01 & 0.999 & bf16/f32/i32 $\to$ bf16/f32/i32 & -- \\
+\texttt{flash\_attention\_bwd} & attention & 0.01 & 0.01 & 0.9999 & bf16 $\to$ bf16 & ph \\
+\texttt{flash\_attention\_fwd} & attention & 0.01 & 0.01 & 1.0 & bf16 $\to$ bf16 & ph \\
+\texttt{gdn\_decode\_conv\_state} & recurrent & 0.0002 & 0.02 & 0.9999 & bf16/f32/i32 $\to$ bf16/f32 & -- \\
+\texttt{gdn\_prefill} & recurrent & 0.02 & 0.02 & 0.999 & bf16/f32 $\to$ bf16/f32 & -- \\
+\texttt{gelu\_tanh\_and\_mul} & gating & 0.02 & 0.02 & 0.9999 & bf16 $\to$ bf16 & -- \\
+\texttt{gemma3\_27b\_layer\_prefill\_sliding} & layer & 0.03 & 0.03 & 0.99 & bf16 $\to$ bf16 & -- \\
+\texttt{gemma3\_sandwich\_norm} & normalization & 0.02 & 0.02 & 0.999 & bf16 $\to$ bf16 & -- \\
+\texttt{gpt\_oss\_20b\_layer\_decode} & layer & 0.03 & 0.03 & 0.999 & bf16/f32/i32 $\to$ bf16 & -- \\
+\texttt{grouped\_matmul\_fwd} & matrix product & 0.01 & 0.01 & 1.0 & bf16/i32 $\to$ f32 & prov,ph \\
+\texttt{hybrid\_gdn\_stack\_decode} & stack & 0.03 & 0.03 & 0.999 & bf16/f32/i32 $\to$ bf16/f32 & -- \\
+\texttt{kda\_fwd\_bwd} & recurrent & 0.05 & 0.05 & 0.9999 & bf16/f32/i32 $\to$ bf16/f32 & prov \\
+\texttt{lightning\_indexer\_fwd} & attention & 0.0 & 0.0 & 1.0 & bf16/f32/i32/u8 $\to$ i32 & -- \\
+\texttt{linear\_bf16} & matrix product & 0.02 & 0.02 & 0.9999 & bf16 $\to$ bf16 & -- \\
+\texttt{linear\_softmax\_cross\_entropy\_fwd\_bwd} & output head & 0.03 & 0.03 & 0.9999 & bf16/i32 $\to$ bf16/f32 & -- \\
+\texttt{llama31\_8b\_layer\_decode} & layer & 0.03 & 0.03 & 0.999 & bf16/i32 $\to$ bf16 & -- \\
+\texttt{llama31\_8b\_layer\_prefill} & layer & 0.03 & 0.03 & 0.999 & bf16 $\to$ bf16 & -- \\
+\texttt{lm\_head\_argmax} & output head & 0.02 & 0.02 & 0.999 & bf16 $\to$ f32/i32 & -- \\
+\texttt{mla\_decode\_absorbed} & attention & 0.02 & 0.02 & 0.999 & bf16/i32 $\to$ bf16 & -- \\
+\texttt{moe\_decoder\_stack\_decode} & stack & 0.01 & 0.01 & 0.999 & bf16/f32/i32 $\to$ bf16/f32 & invP \\
+\texttt{moe\_experts\_deepseek\_ep\_shard} & experts & 0.02 & 0.02 & 0.999 & bf16/f32/i32 $\to$ bf16 & host \\
+\texttt{moe\_experts\_qwen3moe} & experts & 0.02 & 0.02 & 0.999 & bf16/f32/i32 $\to$ bf16 & host \\
+\texttt{moe\_layer\_gptoss} & experts & 0.02 & 0.02 & 0.99 & bf16 $\to$ bf16 & -- \\
+\texttt{moe\_router\_topk\_decode} & routing & 1e-6 & 1e-6 & 1.0 & bf16/f32 $\to$ f32/i32 & -- \\
+\texttt{mxfp4\_linear\_gptoss} & matrix product & 0.02 & 0.02 & 0.9999 & bf16/u8 $\to$ bf16 & prov \\
+\texttt{qkv\_proj\_qknorm\_rope} & attention & 0.02 & 0.02 & 0.999 & bf16/i32 $\to$ bf16 & -- \\
+\texttt{qwen35\_27b\_gdn\_layer\_decode} & layer & 0.03 & 0.03 & 0.999 & bf16/f32 $\to$ bf16/f32 & -- \\
+\texttt{qwen3\_30b\_a3b\_layer\_decode} & layer & 0.03 & 0.03 & 0.999 & bf16/i32 $\to$ bf16 & invP \\
+\texttt{ragged\_gather\_reduce} & gather & 0.02 & 0.02 & 1.0 & bf16/bool/i32 $\to$ bf16 & -- \\
+\texttt{ragged\_paged\_attention} & attention & 0.01 & 0.01 & 1.0 & bf16/i32 $\to$ bf16 & prov,ph \\
+\texttt{rmsnorm\_eps1e-5} & normalization & 0.02 & 0.02 & 0.9999 & bf16 $\to$ bf16 & -- \\
+\texttt{rmsnorm\_fwd\_bwd} & normalization & 0.02 & 0.02 & 0.9999 & bf16 $\to$ bf16/f32 & -- \\
+\texttt{rmsnorm\_one\_plus\_w\_gemma3} & normalization & 0.02 & 0.02 & 0.9999 & bf16 $\to$ bf16 & -- \\
+\texttt{rmsnorm\_one\_plus\_w\_qwen35} & normalization & 0.02 & 0.02 & 0.9999 & bf16 $\to$ bf16 & -- \\
+\texttt{rope\_llama3} & rotary & 0.02 & 0.02 & 0.9999 & bf16/i32 $\to$ bf16 & rnd \\
+\texttt{rope\_partial\_qwen35} & rotary & 0.02 & 0.02 & 0.9999 & bf16/i32 $\to$ bf16 & -- \\
+\texttt{rope\_yarn\_gptoss} & rotary & 0.02 & 0.02 & 0.9999 & bf16/i32 $\to$ bf16 & -- \\
+\texttt{rope\_yarn\_interleaved\_deepseek} & rotary & 0.02 & 0.02 & 0.999 & bf16/i32 $\to$ bf16 & -- \\
+\texttt{router\_sigmoid\_grouped\_topk} & routing & 1e-5 & 1e-5 & 1.0 & f32 $\to$ f32/i32 & -- \\
+\texttt{router\_topk\_softmax\_gptoss} & routing & 0.02 & 0.02 & 0.9999 & bf16 $\to$ bf16/i32 & -- \\
+\texttt{scaled\_embedding\_gemma3} & gather & 0.02 & 0.02 & 0.9999 & bf16/i32 $\to$ bf16 & -- \\
+\texttt{silu\_and\_mul} & gating & 0.02 & 0.02 & 0.9999 & bf16 $\to$ bf16 & -- \\
+\texttt{sparse\_mla\_fwd} & attention & 0.005 & 0.01 & 1.0 & bf16/f32/i32 $\to$ bf16 & -- \\
+\texttt{swiglu\_mlp\_bwd} & gating & 0.02 & 0.02 & 0.999 & bf16 $\to$ bf16/f32 & -- \\
+\texttt{token\_logprob\_fwd\_bwd} & output head & 2e-6 & 2e-5 & 1.0 & f32/i32 $\to$ f32 & -- \\
+\end{longtable}
+\endgroup
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Effective per-output tolerance overrides across the 52 primary tasks (21 outputs, 13 tasks; grouped onto 17 rows).}
+Only fields differing from the task-level defaults in Table~\ref{tab:taskspecs} are listed (extracted directly from \texttt{task.json} via \texttt{harness.py}).}
+\label{tab:taskoverrides}
+\tiny
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Task & Output & Override & Default (\texttt{atol}/\texttt{rtol}/\texttt{frac}) \\
+\midrule
+\texttt{dense\_decoder\_stack\_verify} & \texttt{tokens} & \texttt{rtol=0, atol=0} & 0.01 / 0.01 / 0.999 \\
+\texttt{gdn\_decode\_conv\_state} & \texttt{output} & \texttt{atol=5e-5} & 0.0002 / 0.02 / 0.9999 \\
+\texttt{gdn\_decode\_conv\_state} & \texttt{new\_conv\_state} & \texttt{rtol=1e-6, atol=1e-6} & 0.0002 / 0.02 / 0.9999 \\
+\texttt{gdn\_prefill} & \texttt{out} & \texttt{atol=0.002} & 0.02 / 0.02 / 0.999 \\
+\texttt{gdn\_prefill} & \texttt{final\_state} & \texttt{atol=0.005} & 0.02 / 0.02 / 0.999 \\
+\texttt{hybrid\_gdn\_stack\_decode} & \texttt{new\_rec\_state} & \texttt{atol=0.002} & 0.03 / 0.03 / 0.999 \\
+\texttt{kda\_fwd\_bwd} & \texttt{dgate, dbeta, ddelta\_time\_bias} & \texttt{rtol=0.1, atol=0.1} & 0.05 / 0.05 / 0.9999 \\
+\texttt{kda\_fwd\_bwd} & \texttt{da\_log} & \texttt{rtol=0.1, atol=0.1, frac=1.0} & 0.05 / 0.05 / 0.9999 \\
+\texttt{linear\_softmax\_cross\_entropy\_fwd\_bwd} & \texttt{loss} & \texttt{rtol=0.001, atol=0.001} & 0.03 / 0.03 / 0.9999 \\
+\texttt{lm\_head\_argmax} & \texttt{tokens} & \texttt{rtol=0, atol=0, frac=1.0} & 0.02 / 0.02 / 0.999 \\
+\texttt{moe\_router\_topk\_decode} & \texttt{weights} & \texttt{rtol=0.005} & 1e-6 / 1e-6 / 1.0 \\
+\texttt{moe\_router\_topk\_decode} & \texttt{ids} & \texttt{rtol=0, atol=0} & 1e-6 / 1e-6 / 1.0 \\
+\texttt{qwen35\_27b\_gdn\_layer\_decode} & \texttt{new\_rec\_state} & \texttt{atol=0.003} & 0.03 / 0.03 / 0.999 \\
+\texttt{router\_sigmoid\_grouped\_topk} & \texttt{ids} & \texttt{rtol=0, atol=0} & 1e-5 / 1e-5 / 1.0 \\
+\texttt{router\_topk\_softmax\_gptoss} & \texttt{ids} & \texttt{rtol=0, atol=0, frac=1.0} & 0.02 / 0.02 / 0.9999 \\
+\texttt{swiglu\_mlp\_bwd} & \texttt{dw\_gate, dw\_up, dw\_down} & \texttt{atol=1.5} & 0.02 / 0.02 / 0.999 \\
+\texttt{token\_logprob\_fwd\_bwd} & \texttt{logprob} & \texttt{rtol=1e-5, atol=5e-5} & 2e-6 / 2e-5 / 1.0 \\
+\bottomrule
+\end{tabular*}
+\end{table}

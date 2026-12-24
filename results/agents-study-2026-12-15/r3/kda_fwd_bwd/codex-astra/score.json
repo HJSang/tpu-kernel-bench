@@ -1,0 +1,24 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "public_training_smoke": "chunked_xla"
+ },
+ "fastest_baseline_ms": {
+  "public_training_smoke": 2.989557
+ },
+ "error": null,
+ "rung": 3,
+ "solution_ms": {
+  "public_training_smoke": 1.4862655
+ },
+ "noise_threshold": {
+  "public_training_smoke": 1.02
+ },
+ "faster_threshold": {
+  "public_training_smoke": 1.02
+ },
+ "speedup": {
+  "public_training_smoke": 2.0114555575702995
+ },
+ "faster_on_every_workload": true
+}

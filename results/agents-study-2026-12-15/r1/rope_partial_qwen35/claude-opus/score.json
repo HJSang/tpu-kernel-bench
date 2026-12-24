@@ -1,0 +1,29 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "qwen35_27b_prefill_8192": "baseline",
+  "qwen35_27b_decode_b64": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "qwen35_27b_prefill_8192": 0.33765649999999997,
+  "qwen35_27b_decode_b64": 0.00634425
+ },
+ "error": null,
+ "rung": 1,
+ "solution_ms": {
+  "qwen35_27b_prefill_8192": 0.13259749999999998,
+  "qwen35_27b_decode_b64": 0.006908
+ },
+ "noise_threshold": {
+  "qwen35_27b_prefill_8192": 1.02,
+  "qwen35_27b_decode_b64": 1.0359047846509035
+ },
+ "faster_threshold": {
+  "qwen35_27b_prefill_8192": 1.02,
+  "qwen35_27b_decode_b64": 1.0359047846509035
+ },
+ "speedup": {
+  "qwen35_27b_prefill_8192": 2.5464771206093633,
+  "qwen35_27b_decode_b64": 0.9183917197452229
+ }
+}

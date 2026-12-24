@@ -1,0 +1,11 @@
+{
+ "task": "flash_attention_bwd",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797378325.2070472,
+ "exit_code": 0,
+ "end": 1797378871.8794465,
+ "minutes": 9.1
+}

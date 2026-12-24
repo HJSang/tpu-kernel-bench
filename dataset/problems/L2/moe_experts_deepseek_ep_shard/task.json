@@ -1,0 +1,40 @@
+{
+  "name": "moe_experts_deepseek_ep_shard",
+  "level": 2,
+  "op": "moe_experts_ep_shard",
+  "phase": "prefill+decode",
+  "models": ["deepseek_v3"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["sparse_experts", "weight_streaming", "operator_fusion", "mxu_alignment"],
+  "inputs": {
+    "x": {"shape": ["tokens", 7168], "dtype": "bfloat16"},
+    "local_ids": {"shape": ["tokens", 8], "dtype": "int32"},
+    "weights": {"shape": ["tokens", 8], "dtype": "float32"},
+    "w_gate": {"shape": [32, 7168, 2048], "dtype": "bfloat16"},
+    "w_up": {"shape": [32, 7168, 2048], "dtype": "bfloat16"},
+    "w_down": {"shape": [32, 2048, 7168], "dtype": "bfloat16"},
+    "w_shared_gate": {"shape": [7168, 2048], "dtype": "bfloat16"},
+    "w_shared_up": {"shape": [7168, 2048], "dtype": "bfloat16"},
+    "w_shared_down": {"shape": [2048, 7168], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "out": {"shape": ["tokens", 7168], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/moe_experts_deepseek_ep_shard/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: out worst 1.1x, 1.0e-07 outside. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false, "axes": {"tokens": 5},
+     "provenance": "correctness-only: five tokens, all 32 local experts, and a mixture of local and -1 routes"},
+    {"id": "deepseek_v3_ep8_decode_b64", "timed": true, "axes": {"tokens": 64},
+     "provenance": "DeepSeek-V3 EP8 local expert shard plus shared expert at decode batch 64; about 1/8 of routes local"},
+    {"id": "deepseek_v3_ep8_prefill_4096", "timed": true, "axes": {"tokens": 4096},
+     "provenance": "DeepSeek-V3 EP8 local expert shard plus shared expert over a 4096-token prefill"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/activations.py",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json"
+  ]
+}

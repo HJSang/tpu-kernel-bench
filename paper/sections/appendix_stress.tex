@@ -1,0 +1,105 @@
+\section{Stress tests for shapes, numerical checks and timing}
+\label{app:stress}
+
+We revisit the nine tasks flagged during validation: flash attention forward and backward, grouped matrix multiplication, ragged paged attention, MXFP4 linear, Kimi Delta Attention, the DeepSeek and Qwen expert tasks with host timing, and Llama-3.1 rotary embeddings.
+Two require a change to profiling in the main retest.
+For the other seven, a separate experiment attempts 30 paired comparisons (all prespecified except the rotary check, added after inspecting CC/Opus round~3) across the original and amended task specifications.
+We keep the submitted code, reference formulas and numerical tolerances fixed.
+The agents saw only the original tasks.
+We compare grades under each specification's own workloads and fastest correct baselines.
+The amended experiment includes seven plain-JAX and six additional baseline self-comparisons.
+
+\paragraph{Four tasks with revised timed shapes.}
+We replace 14 placeholder shapes with single-device workloads using dimensions from pinned model configurations.
+The batches, partitioning choices and routing loads are synthetic.
+\begin{itemize}
+\item For causal attention forward and backward, we use 16 of the 32 heads of
+\href{https://huggingface.co/NousResearch/Llama-2-7b-hf/blob/8efe6c9b93655b934e27bd9981e3ec13e55aee9d/config.json}{Llama-2-7B},
+each of width 128. Both tasks use batch size by sequence length
+$4\times1024$, $2\times2048$ and $1\times4096$.
+Forward also uses all 32 heads at $1\times4096$.
+\item Grouped matrix multiplication uses 16 local experts from
+\href{https://huggingface.co/Qwen/Qwen3-30B-A3B/blob/ad44e777bcd18fa416d9da3bd8f70d33ebb85d39/config.json}{Qwen3-30B-A3B}.
+We test 128 and 1024 rows, each with projections from 2048 to 768 channels and back in separate calls.
+\item Ragged paged attention uses eight query heads and two key/value heads from a four-way partition of
+\href{https://huggingface.co/Qwen/Qwen3-4B/blob/3101254bbe4169895668a0e7653c3fd1f313576e/config.json}{Qwen3-4B}.
+The decode batches have 64 sequences with capacity 4096 each or 32 with capacity 8192 each.
+A third batch combines 249 queries for one sequence with one query each for seven others.
+\end{itemize}
+
+\paragraph{Three tasks with additional correctness checks.}
+We leave their timed shapes unchanged.
+For MXFP4 linear layers, 64 one-hot inputs probe all 16 four-bit codes in both halves of a byte.
+We set the bias to zero and use different scales for the first and last groups of 32 channels.
+For Kimi Delta Attention, we add two sequences with segment lengths $(1,63,1)$ and $(31,1,32)$, padding and unused state slots.
+For Llama-3.1 rotary embeddings, we modify the existing 37-token case.
+At position four, channels 0 and 64 of each query and key head receive $(36.75,31.75)$ with a common random sign.
+Rounding the products to bfloat16 before subtraction gives zero in channel 0.
+With the trigonometric values rounded to bfloat16, postponing product rounding until after subtraction leaves a residual of magnitude $0.0869140625$, exceeding the absolute tolerance of $0.02$.
+One such error per head affects $1/(37\times128)$ of each output, more than the permitted $0.01\%$.
+We chose this check after inspecting the third CC/Opus submission on Llama-3.1 rotary embeddings.
+We test that submission separately and exclude it from the 30 pairs.
+
+\paragraph{Calibration and negative controls.}
+We check compiled plain JAX against the float64 reference on four input sets per workload, with a calibration seed distinct from the scoring seed.
+On untimed cases we cast the outputs of deliberately incorrect implementations to the required types and apply the same numerical check.
+Each incorrect implementation must fail at least once.
+Examples include omitting the causal mask, exchanging query and key gradients and merging independent recurrent segments.
+On CPU, the baseline passed all 172 checks across 43 workloads on the nine tasks (41 original workloads plus one added KDA and one added MXFP4 workload: flash-attn bwd 5, fwd 6, grouped matmul 7, KDA 4, DeepSeek experts 3, Qwen experts 5, MXFP4 5, ragged paged 5, rotary 3).
+The checker rejected all 19 incorrect implementations at least once.
+On TPU, 168 of 172 baseline checks passed, and all 19 negative controls were caught.
+All four failures occurred on the amended rotary case.
+In the query tensor, 32 or 33 of 151,552 elements exceeded the bound, with maximum error 0.0869 where the reference gave zero.
+The controls cover specified errors and cannot establish compliance with every intermediate rounding step.
+
+\paragraph{Follow-up on intermediate rounding.}
+We kept the failed calibration and the amended task unchanged.
+In two separate copies we changed only the baseline.
+One version uses integer operations on the float32 bit pattern to round the finite products and trigonometric values to bfloat16 precision, breaking ties to even.
+The other uses \texttt{jax.lax.reduce\_precision} with eight exponent bits and seven fraction bits.
+Both passed all 12 TPU calibration checks with the original calibration inputs. In each calibration the host checker rejected all four deliberately incorrect implementations.
+We used the integer version for a separate comparison on the scoring inputs.
+Its self-comparison tied.
+Three of the five frozen choices passed and earned R3.
+CC/Fable round one and pi/DeepSeek round one failed the 37-token case, as did the additional CC/Opus round-three diagnostic.
+All three failures occurred in each of four processes.
+Each process records only the first failing input.
+This follow-up leaves the original 15 \texttt{rope\_llama3} scores and Table~\ref{tab:leaderboard} pass rates unchanged.
+In a separate TPU v7x check (\texttt{JAX}, \texttt{libtpu}, \texttt{chip}, \texttt{clock} and \texttt{seed} not logged in \texttt{exp7\_rope15/summary.json}), we re-scored all 15 original \texttt{rope\_llama3} submissions plus the plain-JAX baseline against the amended 37-token case: 8/15 pass (\texttt{r1}/\texttt{r2} CC/Opus, \texttt{r1}--\texttt{r3} Codex/Astra and \texttt{r1}--\texttt{r3} pi/Kimi) and 7/15 ($46.7\%$, 95\% Clopper--Pearson CI $21.3$--$73.4\%$) fail (\texttt{r1}--\texttt{r3} CC/Fable, \texttt{r1}--\texttt{r3} pi/DeepSeek and \texttt{r3} CC/Opus, alongside the plain baseline).
+Every failure occurs strictly on \texttt{odd\_tokens} (32--33 of 151,552 \texttt{q\_out} elements outside \texttt{rtol}=\texttt{atol}=0.02, worst error $0.0869$ where the reference is zero); all 16 programs pass \texttt{llama31\_8b\_prefill\_8192} and \texttt{llama31\_8b\_decode\_b64}.
+Note three provenance limits of this saved follow-up: failure strings in \texttt{summary.json} were truncated at 200 characters (omitting input sets 2--3), \texttt{harness.check} stopped at \texttt{q\_out} without logging \texttt{k\_out}, and the archived helper \texttt{exp7\_rope\_rescore.py} differs from the saved JSON in structure, label/set formatting and truncation length (dict vs.\ list, \texttt{r\{rnd\}/\{ag\}} vs.\ \texttt{r\{rnd\}\_\_\{ag\}}, \texttt{set\{i\}} vs.\ \texttt{s\{i\}}, 240 vs.\ 200 chars).
+The integer baseline also changes the cost of the comparison, so its speedups cannot be compared directly to the original ones.
+The experiment identifies a discrepancy in observed values without identifying a compiler transformation.
+
+\paragraph{Amended shapes.}
+Of 18 selected submissions on the four tasks with new shapes, 15 retain R3 (3/18 fail; 95\% Clopper--Pearson CI 3.6--41.4\%).
+The pi/DeepSeek forward attention submission and the CC/Fable ragged attention submission have worst latency increases of 27.7\% and 17.3\% respectively despite geometric mean speedups above one.
+Codex/Astra runs out of on-chip vector memory at compile time on ragged attention at batch 32.
+All seven choices on MXFP4 and Kimi Delta Attention retain R3.
+The five remaining pairs on rotary embeddings lack a valid plain comparator.
+
+\paragraph{A false regression.}
+Across the 13 amended self-comparisons, ten tie, two have invalid baselines and the supplied ragged attention kernel scores R1 against itself.
+On its mixed workload the nominal submission is 5.88\% slower.
+Its two process medians differ by 12.2\%.
+The scoring rule allows this spread to raise the gain threshold but leaves the slowdown threshold at 2\%.
+We repeated all four ragged comparisons with the same inputs, together with the two controls.
+All four submissions and both controls retain their grades, including a 4.83\% apparent slowdown on the same self-comparison.
+This is a failure of the decision rule on an unstable baseline.
+We cannot infer a precise loss for the ragged kernel from a single block.
+In a post hoc replay we require losses as well as gains to exceed the larger of the two arms' spreads and 2\%.
+Both ragged self-comparisons then tie. All grades of the evaluable mean and floor choices on the unchanged tasks stay fixed.
+The symmetric rule can also excuse real losses by an unstable candidate.
+We keep the original results and treat high spread on either side as a reason to repeat the comparison.
+
+The ragged submission's estimated loss falls from 17.3\% to 8.0\% on repeat.
+We also repeated the other regression, on forward attention.
+Its worst measured latency increase is 27.6\% on repeat, and its plain control ties.
+
+\paragraph{Two expert tasks with shorter traces.}
+On the DeepSeek-V3 and Qwen3-30B-A3B expert tasks, the original scoring runs used host timing.
+To limit profiler event loss, the retest records each of the 30 profiled calls in a separate trace on these tasks.
+We retain the 30 blocking host calls and check outputs from both sets of calls.
+Device timing requires one \texttt{XLA Modules} event on local TPU~0 per one-call trace throughout the comparison.
+If any required trace is incomplete, the whole comparison uses host timing.
+The changed profiling schedule and fresh inputs prevent us from attributing a timing difference solely to the hardware.

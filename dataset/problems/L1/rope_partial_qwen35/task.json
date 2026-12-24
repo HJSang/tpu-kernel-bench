@@ -1,0 +1,34 @@
+{
+  "name": "rope_partial_qwen35",
+  "level": 1,
+  "op": "partial_rotary_position_embedding",
+  "phase": "prefill+decode",
+  "models": ["qwen35_27b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["memory_bound", "elementwise"],
+  "inputs": {
+    "q": {"shape": ["tokens", 24, 256], "dtype": "bfloat16"},
+    "k": {"shape": ["tokens", 4, 256], "dtype": "bfloat16"},
+    "positions": {"shape": ["tokens"], "dtype": "int32"}
+  },
+  "outputs": {
+    "q_out": {"shape": ["tokens", 24, 256], "dtype": "bfloat16"},
+    "k_out": {"shape": ["tokens", 4, 256], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.9999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/rope_partial_qwen35/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: q_out worst 2x, 2.3e-05 outside; k_out worst 1.7x, 6.2e-06 outside. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false, "axes": {"tokens": 7},
+     "provenance": "correctness-only: seven text tokens at arbitrary nonzero positions"},
+    {"id": "qwen35_27b_prefill_8192", "timed": true, "axes": {"tokens": 8192},
+     "provenance": "Qwen3.5-27B full-attention Q/K partial RoPE over an 8192-token prefill"},
+    {"id": "qwen35_27b_decode_b64", "timed": true, "axes": {"tokens": 64},
+     "provenance": "Qwen3.5-27B full-attention Q/K partial RoPE at decode batch 64"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+    "https://huggingface.co/Qwen/Qwen3.5-27B/blob/main/config.json"
+  ]
+}

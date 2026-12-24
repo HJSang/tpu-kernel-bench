@@ -1,0 +1,35 @@
+{
+  "totals": {
+    "processes": 1442,
+    "failed_processes": 58,
+    "host_calls": 104460,
+    "medians": 6964,
+    "device_calls": 104460,
+    "timed_records": 3482
+  },
+  "profile_gaps": 0,
+  "trials": {
+    "rows": 206,
+    "grades": {
+      "R3": 182,
+      "R2": 3,
+      "R1": 11,
+      "invalid_baseline": 10
+    },
+    "clocks": {
+      "device": 196,
+      "ungraded": 10
+    }
+  },
+  "controls": {
+    "rows": 66,
+    "grades": {
+      "R2": 63,
+      "invalid_baseline": 3
+    },
+    "clocks": {
+      "device": 63,
+      "ungraded": 3
+    }
+  }
+}

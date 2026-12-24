@@ -1,0 +1,5 @@
+Implemented a single-pass Pallas TPU kernel for the timed 4096-hidden workloads. Each program processes 8 rows: it loads the residual, update, and normalization weight, rounds the residual sum to bf16, computes the float32 row reduction and normalization, preserves the required intermediate bf16 rounding, and writes both outputs. The irregular correctness-only shape retains the plain-JAX baseline path.
+
+Checked `scan_solution.py` successfully, the CPU correctness harness on `odd_rows`, all four input sets of the decode shape against the float64 reference, and TPU v7x lowering for every workload (all errors null). The kernel’s blocks and scratch are far below the 32 MiB VMEM limit.
+
+Expected speedup is roughly 1.1–1.4x on decode and 1.05–1.15x on prefill. Fusion avoids intermediate HBM traffic and extra kernels; the short decode workload should benefit most from reduced launch/program overhead, while prefill is close to the approximately 96 us HBM-bandwidth floor versus the 114 us baseline.

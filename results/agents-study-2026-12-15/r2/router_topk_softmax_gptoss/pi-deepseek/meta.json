@@ -1,0 +1,11 @@
+{
+ "task": "router_topk_softmax_gptoss",
+ "agent": "pi-deepseek",
+ "harness": "pi",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "budget_min": 45,
+ "start": 1797381727.7059057,
+ "exit_code": 0,
+ "end": 1797382029.8125181,
+ "minutes": 5.0
+}

@@ -1,0 +1,11 @@
+{
+ "task": "silu_and_mul",
+ "agent": "pi-kimi",
+ "harness": "pi",
+ "model": "kimi/kimi-k3.1",
+ "budget_min": 45,
+ "start": 1797381677.4606125,
+ "exit_code": 0,
+ "end": 1797382111.935335,
+ "minutes": 7.2
+}

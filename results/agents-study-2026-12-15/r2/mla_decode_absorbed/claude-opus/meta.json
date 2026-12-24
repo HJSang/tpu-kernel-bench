@@ -1,0 +1,11 @@
+{
+ "task": "mla_decode_absorbed",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797379777.7843308,
+ "exit_code": 0,
+ "end": 1797379935.3980181,
+ "minutes": 2.6
+}

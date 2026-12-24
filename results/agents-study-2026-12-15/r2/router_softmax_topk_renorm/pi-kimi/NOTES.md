@@ -1,0 +1,5 @@
+Implemented a single Pallas TPU kernel for the timed shapes, using 64-token blocks. Since the full-softmax denominator cancels when the selected probabilities are renormalized, the kernel selects directly on logits and exponentiates only the eight winners. It packs each bf16-valued logit’s total-order representation and an inverted expert index into int32, so each selection needs just one max reduction and ties retain the lower index. Eight such reductions replace the baseline’s full softmax, full sort/top-k machinery, and 128-wide normalization. The 37-token correctness shape uses the equivalent plain-JAX shortcut.
+
+Checked the harness’s untimed workload, exact ids and bf16 weights on an additional 64-token test, the solution scanner, and TPU v7x lowering at all three shapes. Scoped storage is only tens of KiB per block, well below VMEM limits.
+
+Expected speedup is roughly 1.4–1.8x on decode (fixed kernel overhead limits the gain) and 1.7–2.3x on prefill (one rather than two reductions per selected expert and 8 rather than 128 exponentials per token). No TPU timing was available locally.

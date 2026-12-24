@@ -1,0 +1,16 @@
+{
+ "task": "silu_and_mul",
+ "impl": "/work/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "cpu:0"
+ ],
+ "workloads": {
+  "odd_tokens": {
+   "error": null
+  },
+  "qwen3_4b_real_gate_up_layer18": {
+   "error": null
+  }
+ }
+}

@@ -1,0 +1,5 @@
+For batch-64 decode, the Pallas kernel issues one strided DMA per ID to fetch the aligned pair of bf16 rows that share 32-bit words. Each group of eight IDs has its own semaphore. As each group arrives, vector shifts extract the requested rows exactly, then the kernel multiplies by 73.5 in float32, rounds to bf16 and starts the output DMA. The kernel uses 1.97 MiB of VMEM.
+
+I expect about 1.3× speedup on decode from overlapping transfers and avoiding a separate unpacked gather and scaling pass. The offline compiler’s per-operation estimates total 3,655 cycles versus 6,171 for the baseline. Actual DMA stalls are uncertain. I expect 1.0× on 8192-token prefill because I kept the baseline’s SparseCore gather and JAX multiply. No TPU timings were available.
+
+The scanner, TPU7x lowering and offline libtpu 0.0.53.1 compilation passed for all shapes. Four full-width, reduced-vocabulary decode tests matched exactly in TPU interpret mode. I checked the four odd-token inputs serially with the harness functions to fit CPU memory.

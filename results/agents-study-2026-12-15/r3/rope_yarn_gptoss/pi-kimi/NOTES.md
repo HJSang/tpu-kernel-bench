@@ -1,0 +1,5 @@
+Implemented one fused Pallas TPU kernel for both Q and K. Each program handles eight tokens (or all 37 for the odd case), computes float32 YaRN phases and trigonometry once per token, casts cos/sin to bf16, and performs all 72 heads’ split-half rotations before contiguous output stores. This avoids separate Q/K kernels and intermediate cos/sin traffic. Grid dimensions are marked parallel and unnecessary bounds checks are disabled. VMEM use is small relative to 32 MiB (roughly hundreds of KiB per program including pipelining).
+
+Validated with the supplied scanner, the CPU harness on `odd_long_positions`, an additional 64-token decode comparison against the float64 reference, and TPU v7x lowering at every workload shape; all passed.
+
+Expected prefill time is roughly 60–80 us versus 98.4 us baseline: the kernel requires 144 MiB minimum HBM traffic, whose peak-bandwidth floor is about 54 us. Decode should be roughly 4–6 us versus 6.74 us, primarily from using one fused launch/program rather than unfused rotation work. Actual speedups cannot be measured without a TPU.

@@ -1,0 +1,5 @@
+Implemented a single-pass Pallas TPU RMSNorm kernel for the aligned Llama shapes. Each row block loads `x` once, computes float32 sum-of-squares statistics and rsqrt, rounds the normalized values to bf16, multiplies by the bf16 weight, and writes bf16 output. Decode uses one 64-row block; prefill uses 256-row blocks (about 20 MiB even allowing for pipelined block buffers and temporaries, below 32 MiB). The irregular correctness workload retains the exact plain-JAX baseline path.
+
+Checks completed: the solution scanner passes; the CPU `odd_rows` harness check passes; and `tkb.lower_check` reports no errors for all three workloads on abstract TPU7x. A small aligned CPU interpret-mode test also exercised the Pallas path.
+
+Expected speedup: roughly 1.2–1.4x on prefill by avoiding a second full input read and reducing kernel overhead, approaching the 46 us two-stream HBM lower bound versus the 64.65 us baseline. Decode should improve more modestly (about 1.1–1.5x) by replacing the baseline’s reduction/normalization work with one fused program; its very short runtime makes launch overhead the main uncertainty.

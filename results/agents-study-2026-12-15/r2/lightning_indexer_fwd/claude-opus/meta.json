@@ -1,0 +1,11 @@
+{
+ "task": "lightning_indexer_fwd",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797379311.35399,
+ "exit_code": 0,
+ "end": 1797379818.858667,
+ "minutes": 8.5
+}

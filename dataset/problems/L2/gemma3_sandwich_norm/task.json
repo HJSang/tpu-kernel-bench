@@ -1,0 +1,35 @@
+{
+  "name": "gemma3_sandwich_norm",
+  "level": 2,
+  "op": "post_attention_residual_and_pre_ffn_norm",
+  "phase": "prefill+decode",
+  "models": ["gemma3_27b"],
+  "family": "inference",
+  "direction": "forward",
+  "mechanisms": ["memory_bound", "operator_fusion", "vector_reduction"],
+  "inputs": {
+    "attn_out": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"},
+    "residual": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"},
+    "post_attention_weight": {"shape": ["hidden"], "dtype": "bfloat16"},
+    "pre_feedforward_weight": {"shape": ["hidden"], "dtype": "bfloat16"}
+  },
+  "outputs": {
+    "h": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"},
+    "x_ffn": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"}
+  },
+  "tolerance": {"rtol": 0.02, "atol": 0.02, "fraction": 0.999, "calibrated": true, "environment": "TPU v7x (2x2x1), JAX 0.12.1, libtpu 0.0.53.1, 2026-11-26",
+    "calibration_artifact": "results/validation-dataset-2026-11-26/gemma3_sandwich_norm/error-calibration.json",
+    "coverage": "plain-JAX baseline on TPU over every workload, four input sets each: h worst 0.47x; x_ffn worst 0.51x. Production input distributions not covered"},
+  "workloads": [
+    {"id": "odd_tokens", "timed": false, "axes": {"tokens": 7, "hidden": 384},
+     "provenance": "correctness-only: tokens and hidden not multiples of 8 or 128 lanes"},
+    {"id": "gemma3_27b_decode_b64", "timed": true, "axes": {"tokens": 64, "hidden": 5376},
+     "provenance": "Gemma-3-27B post-attention residual and pre-feedforward norm at decode batch 64"},
+    {"id": "gemma3_27b_prefill_8192", "timed": true, "axes": {"tokens": 8192, "hidden": 5376},
+     "provenance": "Gemma-3-27B post-attention residual and pre-feedforward norm over an 8192-token prefill"}
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/8e094f8970a60ca83052e2c199783b247b8fc13e/src/transformers/models/gemma3/modeling_gemma3.py",
+    "https://huggingface.co/google/gemma-3-27b-it/blob/main/config.json"
+  ]
+}

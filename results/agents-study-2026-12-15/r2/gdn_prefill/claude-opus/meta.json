@@ -1,0 +1,11 @@
+{
+ "task": "gdn_prefill",
+ "agent": "claude-opus",
+ "harness": "claude",
+ "model": "claude-opus-5-5",
+ "budget_min": 45,
+ "start": 1797378579.0467362,
+ "exit_code": 0,
+ "end": 1797378807.3863013,
+ "minutes": 3.8
+}

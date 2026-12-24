@@ -1,0 +1,30 @@
+{
+ "clock": "device",
+ "fastest_baseline": {
+  "tokamax_small": "baseline",
+  "public_medium_smoke": "baseline"
+ },
+ "fastest_baseline_ms": {
+  "tokamax_small": 0.03120875,
+  "public_medium_smoke": 0.230421
+ },
+ "error": null,
+ "rung": 3,
+ "solution_ms": {
+  "tokamax_small": 0.0196395,
+  "public_medium_smoke": 0.179919
+ },
+ "noise_threshold": {
+  "tokamax_small": 1.02,
+  "public_medium_smoke": 1.02
+ },
+ "faster_threshold": {
+  "tokamax_small": 1.02,
+  "public_medium_smoke": 1.02
+ },
+ "speedup": {
+  "tokamax_small": 1.5890806792433616,
+  "public_medium_smoke": 1.2806929785069947
+ },
+ "faster_on_every_workload": true
+}

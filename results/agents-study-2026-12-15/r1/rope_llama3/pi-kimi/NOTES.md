@@ -1,0 +1,5 @@
+Implemented one fused Pallas TPU kernel for Q and K RoPE. It computes only 64 frequencies per token, duplicates the resulting bf16 tables, and applies split-half rotations without materializing the baseline’s separate table/application stages. Sin/cos use float32 Cody–Waite range reduction and short polynomials; their approximation error is below bf16 table resolution. Table arithmetic is reshaped to 128-wide vectors. Prefill uses 128-token blocks (64 programs), while decode and odd-token inputs use one 64-token program. Scoped storage is conservatively well below 32 MiB.
+
+Checked `scan_solution.py`, TPU v7x lowering for all three workloads (all errors null), and the CPU harness on every workload with all four input sets (all errors null), including long decode positions.
+
+Expected prefill speedup: roughly 2–4x, since fusion and inexpensive trig should move the 0.238 ms baseline toward the memory/vector-work regime (HBM floor about 0.036 ms). Expected decode speedup: roughly 1.1–1.5x from one fused program and half as many logical trig evaluations; absolute device time should be only a few microseconds. No TPU was available to measure these estimates.

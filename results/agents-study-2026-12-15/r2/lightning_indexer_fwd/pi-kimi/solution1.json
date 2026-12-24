@@ -1,0 +1,23 @@
+{
+ "task": "lightning_indexer_fwd",
+ "impl": "<study>/lightning_indexer_fwd/pi-kimi__r2/solution.py",
+ "jax": "0.12.1",
+ "devices": [
+  "TPU_0(process=0,(0,0,0,0))",
+  "TPU_1(process=0,(0,0,0,1))"
+ ],
+ "workloads": {
+  "mixed_tiny": {
+   "error": "indices: 95 of 96 elements outside rtol=0.0 atol=0.0; worst error 365 where the reference is 380"
+  },
+  "partial_last_page": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_lambda_` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.8, 128).\n\nThe MLIR operation involved:\n  %155 = \"xir.memref_slice\"(%arg7, %55, %9, %57) <{operandSegmentSizes = array<i32: 1, 2, 1>}> : (memref<9x384xf32, #xir.tiled<(8,128),[3,1]>, #xir.memory_space<hbm>>, i32, i32, i32) -> memref<?x384xf32, #xir.tiled<(8,128),[3,1]>, #xir.memory_space<hbm>>\nNOTE: Could not find layout to express slice on dimension 0. NOTE: One way to avoid this error is to align the trailing dimensions of the slice to the tile (\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "decode_h64": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_lambda_` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.8, 128).\n\nThe MLIR operation involved:\n  %113 = \"xir.memref_slice\"(%arg7, %43, %12, %45) <{operandSegmentSizes = array<i32: 1, 2, 1>}> : (memref<12x4096xf32, #xir.tiled<(8,128),[32,1]>, #xir.memory_space<hbm>>, i32, i32, i32) -> memref<?x4096xf32, #xir.tiled<(8,128),[32,1]>, #xir.memory_space<hbm>>\nNOTE: Could not find layout to express slice on dimension 0. NOTE: One way to avoid this error is to align the trailing dimensions of the slice to the tile (\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  },
+  "mixed_h64": {
+   "error": "MosaicError: INTERNAL: Mosaic failed to compile TPU kernel with MLIR module name `_lambda_` HLO name `run.1`: Offsets along tiled dimensions must be aligned to tiles. Failed to verify that the index at dimension 0 is divisible by the tile dimension 8. If it is, use tpu.assume_multiple to suppress this error.8, 128).\n\nThe MLIR operation involved:\n  %128 = \"xir.memref_slice\"(%arg7, %58, %12, %60) <{operandSegmentSizes = array<i32: 1, 2, 1>}> : (memref<48x4096xf32, #xir.tiled<(8,128),[32,1]>, #xir.memory_space<hbm>>, i32, i32, i32) -> memref<?x4096xf32, #xir.tiled<(8,128),[32,1]>, #xir.memory_space<hbm>>\nNOTE: Could not find layout to express slice on dimension 0. NOTE: One way to avoid this error is to align the trailing dimensions of the slice to the tile (\n\nPlease report a bug at: https://github.com/jax-ml/jax/issues/new/choose\n"
+  }
+ }
+}

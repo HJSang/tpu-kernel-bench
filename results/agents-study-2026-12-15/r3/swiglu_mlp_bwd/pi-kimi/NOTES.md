@@ -1,0 +1,5 @@
+Approach: pair the gate/up projections into one `[hidden, 2*intermediate]` matmul, and pair their backward projections and weight gradients likewise. The combined `dx` dot accumulates the gate and up contributions directly, removing a separate full-size add. Round the concatenated `dg/du` to bf16 before its three matmuls; accumulation and returned weight gradients remain float32. Saved `g/u/a/h` rounding follows the contract.
+
+Checked: the static solution scanner passes; TPU v7x lowering succeeds for all three workloads; CPU correctness passes the odd-token workload for seeds 0 and 1 (four input sets per seed). Inspected StableHLO to confirm that all eight original matmuls are represented by five wider dots and that every dot now has bf16 operands with float32 accumulation.
+
+Expected speedup: about 1.4–1.8× on `qwen3_4b_train_4096` and 1.4–1.8× on `qwen3_4b_train_16384`. The baseline has five mixed float32/bf16 dots; this version uses regular bf16 MXU dots, longer paired contractions, and fewer elementwise/output operations. Gains should be similar at both token counts because the saved work scales with tokens.

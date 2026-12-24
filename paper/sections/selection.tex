@@ -1,0 +1,38 @@
+\subsection{Separating selection from measurement}
+\label{sec:design:score}
+
+A floor can look effective simply because we evaluate the winner on the data used to choose it.
+We therefore make every selection once, record the identities and hashes of the chosen programs in an \emph{internal} freeze (Table~\ref{tab:stages}), and test those choices on a new TPU v7x reservation.
+
+\paragraph{Task suite.}
+From 60 original TPU Kernel Bench (TKB) tasks, we exclude two (one 8-device task and one failing baseline check) and hold out six development tasks (Appendix~\ref{app:details}), leaving 52 primary tasks: 20 primitive operations, 22 fused operations, seven decoder layers and three layer stacks.
+Of their 200 workloads, 127 are timed and 73 further probe correctness.
+We retain nine tasks with known profiling, shape or numerical concerns (including four provisional-tolerance tasks and four with placeholder shapes totaling 14/127 timed workloads) and check the effect of removing them separately (Appendix~\ref{app:stress}).
+
+\paragraph{Configurations and frozen selection.}
+Five harness--model configurations each had three attempts per task, giving 260 decisions.
+We identify each by its harness and model, for example Claude Code (CC) with Opus.
+Agents saw baseline implementations and timings and could compile offline, but had no TPU execution feedback during generation.
+The prompt encouraged keeping the baseline on workloads the agent could not improve.
+Of 780 attempts, 706 returned code and 623 passed the checks.
+Table~\ref{tab:agentpol} evaluates all 50 evaluable decisions per configuration (250 total, assigning unit speedup to every keep-baseline decision, including 26 groups where no attempt passed---13 all-missing and 3 missing/failed from pi/DeepSeek, plus 10 all-failed---and 39 where passing attempts stayed at $G\leq1$; ten further decisions lack valid plain-JAX comparisons).
+Before collecting new timings, we fixed the choices of the two main rules and four comparison rules, covering 206 distinct programs (196 device-timed valid retests plus ten invalid-baseline selections).
+
+\paragraph{Measurement and controls.}
+We used four fresh input sets per workload and a NumPy reference with task-specific rounding.
+In each block, fresh processes ran plain JAX and any alternative XLA or upstream comparators, the candidate twice, then the comparators in reverse order \citep{openxla2026tokamax,jax2026pallasops,sglang2026torchtpu,google2026tunix}.
+An invalid plain-JAX baseline leaves a comparison ungraded.
+For each timed workload we took the median of 30 profiled calls per process and then the median across processes.
+A device time below $10\,\mu$s in the first plain-JAX process triggered a second block.
+All 196 valid retests used device time (whereas in Reservation~1, 596 of 623 passing attempts used device time and 27 mixture-of-experts attempts fell back to host time).
+Of 66 self-comparisons, 63 passed (one failed \texttt{kda\_fwd\_bwd} upstream comparator, one \texttt{moe\_decoder\_stack\_decode} full routing-tie mask and one \texttt{qwen3\_30b\_a3b\_layer\_decode} tie-boundary exceedance) and all 63 tied on device time (95\% Clopper--Pearson upper bound 5.7\%). Host timing alone would have flagged seven as more than 5\% slower (95\% Clopper--Pearson CI 4.6--21.6\% for $7/63$).
+
+\paragraph{Outcomes.}
+Our primary outcome is a fresh latency increase greater than 5\% on any timed workload.
+This is slightly stricter than the selection constraint, which permits a $1/0.95-1\simeq5.26\%$ increase.
+We also measure the gains retained by each rule, assigning unit speedup to a decision to keep the baseline.
+We distinguish a large loss from a measurable gain: a gain (R3) requires $s_w>\gamma_w$ on at least one workload and $s_w\geq 1/\tau_w$ on every timed workload, where $\tau_w=\max(1.02,b_w)$ uses only the baseline process spread $b_w$ and $\gamma_w=\max(\tau_w,c_w)$ also incorporates candidate spread $c_w$ (Appendix~\ref{app:grades}, Table~\ref{tab:grades}).
+Because this implemented rule is asymmetric, Section~\ref{sec:agents} and Appendix~\ref{app:stress} also audit symmetric thresholds $\max(\tau_w,c_w)$ on both sides.
+We label an R3 win \emph{selective} when at least one workload stays inside the tolerance band $[1/\tau_w,\gamma_w]$, and an \emph{every-workload} win when all timed workloads beat $\gamma_w$.
+A program can therefore avoid a 5\% loss and still fail to qualify as a gain.
+Table~\ref{tab:stages} separates the comparisons fixed before retest from post hoc follow-ups; Sections~\ref{sec:agents}--\ref{sec:layer} follow the benchmark pool across agent scoring, frozen selection with shape dispatch and decoder-layer integration.

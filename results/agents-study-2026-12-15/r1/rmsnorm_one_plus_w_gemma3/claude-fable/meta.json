@@ -1,0 +1,11 @@
+{
+ "task": "rmsnorm_one_plus_w_gemma3",
+ "agent": "claude-fable",
+ "harness": "claude",
+ "model": "claude-fable-5-2",
+ "budget_min": 45,
+ "start": 1797380836.2073164,
+ "exit_code": 0,
+ "end": 1797381352.9929676,
+ "minutes": 8.6
+}
